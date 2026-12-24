@@ -48,6 +48,7 @@
 .sequence-scene svg {
   width: 100%;
   height: auto;
+  max-height: 440px;
   display: block;
 }
 .sequence-svg-kicker {
@@ -271,6 +272,15 @@
     margin: 0 0 4px;
   }
   .sequence-svg-small { font-size: 15px; }
+}
+
+@media (max-width: 520px) {
+  .sequence-play,
+  .sequence-replay {
+    flex: 1 1 130px;
+    min-width: 0;
+    padding: 0 14px;
+  }
 }
 
 @media (max-width: 440px) {

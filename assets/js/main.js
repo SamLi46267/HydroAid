@@ -103,7 +103,7 @@
           const inner = document.createElement('span');
           inner.className = 'split-word';
           inner.textContent = part;
-          inner.style.transitionDelay = `${Math.min(idx * 35, 420)}ms`;
+          inner.style.transitionDelay = `${Math.min(idx * 24, 220)}ms`;
           idx += 1;
           mask.appendChild(inner);
           frag.appendChild(mask);
@@ -350,7 +350,7 @@
           }
         });
       },
-      { threshold: 0.14 }
+      { threshold: 0, rootMargin: '0px 0px 90px 0px' }
     );
     wfCards.forEach((el) => wfo.observe(el));
   } else {
@@ -438,10 +438,10 @@
         wires.forEach((w, i) => {
           setTimeout(() => {
             w.style.strokeDashoffset = '0';
-          }, i * 140);
+          }, i * 100);
         });
         obs.disconnect();
-      }, { threshold: 0.25 }).observe(controlDiagram);
+      }, { threshold: 0, rootMargin: '0px 0px 40px 0px' }).observe(controlDiagram);
     } else {
       wires.forEach((w) => (w.style.strokeDashoffset = '0'));
     }
@@ -452,12 +452,15 @@
   const bentoCards = $$('[data-bento-card]');
   if (bentoGrid && bentoCards.length) {
     if (!reducedMotion && 'IntersectionObserver' in window) {
-      const bo = new IntersectionObserver((entries, obs) => {
-        if (!entries[0].isIntersecting) return;
-        bentoCards.forEach((card) => card.classList.add('is-in'));
-        obs.disconnect();
-      }, { threshold: 0.16 });
-      bo.observe(bentoGrid);
+      const bo = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            bo.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0, rootMargin: '0px 0px 90px 0px' });
+      bentoCards.forEach((card) => bo.observe(card));
 
       const po = new IntersectionObserver((entries) => {
         bentoGrid.classList.toggle('is-offscreen', !entries[0].isIntersecting);
@@ -548,6 +551,26 @@
   const crisisCanvas = $('[data-crisis-canvas]');
   const crisisPills = $$('[data-crisis-pill]');
   const stackCards = $$('[data-stack-card]');
+  const revealItems = $$('.reveal, [data-split-reveal]:not(.hero__h1)');
+
+  const revealNearViewport = (vh) => {
+    const cutoff = vh + 90;
+    revealItems.forEach((el) => {
+      if (!el.classList.contains('is-in') && el.getBoundingClientRect().top < cutoff) {
+        el.classList.add('is-in');
+      }
+    });
+    wfCards.forEach((el) => {
+      if (!el.classList.contains('is-drawn') && el.getBoundingClientRect().top < cutoff) {
+        el.classList.add('is-drawn');
+      }
+    });
+    bentoCards.forEach((el) => {
+      if (!el.classList.contains('is-in') && el.getBoundingClientRect().top < cutoff) {
+        el.classList.add('is-in');
+      }
+    });
+  };
 
   let smoothY = window.scrollY;
   let rafId = 0;
@@ -560,7 +583,8 @@
 
     const vh = window.innerHeight || 800;
     const vw = window.innerWidth || 1280;
-    const desktop = vw > 900;
+    const crisisMotion = vw > 768;
+    const stackSticky = vw > 1080 && vh >= 740;
 
     // 11a. Floating Pill Nav: compact width, mini hysteresis, continuous --nav-inverse, footer hide
     if (nav) {
@@ -581,9 +605,14 @@
 
       if (outroStage && !reducedMotion) {
         const or = outroStage.getBoundingClientRect();
-        const hide = or.top <= vh * 0.42 && (!drawer || drawer.hidden);
+        const hide = or.top <= Math.min(vh * 0.34, 240) && (!drawer || drawer.hidden);
         nav.classList.toggle('is-hidden-footer', hide);
       }
+    }
+
+    // Never leave blank sections on rapid scroll or hash jumps
+    if (!reducedMotion) {
+      revealNearViewport(vh);
     }
 
     if (reducedMotion) {
@@ -591,75 +620,92 @@
       return;
     }
 
-    // 11b. Dark 3-Phase Crisis Reveal (entry expand -> pinned corner split/pills -> exit shrink)
-    if (crisisTrack && crisisCanvas && desktop) {
-      const r = crisisTrack.getBoundingClientRect();
-      const intro = clamp((vh - r.top) / (vh * 0.9), 0, 1);
-      const introEased = 1 - Math.pow(1 - intro, 3);
+    // 11b. Dark 3-Phase Crisis Reveal (viewport-linked: no dead blank scroll track, early pill pop)
+    if (crisisTrack && crisisCanvas) {
+      if (crisisMotion) {
+        const r = crisisTrack.getBoundingClientRect();
+        const intro = clamp((vh * 1.02 - r.top) / (vh * 0.58), 0, 1);
+        const introEased = 1 - Math.pow(1 - intro, 3);
 
-      const pinnedRange = Math.max(1, r.height - vh);
-      const holdRaw = clamp(-r.top / pinnedRange, 0, 1);
-      const split = clamp(holdRaw / 0.55, 0, 1);
-      const splitEased = 1 - Math.pow(1 - split, 3);
+        const split = clamp((vh * 0.92 - r.top) / (vh * 0.58), 0, 1);
+        const splitEased = 1 - Math.pow(1 - split, 3);
 
-      const leave = clamp((vh - r.bottom) / (vh * 0.85), 0, 1);
-      const leaveEased = leave * leave * (3 - 2 * leave);
+        const leave = clamp((vh * 0.34 - r.bottom) / (vh * 0.42), 0, 1);
+        const leaveEased = leave * leave * (3 - 2 * leave);
 
-      crisisCanvas.style.setProperty('--intro', introEased.toFixed(4));
-      crisisCanvas.style.setProperty('--split', splitEased.toFixed(4));
-      crisisCanvas.style.setProperty('--leave', leaveEased.toFixed(4));
+        crisisCanvas.style.setProperty('--intro', introEased.toFixed(4));
+        crisisCanvas.style.setProperty('--split', splitEased.toFixed(4));
+        crisisCanvas.style.setProperty('--leave', leaveEased.toFixed(4));
 
-      // Center-outward stagger from pill index 2 ("Seconds to intervene")
-      crisisPills.forEach((pill, i) => {
-        const dist = Math.abs(i - 2);
-        const start = 0.08 + dist * 0.08;
-        const p = clamp((holdRaw - start) / 0.24, 0, 1);
-        const eased = Math.min(1, p * p * (3 - 2 * p));
-        pill.style.setProperty('--pp', eased.toFixed(3));
-      });
-    }
-
-    // 11c. 3D Perspective Sticky Stacking Cards (scale + rotateX + scrim + content fade)
-    if (stackCards.length > 1 && vw > 1080) {
-      for (let i = 0; i < stackCards.length; i++) {
-        const card = stackCards[i];
-        let depth = 0;
-        const cardTop = 88 + i * 24;
-        const cardH = Math.max(card.offsetHeight, 380);
-
-        for (let j = i + 1; j < stackCards.length; j++) {
-          const nextRect = stackCards[j].getBoundingClientRect();
-          const overlap = clamp((cardTop + cardH - nextRect.top) / cardH, 0, 1);
-          depth += overlap;
-        }
-
-        const scaleTarget = 0.86 + i * 0.04;
-        const capped = clamp(depth, 0, 2.5);
-        const t = clamp(depth, 0, 1);
-        const scale = 1 - (1 - scaleTarget) * t - Math.max(0, capped - 1) * 0.02;
-        const rx = -7.5 * t;
-        const dim = clamp(depth * 0.11, 0, 0.28);
-        const contentOp = clamp(1 - depth * 0.28, 0.36, 1);
-
-        card.style.setProperty('--stack-scale', scale.toFixed(4));
-        card.style.setProperty('--stack-rx', `${rx.toFixed(2)}deg`);
-        card.style.setProperty('--stack-dim', dim.toFixed(3));
-        card.style.setProperty('--stack-content-op', contentOp.toFixed(3));
+        // Center-outward stagger from pill index 2; all 6 pills reach 1.0 well before section passes mid-screen
+        const pillProgress = clamp((vh * 0.92 - r.top) / (vh * 0.67), 0, 1);
+        crisisPills.forEach((pill, i) => {
+          const dist = Math.abs(i - 2);
+          const start = 0.04 + dist * 0.06;
+          const p = clamp((pillProgress - start) / 0.34, 0, 1);
+          const eased = Math.min(1, p * p * (3 - 2 * p));
+          pill.style.setProperty('--pp', eased.toFixed(3));
+        });
+      } else {
+        crisisCanvas.style.setProperty('--intro', '1');
+        crisisCanvas.style.setProperty('--split', '1');
+        crisisCanvas.style.setProperty('--leave', '0');
+        crisisPills.forEach((pill) => pill.style.setProperty('--pp', '1'));
       }
     }
 
-    // 11d. Parabolic Wave Outro (flattens from arched wave -> straight baseline)
-    if (waveOutro && desktop) {
-      const wr = waveOutro.getBoundingClientRect();
-      const px = clamp((wr.top - vh * 0.18) / (vh * 0.72), 0, 1);
-      waveOutro.style.setProperty('--wave-px', px.toFixed(3));
+    // 11c. 3D Perspective Sticky Stacking Cards (only when viewport >= 1081px wide & 740px tall)
+    if (stackCards.length > 1) {
+      if (stackSticky) {
+        for (let i = 0; i < stackCards.length; i++) {
+          const card = stackCards[i];
+          let depth = 0;
+          const cardTop = 78 + i * 18;
+          const cardH = Math.max(card.offsetHeight, 380);
+
+          for (let j = i + 1; j < stackCards.length; j++) {
+            const nextRect = stackCards[j].getBoundingClientRect();
+            const overlap = clamp((cardTop + cardH - nextRect.top) / cardH, 0, 1);
+            depth += overlap;
+          }
+
+          const scaleTarget = 0.86 + i * 0.04;
+          const capped = clamp(depth, 0, 2.5);
+          const t = clamp(depth, 0, 1);
+          const scale = 1 - (1 - scaleTarget) * t - Math.max(0, capped - 1) * 0.02;
+          const rx = -7.5 * t;
+          const dim = clamp(depth * 0.11, 0, 0.28);
+          const contentOp = clamp(1 - depth * 0.28, 0.36, 1);
+
+          card.style.setProperty('--stack-scale', scale.toFixed(4));
+          card.style.setProperty('--stack-rx', `${rx.toFixed(2)}deg`);
+          card.style.setProperty('--stack-dim', dim.toFixed(3));
+          card.style.setProperty('--stack-content-op', contentOp.toFixed(3));
+        }
+      } else {
+        stackCards.forEach((card) => {
+          card.style.setProperty('--stack-scale', '1');
+          card.style.setProperty('--stack-rx', '0deg');
+          card.style.setProperty('--stack-dim', '0');
+          card.style.setProperty('--stack-content-op', '1');
+        });
+      }
     }
 
-    // 11e. Dithered Halftone Footer Canvas Dissolve
+    // 11d. Parabolic Wave Outro (flattens promptly as section enters reading view)
+    if (waveOutro && vw > 900) {
+      const wr = waveOutro.getBoundingClientRect();
+      const px = clamp((wr.top - vh * 0.28) / (vh * 0.52), 0, 1);
+      waveOutro.style.setProperty('--wave-px', px.toFixed(3));
+    } else if (waveOutro) {
+      waveOutro.style.setProperty('--wave-px', '0');
+    }
+
+    // 11e. Dithered Halftone Footer Canvas Dissolve (rich early as #contact approaches)
     if (outroStage && halftoneCanvas) {
       const or = outroStage.getBoundingClientRect();
       if (or.top < vh * 1.15 && or.bottom > -100) {
-        const reveal = clamp((vh - or.top) / (vh * 0.92), 0, 1.05);
+        const reveal = clamp((vh * 1.12 - or.top) / (vh * 0.62), 0, 1.05);
         halftoneReveal = reveal;
         drawHalftone(halftoneReveal);
       }
@@ -682,7 +728,6 @@
   }, { passive: true });
 
   /* ---------- 12. Scroll Reveals (Blocks + Masked Headings) ---------- */
-  const revealItems = $$('.reveal, [data-split-reveal]:not(.hero__h1)');
   if (!reducedMotion && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(
       (entries) => {
@@ -693,7 +738,7 @@
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -4% 0px' }
+      { threshold: 0, rootMargin: '0px 0px 90px 0px' }
     );
     revealItems.forEach((el) => io.observe(el));
   } else {
@@ -730,7 +775,7 @@
       el.textContent = decimals > 0 ? target.toFixed(decimals) : Math.round(target).toLocaleString('en-US');
       return;
     }
-    const duration = 1200;
+    const duration = 850;
     const start = performance.now();
     const tick = (now) => {
       const p = Math.min((now - start) / duration, 1);
@@ -755,7 +800,7 @@
           }
         });
       },
-      { threshold: 0.45 }
+      { threshold: 0, rootMargin: '0px 0px 40px 0px' }
     );
     counters.forEach((c) => co.observe(c));
   }
