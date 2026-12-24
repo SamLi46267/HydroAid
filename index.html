@@ -7,13 +7,13 @@
 <meta name="description" content="AquaSentry is a portable, AI-powered water rescue robot that detects a drowning person in real time and automatically launches a self-inflating lifebuoy. National Gold Award, China International College Students' Innovation Competition 2025." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48" />
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2" />
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=2" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2" />
-<link rel="stylesheet" href="assets/css/style.css?v=loopsii-1" />
-<link rel="stylesheet" href="assets/css/sequence.css?v=loopsii-1" />
+<link rel="stylesheet" href="assets/css/style.css?v=loopsii-2" />
+<link rel="stylesheet" href="assets/css/sequence.css?v=loopsii-2" />
 </head>
 <body>
 
@@ -38,11 +38,22 @@
         <a href="#team">Team</a>
       </nav>
 
-      <a class="split-cta split-cta--sm nav__cta" href="#contact">
+      <a class="split-cta split-cta--sm nav__cta" href="#contact" data-wipe-cta>
         <span class="split-cta__orb" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="wipe-layer wipe-layer--sage"></span>
+          <span class="wipe-layer wipe-layer--sky"></span>
+          <span class="wipe-layer wipe-layer--coral"></span>
+          <span class="wipe-layer wipe-layer--aqua"></span>
+          <svg class="split-cta__arrow split-cta__arrow--out" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="split-cta__arrow split-cta__arrow--in" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
-        <span class="split-cta__pill">Partner with us</span>
+        <span class="split-cta__pill">
+          <span class="wipe-layer wipe-layer--sage"></span>
+          <span class="wipe-layer wipe-layer--sky"></span>
+          <span class="wipe-layer wipe-layer--coral"></span>
+          <span class="wipe-layer wipe-layer--aqua"></span>
+          <span class="split-cta__text">Partner with us</span>
+        </span>
       </a>
 
       <button class="nav__toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-drawer">
@@ -57,11 +68,22 @@
       <a href="#film">Film</a>
       <a href="#partners">Deployment</a>
       <a href="#team">Team</a>
-      <a class="split-cta split-cta--full" href="#contact">
+      <a class="split-cta split-cta--full" href="#contact" data-wipe-cta>
         <span class="split-cta__orb" aria-hidden="true">
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="wipe-layer wipe-layer--sage"></span>
+          <span class="wipe-layer wipe-layer--sky"></span>
+          <span class="wipe-layer wipe-layer--coral"></span>
+          <span class="wipe-layer wipe-layer--aqua"></span>
+          <svg class="split-cta__arrow split-cta__arrow--out" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="split-cta__arrow split-cta__arrow--in" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
-        <span class="split-cta__pill">Partner with us</span>
+        <span class="split-cta__pill">
+          <span class="wipe-layer wipe-layer--sage"></span>
+          <span class="wipe-layer wipe-layer--sky"></span>
+          <span class="wipe-layer wipe-layer--coral"></span>
+          <span class="wipe-layer wipe-layer--aqua"></span>
+          <span class="split-cta__text">Partner with us</span>
+        </span>
       </a>
     </div>
   </div>
@@ -73,8 +95,8 @@
   <div class="container">
     <div class="hero__head">
       <div class="hero__title-col">
-        <p class="hand-eyebrow">2025 National Gold · Innovation Potential Award · Top 20 nationwide</p>
-        <h1 class="hero__h1">
+        <p class="hand-eyebrow reveal-hero">2025 National Gold · Innovation Potential Award · Top 20 nationwide</p>
+        <h1 class="hero__h1" data-split-reveal>
           Autonomous rescue<br />
           for your
           <span class="cycle" data-cycle-words="pools,lakes,parks,coastlines" aria-live="polite">
@@ -83,19 +105,35 @@
         </h1>
       </div>
 
-      <div class="hero__copy-col">
+      <div class="hero__copy-col reveal-hero">
         <p class="hero__lead">
           AquaSentry watches the water, identifies a drowning person in real time, tracks the target
           and fires a self-inflating lifebuoy — automatically. Rescue no longer depends on who
           happens to be looking.
         </p>
         <div class="hero__actions">
-          <a class="split-cta" href="#film">
-            <span class="split-cta__orb" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-            <span class="split-cta__pill">Watch competition film</span>
-          </a>
+          <div class="cta-pulse-wrap" data-pulse-wrap>
+            <span class="cta-pulse-ring cta-pulse-ring--1" aria-hidden="true"></span>
+            <span class="cta-pulse-ring cta-pulse-ring--2" aria-hidden="true"></span>
+            <span class="cta-pulse-ring cta-pulse-ring--3" aria-hidden="true"></span>
+            <a class="split-cta" href="#film" data-wipe-cta>
+              <span class="split-cta__orb" aria-hidden="true">
+                <span class="wipe-layer wipe-layer--sage"></span>
+                <span class="wipe-layer wipe-layer--sky"></span>
+                <span class="wipe-layer wipe-layer--coral"></span>
+                <span class="wipe-layer wipe-layer--aqua"></span>
+                <svg class="split-cta__arrow split-cta__arrow--out" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <svg class="split-cta__arrow split-cta__arrow--in" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="split-cta__pill">
+                <span class="wipe-layer wipe-layer--sage"></span>
+                <span class="wipe-layer wipe-layer--sky"></span>
+                <span class="wipe-layer wipe-layer--coral"></span>
+                <span class="wipe-layer wipe-layer--aqua"></span>
+                <span class="split-cta__text">Watch competition film</span>
+              </span>
+            </a>
+          </div>
           <a class="pill-btn" href="#how-it-works">Explore sequence</a>
         </div>
       </div>
@@ -104,7 +142,13 @@
 
   <!-- 4-Node Architectural Wireframe Hero Stage -->
   <div class="wf-band" id="overview">
-    <div class="wf-frame" data-wf-stage>
+    <div class="wf-frame" data-wf-stage data-wf-draw>
+      <div class="wf-perimeter" aria-hidden="true">
+        <span class="wf-line wf-line--t"></span>
+        <span class="wf-line wf-line--r"></span>
+        <span class="wf-line wf-line--b"></span>
+        <span class="wf-line wf-line--l"></span>
+      </div>
       <span class="wf-node wf-node--tl" aria-hidden="true"></span>
       <span class="wf-node wf-node--tr" aria-hidden="true"></span>
       <span class="wf-node wf-node--bl" aria-hidden="true"></span>
@@ -197,7 +241,7 @@
     <div class="pillars">
       <div class="pillars__intro reveal">
         <span class="hand-eyebrow">What is AquaSentry</span>
-        <h2 class="h2">A rescue robot that acts before the crowd reacts</h2>
+        <h2 class="h2" data-split-reveal>A rescue robot that acts before the crowd reacts</h2>
         <p class="lead">
           Through innovative hardware design and cutting-edge software technology, AquaSentry
           locates a drowning person across water environments and automatically launches a
@@ -251,7 +295,7 @@
   </div>
 </section>
 
-<!-- ===================== DARK CLIP-PATH CRISIS REVEAL ===================== -->
+<!-- ===================== DARK 3-PHASE CLIP-PATH CRISIS REVEAL ===================== -->
 <section class="crisis-track" id="why-automation" data-dark-section data-crisis-track aria-labelledby="crisis-title">
   <div class="crisis-sticky">
     <div class="crisis-canvas" data-crisis-canvas>
@@ -262,7 +306,7 @@
         <span class="wf-node wf-node--light wf-node--br" aria-hidden="true"></span>
 
         <div class="crisis-top">
-          <div>
+          <div class="crisis-tl" data-crisis-tl>
             <span class="hand-eyebrow hand-eyebrow--light">Why automation matters</span>
             <h2 class="crisis-corner-title" id="crisis-title">Built for the<br />worst minute</h2>
           </div>
@@ -273,7 +317,7 @@
         </div>
 
         <div class="crisis-center">
-          <div class="crisis-stat-group">
+          <div class="crisis-stat-group" data-crisis-stats>
             <div class="crisis-stat">
               <span class="crisis-stat__big">&lt;11.34<i>%</i></span>
               <span class="crisis-stat__cap">Drowning incidents in China ending in a successful rescue</span>
@@ -286,16 +330,16 @@
           </div>
 
           <div class="crisis-parens" aria-label="Water rescue challenges solved by automation">
-            <span class="crisis-paren" aria-hidden="true">(</span>
+            <span class="crisis-paren crisis-paren--l" data-crisis-paren-l aria-hidden="true">(</span>
             <div class="crisis-pills" data-crisis-pills>
-              <span class="crisis-pill">Murky water</span>
-              <span class="crisis-pill">No lifeguard watching</span>
-              <span class="crisis-pill crisis-pill--coral">Seconds to intervene</span>
-              <span class="crisis-pill">Surface glare &amp; clutter</span>
-              <span class="crisis-pill">Rescuer entry risk</span>
-              <span class="crisis-pill crisis-pill--sky">Offline edge inference</span>
+              <span class="crisis-pill" data-crisis-pill="0">Murky water</span>
+              <span class="crisis-pill" data-crisis-pill="1">No lifeguard watching</span>
+              <span class="crisis-pill crisis-pill--coral" data-crisis-pill="2">Seconds to intervene</span>
+              <span class="crisis-pill" data-crisis-pill="3">Surface glare &amp; clutter</span>
+              <span class="crisis-pill" data-crisis-pill="4">Rescuer entry risk</span>
+              <span class="crisis-pill crisis-pill--sky" data-crisis-pill="5">Offline edge inference</span>
             </div>
-            <span class="crisis-paren" aria-hidden="true">)</span>
+            <span class="crisis-paren crisis-paren--r" data-crisis-paren-r aria-hidden="true">)</span>
           </div>
         </div>
 
@@ -305,7 +349,7 @@
             <li>A lifebuoy reaches the person without a rescuer entering the water.</li>
             <li>One 9 kg kit covers pools, lakes and post-disaster flood scenes.</li>
           </ul>
-          <div class="crisis-corner-title crisis-corner-title--right" aria-hidden="true">
+          <div class="crisis-corner-title crisis-corner-title--right" data-crisis-br aria-hidden="true">
             removing the<br /><em>slowest link</em>
           </div>
         </div>
@@ -320,7 +364,7 @@
     <div class="sequence-heading reveal">
       <div>
         <span class="hand-eyebrow">How AquaSentry works</span>
-        <h2 class="h2" id="sequence-title">From a splash in the water to a lifebuoy on the way</h2>
+        <h2 class="h2" id="sequence-title" data-split-reveal>From a splash in the water to a lifebuoy on the way</h2>
       </div>
       <p class="lead">
         Five autonomous stages executed entirely on the device — watch, identify, calculate, track
@@ -328,7 +372,13 @@
       </p>
     </div>
 
-    <div class="wf-card sequence" data-sequence>
+    <div class="wf-card sequence" data-sequence data-wf-draw>
+      <div class="wf-perimeter" aria-hidden="true">
+        <span class="wf-line wf-line--t"></span>
+        <span class="wf-line wf-line--r"></span>
+        <span class="wf-line wf-line--b"></span>
+        <span class="wf-line wf-line--l"></span>
+      </div>
       <span class="wf-node wf-node--tl" aria-hidden="true"></span>
       <span class="wf-node wf-node--tr" aria-hidden="true"></span>
       <span class="wf-node wf-node--bl" aria-hidden="true"></span>
@@ -435,12 +485,12 @@
   </div>
 </section>
 
-<!-- ===================== STICKY STACKING ENGINEERING CARDS ===================== -->
+<!-- ===================== 3D PERSPECTIVE STICKY STACKING CARDS ===================== -->
 <section class="section stack-section" id="technology" aria-labelledby="tech-title">
   <div class="container">
     <div class="section-head section-head--center reveal">
       <span class="hand-eyebrow">Technology · 4 coupled subsystems</span>
-      <h2 class="h2" id="tech-title">Engineering behind every launch</h2>
+      <h2 class="h2" id="tech-title" data-split-reveal>Engineering behind every launch</h2>
       <p class="lead">
         Four tightly coupled systems turn a camera frame into a lifebuoy in the water — mechanics,
         sensing, algorithms and control.
@@ -450,6 +500,7 @@
     <div class="stack-list" data-stack-list>
       <!-- 1/4 Mechanics & Launch -->
       <article class="stack-card" data-stack-card style="--stack-i: 0;">
+        <div class="stack-card__scrim" aria-hidden="true"></div>
         <div class="stack-card__copy">
           <div class="stack-card__meta-top">
             <span class="hand-counter">1/4</span>
@@ -485,6 +536,7 @@
 
       <!-- 2/4 Sensing & Tracking -->
       <article class="stack-card" data-stack-card style="--stack-i: 1;">
+        <div class="stack-card__scrim" aria-hidden="true"></div>
         <div class="stack-card__copy">
           <div class="stack-card__meta-top">
             <span class="hand-counter">2/4</span>
@@ -518,8 +570,9 @@
         </div>
       </article>
 
-      <!-- 3/4 Vision Algorithm + Live Detection Toggle -->
+      <!-- 3/4 Vision Algorithm + Spring-Knob 3D Page-Peel Switcher -->
       <article class="stack-card" data-stack-card style="--stack-i: 2;">
+        <div class="stack-card__scrim" aria-hidden="true"></div>
         <div class="stack-card__copy">
           <div class="stack-card__meta-top">
             <span class="hand-counter">3/4</span>
@@ -537,38 +590,48 @@
             <li><span>Edge runtime</span><em>Offline RTX 3060 Laptop GPU</em></li>
           </ul>
         </div>
-        <div class="stack-card__visual stack-card__visual--steel" data-media-switcher>
-          <div class="media-tabs" role="tablist" aria-label="Algorithm media view">
-            <button type="button" role="tab" aria-selected="true" class="media-tab is-active" data-tab-target="algo-video">Control &amp; code clip</button>
-            <button type="button" role="tab" aria-selected="false" class="media-tab" data-tab-target="algo-photo">Live detection frame</button>
+        <div class="stack-card__visual stack-card__visual--steel" data-peel-switcher>
+          <div class="peel-toggle" role="tablist" aria-label="Algorithm media view" data-peel-toggle data-active="0">
+            <span class="peel-toggle__knob" aria-hidden="true"></span>
+            <button type="button" role="tab" aria-selected="true" class="peel-toggle__btn is-active" data-peel-btn="0">Control &amp; code clip</button>
+            <button type="button" role="tab" aria-selected="false" class="peel-toggle__btn" data-peel-btn="1">Live detection frame</button>
           </div>
 
-          <figure class="stack-media clip" data-tab-panel="algo-video">
-            <div class="stack-media__frame stack-media__frame--dark">
-              <video src="assets/video/cardlist_right2.mp4" poster="assets/img/poster-algorithm.jpg"
-                     controls muted loop playsinline preload="none"
-                     aria-label="Live output of the AquaSentry detection model"></video>
-            </div>
-            <figcaption>
-              <strong>On-device pipeline</strong> — aiming and launcher control code running locally
-              at 2 ms per frame.
-            </figcaption>
-          </figure>
+          <div class="peel-stage" data-peel-stage>
+            <figure class="stack-media clip peel-sheet is-active" data-peel-panel="0" role="tabpanel">
+              <div class="peel-sheet__inner">
+                <div class="stack-media__frame stack-media__frame--dark">
+                  <video src="assets/video/cardlist_right2.mp4" poster="assets/img/poster-algorithm.jpg"
+                         controls muted loop playsinline preload="none"
+                         aria-label="Live output of the AquaSentry detection model"></video>
+                </div>
+                <figcaption>
+                  <strong>On-device pipeline</strong> — aiming and launcher control code running locally
+                  at 2 ms per frame.
+                </figcaption>
+              </div>
+              <span class="peel-curl" aria-hidden="true"></span>
+            </figure>
 
-          <figure class="stack-media" data-tab-panel="algo-photo" hidden>
-            <div class="stack-media__frame stack-media__frame--dark">
-              <img src="assets/img/banner-3-C8HXgVAi.jpg" alt="Drowning detection output of the AquaSentry vision model" />
-            </div>
-            <figcaption>
-              <strong>Live detection output</strong> — the YOLOv8n vision model isolates the drowning
-              target from surface clutter.
-            </figcaption>
-          </figure>
+            <figure class="stack-media peel-sheet" data-peel-panel="1" role="tabpanel" aria-hidden="true">
+              <div class="peel-sheet__inner">
+                <div class="stack-media__frame stack-media__frame--dark">
+                  <img src="assets/img/banner-3-C8HXgVAi.jpg" alt="Drowning detection output of the AquaSentry vision model" />
+                </div>
+                <figcaption>
+                  <strong>Live detection output</strong> — the YOLOv8n vision model isolates the drowning
+                  target from surface clutter.
+                </figcaption>
+              </div>
+              <span class="peel-curl" aria-hidden="true"></span>
+            </figure>
+          </div>
         </div>
       </article>
 
       <!-- 4/4 STM32 Control & Multi-protocol Communication -->
       <article class="stack-card" data-stack-card style="--stack-i: 3;">
+        <div class="stack-card__scrim" aria-hidden="true"></div>
         <div class="stack-card__copy">
           <div class="stack-card__meta-top">
             <span class="hand-counter">4/4</span>
@@ -587,24 +650,24 @@
           </ul>
         </div>
         <div class="stack-card__visual stack-card__visual--sage">
-          <div class="control-diagram" aria-label="STM32 control and multi-protocol telemetry architecture diagram">
+          <div class="control-diagram" data-control-diagram aria-label="STM32 control and multi-protocol telemetry architecture diagram">
             <svg viewBox="0 0 540 360" role="img" aria-label="Signal flow from YOLOv8n vision through STM32 and IMU to the 2-DOF gimbal and 4-roller launcher">
               <defs>
                 <marker id="ctrl-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                   <path d="M0 1L8 5L0 9Z" fill="#06232f"/>
                 </marker>
               </defs>
-              <!-- Connectors -->
-              <path class="ctrl-wire" d="M168 106 H218" stroke="#06232f" stroke-width="2" marker-end="url(#ctrl-arrow)"/>
+              <!-- Drawable Base Connectors -->
+              <path class="ctrl-wire" data-draw-wire d="M168 106 H218" stroke="#06232f" stroke-width="2" marker-end="url(#ctrl-arrow)"/>
               <path class="ctrl-wire ctrl-wire--pulse" d="M168 106 H218" stroke="#0aa2ab" stroke-width="3"/>
 
-              <path class="ctrl-wire" d="M298 152 V214" stroke="#06232f" stroke-width="2" marker-end="url(#ctrl-arrow)"/>
+              <path class="ctrl-wire" data-draw-wire d="M298 152 V214" stroke="#06232f" stroke-width="2" marker-end="url(#ctrl-arrow)"/>
               <path class="ctrl-wire ctrl-wire--pulse" d="M298 214 V152" stroke="#fa8e66" stroke-width="2.5"/>
 
-              <path class="ctrl-wire" d="M376 106 H422" stroke="#06232f" stroke-width="2" marker-end="url(#ctrl-arrow)"/>
+              <path class="ctrl-wire" data-draw-wire d="M376 106 H422" stroke="#06232f" stroke-width="2" marker-end="url(#ctrl-arrow)"/>
               <path class="ctrl-wire ctrl-wire--pulse" d="M376 106 H422" stroke="#fa8e66" stroke-width="3"/>
 
-              <path class="ctrl-wire" d="M376 124 C402 124, 396 254, 422 254" fill="none" stroke="#06232f" stroke-width="2" marker-end="url(#ctrl-arrow)"/>
+              <path class="ctrl-wire" data-draw-wire d="M376 124 C402 124, 396 254, 422 254" fill="none" stroke="#06232f" stroke-width="2" marker-end="url(#ctrl-arrow)"/>
               <path class="ctrl-wire ctrl-wire--pulse" d="M376 124 C402 124, 396 254, 422 254" fill="none" stroke="#0aa2ab" stroke-width="2.5"/>
 
               <!-- Node 1: Vision -->
@@ -671,7 +734,7 @@
     <div class="film-header reveal">
       <div>
         <span class="hand-eyebrow">The competition film · Runtime 1:36</span>
-        <h2 class="h2" id="film-title">AquaSentry at the China International College Students' Innovation Competition</h2>
+        <h2 class="h2" id="film-title" data-split-reveal>AquaSentry at the China International College Students' Innovation Competition</h2>
       </div>
       <p class="lead">
         The official promotional film presented at the national finals — where the team took the
@@ -716,81 +779,108 @@
   </div>
 </section>
 
-<!-- ===================== DEPLOYMENT BENTO ===================== -->
+<!-- ===================== DEPLOYMENT BENTO (3D FLIP-UP + HOVER SWAP) ===================== -->
 <section class="section deploy-section" id="partners" aria-labelledby="deploy-title">
   <div class="container">
     <div class="deploy-layout">
       <div class="deploy-sticky reveal">
         <span class="stage-pill">DEPLOYMENT</span>
         <span class="hand-eyebrow">Potential partnership</span>
-        <h2 class="h2" id="deploy-title">Where AquaSentry belongs</h2>
+        <h2 class="h2" id="deploy-title" data-split-reveal>Where AquaSentry belongs</h2>
         <p class="lead">
           Anywhere people swim, train or work next to water. We are looking for pilot sites and
           partners to deploy the first units.
         </p>
-        <a class="split-cta" href="#contact">
+        <a class="split-cta" href="#contact" data-wipe-cta>
           <span class="split-cta__orb" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="wipe-layer wipe-layer--sage"></span>
+            <span class="wipe-layer wipe-layer--sky"></span>
+            <span class="wipe-layer wipe-layer--coral"></span>
+            <span class="wipe-layer wipe-layer--aqua"></span>
+            <svg class="split-cta__arrow split-cta__arrow--out" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="split-cta__arrow split-cta__arrow--in" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </span>
-          <span class="split-cta__pill">Request a pilot site</span>
+          <span class="split-cta__pill">
+            <span class="wipe-layer wipe-layer--sage"></span>
+            <span class="wipe-layer wipe-layer--sky"></span>
+            <span class="wipe-layer wipe-layer--coral"></span>
+            <span class="wipe-layer wipe-layer--aqua"></span>
+            <span class="split-cta__text">Request a pilot site</span>
+          </span>
         </a>
       </div>
 
-      <div class="bento-grid" data-tilt-grid>
-        <article class="bento-card bento-card--sky reveal" data-tilt-card tabindex="0">
+      <div class="bento-grid" data-bento-grid>
+        <article class="bento-card bento-card--sky" data-bento-card tabindex="0">
           <div class="bento-card__top">
             <span class="hand-counter">01</span>
             <span class="bento-card__tag">CAMPUS</span>
           </div>
           <h3 class="bento-card__title">Schools</h3>
-          <p class="bento-card__desc">
-            Campus lakes, swimming programmes and boarding schools that need supervision beyond
-            staffing limits.
-          </p>
+          <div class="bento-card__swap">
+            <span class="bento-card__note" aria-hidden="true">Campus watch</span>
+            <p class="bento-card__desc">
+              Campus lakes, swimming programmes and boarding schools that need supervision beyond
+              staffing limits.
+            </p>
+          </div>
           <div class="bento-card__glyph" aria-hidden="true">
             <svg viewBox="0 0 140 110" fill="none">
-              <path d="M18 82V42l52-24 52 24v40" stroke="#06232f" stroke-width="3" stroke-linejoin="round"/>
-              <path d="M44 82V58a26 26 0 0 1 52 0v24" fill="#ffffff" stroke="#06232f" stroke-width="3"/>
-              <path d="M10 96c16-8 32-8 48 0s32 8 48 0 16-4 24 0" stroke="#06232f" stroke-width="3" stroke-linecap="round"/>
+              <g class="glyph-bob">
+                <path d="M18 82V42l52-24 52 24v40" stroke="#06232f" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M44 82V58a26 26 0 0 1 52 0v24" fill="#ffffff" stroke="#06232f" stroke-width="3"/>
+              </g>
+              <path class="glyph-wave" d="M10 96c16-8 32-8 48 0s32 8 48 0 16-4 24 0" stroke="#06232f" stroke-width="3" stroke-linecap="round"/>
             </svg>
           </div>
         </article>
 
-        <article class="bento-card bento-card--sage reveal reveal-delay-1" data-tilt-card tabindex="0">
+        <article class="bento-card bento-card--sage" data-bento-card tabindex="0">
           <div class="bento-card__top">
             <span class="hand-counter">02</span>
             <span class="bento-card__tag">PUBLIC WATERFRONT</span>
           </div>
           <h3 class="bento-card__title">Parks</h3>
-          <p class="bento-card__desc">
-            Public parks, waterfront promenades and scenic areas with open water and seasonal
-            visitor peaks.
-          </p>
+          <div class="bento-card__swap">
+            <span class="bento-card__note" aria-hidden="true">Seasonal peaks</span>
+            <p class="bento-card__desc">
+              Public parks, waterfront promenades and scenic areas with open water and seasonal
+              visitor peaks.
+            </p>
+          </div>
           <div class="bento-card__glyph" aria-hidden="true">
             <svg viewBox="0 0 140 110" fill="none">
-              <circle cx="44" cy="44" r="24" fill="#ffffff" stroke="#06232f" stroke-width="3"/>
-              <circle cx="88" cy="52" r="18" fill="#06232f"/>
-              <path d="M44 68v18M88 70v16" stroke="#06232f" stroke-width="3" stroke-linecap="round"/>
-              <path d="M14 96c18-10 36-10 54 0s36 10 58 0" stroke="#06232f" stroke-width="3" stroke-linecap="round"/>
+              <g class="glyph-canopy-a">
+                <circle cx="44" cy="44" r="24" fill="#ffffff" stroke="#06232f" stroke-width="3"/>
+                <path d="M44 68v18" stroke="#06232f" stroke-width="3" stroke-linecap="round"/>
+              </g>
+              <g class="glyph-canopy-b">
+                <circle cx="88" cy="52" r="18" fill="#06232f"/>
+                <path d="M88 70v16" stroke="#06232f" stroke-width="3" stroke-linecap="round"/>
+              </g>
+              <path class="glyph-wave" d="M14 96c18-10 36-10 54 0s36 10 58 0" stroke="#06232f" stroke-width="3" stroke-linecap="round"/>
             </svg>
           </div>
         </article>
 
-        <article class="bento-card bento-card--coral reveal reveal-delay-2" data-tilt-card tabindex="0">
+        <article class="bento-card bento-card--coral" data-bento-card tabindex="0">
           <div class="bento-card__top">
             <span class="hand-counter">03</span>
             <span class="bento-card__tag">REMOTE &amp; FLOOD</span>
           </div>
           <h3 class="bento-card__title">Reservoirs</h3>
-          <p class="bento-card__desc">
-            Reservoirs, dams and flood-control facilities where remote water bodies stay unattended
-            for days.
-          </p>
+          <div class="bento-card__swap">
+            <span class="bento-card__note" aria-hidden="true">Unattended water</span>
+            <p class="bento-card__desc">
+              Reservoirs, dams and flood-control facilities where remote water bodies stay unattended
+              for days.
+            </p>
+          </div>
           <div class="bento-card__glyph" aria-hidden="true">
             <svg viewBox="0 0 140 110" fill="none">
               <path d="M16 28h32l18 58H16V28Z" fill="#06232f"/>
-              <path d="M62 56c18-10 36-10 62 0v30H62V56Z" fill="#ffffff" stroke="#06232f" stroke-width="3" stroke-linejoin="round"/>
-              <path d="M16 98h108" stroke="#06232f" stroke-width="3" stroke-linecap="round"/>
+              <path class="glyph-water" d="M62 56c18-10 36-10 62 0v30H62V56Z" fill="#ffffff" stroke="#06232f" stroke-width="3" stroke-linejoin="round"/>
+              <path class="glyph-wave" d="M16 98h108" stroke="#06232f" stroke-width="3" stroke-linecap="round"/>
             </svg>
           </div>
         </article>
@@ -805,7 +895,7 @@
     <div class="team-header reveal">
       <div>
         <span class="hand-eyebrow">The team · 6 robotics builders</span>
-        <h2 class="h2" id="team-title">Six students, one robot, one shared obsession</h2>
+        <h2 class="h2" id="team-title" data-split-reveal>Six students, one robot, one shared obsession</h2>
         <p class="lead">
           We have been friends for a long time and come from the same robotics team. We trust each
           other, we enjoy building together, and we share one ideal: to help others with our robot
@@ -857,7 +947,13 @@
     </article>
 
     <!-- All 5 Remaining Team Members in Wireframe Architectural Grid -->
-    <div class="wf-card team-wf reveal">
+    <div class="wf-card team-wf reveal" data-wf-draw>
+      <div class="wf-perimeter" aria-hidden="true">
+        <span class="wf-line wf-line--t"></span>
+        <span class="wf-line wf-line--r"></span>
+        <span class="wf-line wf-line--b"></span>
+        <span class="wf-line wf-line--l"></span>
+      </div>
       <span class="wf-node wf-node--tl" aria-hidden="true"></span>
       <span class="wf-node wf-node--tr" aria-hidden="true"></span>
       <span class="wf-node wf-node--bl" aria-hidden="true"></span>
@@ -977,7 +1073,7 @@
   </div>
 </section>
 
-<!-- ===================== STAGGERED WAVE OUTRO + WIREFRAME CTA ===================== -->
+<!-- ===================== PARABOLIC WAVE OUTRO + HALFTONE CANVAS CTA ===================== -->
 <section class="outro-section" id="contact" aria-labelledby="cta-title">
   <div class="container">
     <div class="wave-outro" data-wave-outro aria-hidden="true">
@@ -989,9 +1085,17 @@
     </div>
   </div>
 
-  <div class="outro-stage">
+  <div class="outro-stage" data-outro-trigger>
+    <canvas class="outro-halftone" data-halftone-canvas aria-hidden="true"></canvas>
+
     <div class="container">
-      <div class="wf-card cta-card reveal">
+      <div class="wf-card cta-card reveal" data-wf-draw>
+        <div class="wf-perimeter" aria-hidden="true">
+          <span class="wf-line wf-line--t"></span>
+          <span class="wf-line wf-line--r"></span>
+          <span class="wf-line wf-line--b"></span>
+          <span class="wf-line wf-line--l"></span>
+        </div>
         <span class="wf-node wf-node--tl" aria-hidden="true"></span>
         <span class="wf-node wf-node--tr" aria-hidden="true"></span>
         <span class="wf-node wf-node--bl" aria-hidden="true"></span>
@@ -1004,19 +1108,35 @@
 
         <div class="cta-card__inner">
           <span class="hand-eyebrow">Partner with us</span>
-          <h2 class="cta-card__title" id="cta-title">Bring AquaSentry to your waterfront</h2>
+          <h2 class="cta-card__title" id="cta-title" data-split-reveal>Bring AquaSentry to your waterfront</h2>
           <p class="cta-card__lead">
             We are opening pilot deployments with schools, park authorities and reservoir operators.
             Tell us about your site and we will come back with a deployment plan.
           </p>
 
           <div class="cta-card__actions">
-            <a class="split-cta" href="mailto:lilcash_2023@outlook.com">
-              <span class="split-cta__orb" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </span>
-              <span class="split-cta__pill">Start a conversation</span>
-            </a>
+            <div class="cta-pulse-wrap" data-pulse-wrap>
+              <span class="cta-pulse-ring cta-pulse-ring--1" aria-hidden="true"></span>
+              <span class="cta-pulse-ring cta-pulse-ring--2" aria-hidden="true"></span>
+              <span class="cta-pulse-ring cta-pulse-ring--3" aria-hidden="true"></span>
+              <a class="split-cta" href="mailto:lilcash_2023@outlook.com" data-wipe-cta>
+                <span class="split-cta__orb" aria-hidden="true">
+                  <span class="wipe-layer wipe-layer--sage"></span>
+                  <span class="wipe-layer wipe-layer--sky"></span>
+                  <span class="wipe-layer wipe-layer--coral"></span>
+                  <span class="wipe-layer wipe-layer--aqua"></span>
+                  <svg class="split-cta__arrow split-cta__arrow--out" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg class="split-cta__arrow split-cta__arrow--in" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="split-cta__pill">
+                  <span class="wipe-layer wipe-layer--sage"></span>
+                  <span class="wipe-layer wipe-layer--sky"></span>
+                  <span class="wipe-layer wipe-layer--coral"></span>
+                  <span class="wipe-layer wipe-layer--aqua"></span>
+                  <span class="split-cta__text">Start a conversation</span>
+                </span>
+              </a>
+            </div>
             <a class="pill-btn" href="#film">Watch the film again</a>
           </div>
 
@@ -1067,7 +1187,7 @@
 </section>
 </main>
 
-<script src="assets/js/main.js?v=loopsii-1"></script>
-<script src="assets/js/sequence.js?v=loopsii-1" defer></script>
+<script src="assets/js/main.js?v=loopsii-2"></script>
+<script src="assets/js/sequence.js?v=loopsii-2" defer></script>
 </body>
 </html>
