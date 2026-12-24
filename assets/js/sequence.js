@@ -13,6 +13,7 @@
   const stageNumber = get('sequence-number');
   const stageTitle = get('sequence-title');
   const stageDescription = get('sequence-description');
+  const stageSpec = get('sequence-spec');
   const person = get('person');
   const target = get('target');
   const armLeft = get('arm-left');
@@ -41,11 +42,31 @@
   const duration = 10000;
   const stageStarts = [0, 1600, 3200, 5200, 6800];
   const descriptions = [
-    ['Detect', 'The camera monitors the water for a person in distress.'],
-    ['Track', 'The vision system follows the person as they move.'],
-    ['Calculate', 'An example distance and launch speed give an estimated elevation angle.'],
-    ['Aim', 'The launcher aligns with the tracked target.'],
-    ['Launch', 'The lifebuoy is launched and inflates near the person.']
+    [
+      'Detect',
+      'An ultra-high-speed industrial camera keeps the water surface under continuous surveillance, day and night.',
+      'Always on · ultra-high-speed industrial camera'
+    ],
+    [
+      'Track',
+      'The exclusive YOLOv8n model separates a drowning person from swimmers, reflections and surface clutter as they move.',
+      '98.7% accuracy · exclusive YOLOv8n model'
+    ],
+    [
+      'Calculate',
+      'An example distance and launch speed give an estimated elevation angle on the local offline GPU.',
+      '2 ms inference · real-time ballistic estimation'
+    ],
+    [
+      'Aim',
+      'A PID control loop and a high-precision IMU hold the target centred while the two-axis launcher aligns itself.',
+      'Pitch + yaw · PID loop + high-precision IMU'
+    ],
+    [
+      'Launch',
+      'Two brushless motors spin a four-roller friction mechanism that throws the self-inflating lifebuoy to the target.',
+      '10–30 m range · four-roller twin brushless launcher'
+    ]
   ];
   let elapsed = 0;
   let previousTime = null;
@@ -62,6 +83,7 @@
     stageNumber.textContent = `${String(index + 1).padStart(2, '0')} / 05`;
     stageTitle.textContent = descriptions[index][0];
     stageDescription.textContent = descriptions[index][1];
+    if (stageSpec) stageSpec.textContent = descriptions[index][2];
     steps.forEach((button, i) => {
       if (i === index) button.setAttribute('aria-current', 'step');
       else button.removeAttribute('aria-current');
