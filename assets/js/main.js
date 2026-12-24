@@ -350,7 +350,7 @@
           }
         });
       },
-      { threshold: 0, rootMargin: '0px 0px 90px 0px' }
+      { threshold: 0, rootMargin: '0px 0px -40px 0px' }
     );
     wfCards.forEach((el) => wfo.observe(el));
   } else {
@@ -459,7 +459,7 @@
             bo.unobserve(entry.target);
           }
         });
-      }, { threshold: 0, rootMargin: '0px 0px 90px 0px' });
+      }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
       bentoCards.forEach((card) => bo.observe(card));
 
       const po = new IntersectionObserver((entries) => {
@@ -554,7 +554,7 @@
   const revealItems = $$('.reveal, [data-split-reveal]:not(.hero__h1)');
 
   const revealNearViewport = (vh) => {
-    const cutoff = vh + 90;
+    const cutoff = vh - 40;
     revealItems.forEach((el) => {
       if (!el.classList.contains('is-in') && el.getBoundingClientRect().top < cutoff) {
         el.classList.add('is-in');
@@ -624,13 +624,13 @@
     if (crisisTrack && crisisCanvas) {
       if (crisisMotion) {
         const r = crisisTrack.getBoundingClientRect();
-        const intro = clamp((vh * 1.02 - r.top) / (vh * 0.58), 0, 1);
+        const intro = clamp((vh * 0.95 - r.top) / (vh * 0.7), 0, 1);
         const introEased = 1 - Math.pow(1 - intro, 3);
 
-        const split = clamp((vh * 0.92 - r.top) / (vh * 0.58), 0, 1);
+        const split = clamp((vh * 0.75 - r.top) / (vh * 0.7), 0, 1);
         const splitEased = 1 - Math.pow(1 - split, 3);
 
-        const leave = clamp((vh * 0.34 - r.bottom) / (vh * 0.42), 0, 1);
+        const leave = clamp((vh * 0.2 - r.bottom) / (vh * 0.5), 0, 1);
         const leaveEased = leave * leave * (3 - 2 * leave);
 
         crisisCanvas.style.setProperty('--intro', introEased.toFixed(4));
@@ -638,11 +638,11 @@
         crisisCanvas.style.setProperty('--leave', leaveEased.toFixed(4));
 
         // Center-outward stagger from pill index 2; all 6 pills reach 1.0 well before section passes mid-screen
-        const pillProgress = clamp((vh * 0.92 - r.top) / (vh * 0.67), 0, 1);
+        const pillProgress = clamp((vh * 0.7 - r.top) / (vh * 0.8), 0, 1);
         crisisPills.forEach((pill, i) => {
           const dist = Math.abs(i - 2);
-          const start = 0.04 + dist * 0.06;
-          const p = clamp((pillProgress - start) / 0.34, 0, 1);
+          const start = 0.02 + dist * 0.07;
+          const p = clamp((pillProgress - start) / 0.45, 0, 1);
           const eased = Math.min(1, p * p * (3 - 2 * p));
           pill.style.setProperty('--pp', eased.toFixed(3));
         });
@@ -695,7 +695,7 @@
     // 11d. Parabolic Wave Outro (flattens promptly as section enters reading view)
     if (waveOutro && vw > 900) {
       const wr = waveOutro.getBoundingClientRect();
-      const px = clamp((wr.top - vh * 0.28) / (vh * 0.52), 0, 1);
+      const px = clamp((wr.top - vh * 0.2) / (vh * 0.5), 0, 1);
       waveOutro.style.setProperty('--wave-px', px.toFixed(3));
     } else if (waveOutro) {
       waveOutro.style.setProperty('--wave-px', '0');
@@ -705,7 +705,7 @@
     if (outroStage && halftoneCanvas) {
       const or = outroStage.getBoundingClientRect();
       if (or.top < vh * 1.15 && or.bottom > -100) {
-        const reveal = clamp((vh * 1.12 - or.top) / (vh * 0.62), 0, 1.05);
+        const reveal = clamp((vh * 0.95 - or.top) / (vh * 0.7), 0, 1.05);
         halftoneReveal = reveal;
         drawHalftone(halftoneReveal);
       }
@@ -738,7 +738,7 @@
           }
         });
       },
-      { threshold: 0, rootMargin: '0px 0px 90px 0px' }
+      { threshold: 0, rootMargin: '0px 0px -40px 0px' }
     );
     revealItems.forEach((el) => io.observe(el));
   } else {
