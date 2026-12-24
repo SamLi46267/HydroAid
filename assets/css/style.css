@@ -895,9 +895,11 @@ input:focus-visible,
   opacity: 0;
 }
 .m-tile svg { width: 58px; height: 58px; transition: transform 0.45s var(--spring); }
+.m-tile .m-tile__icon { width: 34px; height: 34px; margin-bottom: 8px; flex-shrink: 0; }
+.m-tile .m-tile__icon--wide { width: 46px; height: 22px; margin-bottom: 10px; }
 .m-tile__label {
   font-family: var(--display);
-  font-size: clamp(20px, 1.9vw, 28px);
+  font-size: clamp(19px, 1.75vw, 26px);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1;
@@ -2206,6 +2208,8 @@ input:focus-visible,
   .mosaic { grid-template-columns: 1fr; }
   .mosaic__center { order: -1; }
   .mosaic__wing { grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr; }
+  .mosaic__wing--left.is-compact-breath,
+  .mosaic__wing--right.is-compact-breath { transform: none; }
   .m-tile { min-height: 102px; padding: 12px; }
 
   .telemetry { grid-template-columns: repeat(2, 1fr); }
