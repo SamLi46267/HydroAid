@@ -68,11 +68,16 @@
       '10–30 m range · four-roller twin brushless launcher'
     ]
   ];
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let elapsed = 0;
   let previousTime = null;
   let playing = false;
+  let userPaused = false;
+  let inView = false;
   let frame = 0;
+  let loopTimer = 0;
   let stage = -1;
+  const loopPauseMs = 1400;
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const smooth = (n) => { const x = clamp(n, 0, 1); return x * x * (3 - 2 * x); };
   const opacity = (element, value) => element.setAttribute('opacity', String(clamp(value, 0, 1)));
@@ -134,7 +139,11 @@
     timeLabel.textContent = `0:${String(whole).padStart(2, '0')} / 0:10`;
     progress.setAttribute('aria-valuetext', `${whole} seconds of 10 seconds, ${descriptions[index][0]}`);
   }
+  function clearLoopTimer() {
+    if (loopTimer) { clearTimeout(loopTimer); loopTimer = 0; }
+  }
   function setPlaying(value) {
+    clearLoopTimer();
     playing = value;
     previousTime = null;
     cancelAnimationFrame(frame);
@@ -146,20 +155,56 @@
     if (previousTime !== null) elapsed = Math.min(duration, elapsed + now - previousTime);
     previousTime = now;
     render();
-    if (elapsed >= duration) setPlaying(false);
-    else frame = requestAnimationFrame(tick);
+    if (elapsed >= duration) {
+      if (!userPaused && inView && !document.hidden) {
+        previousTime = null;
+        loopTimer = setTimeout(() => {
+          loopTimer = 0;
+          if (!userPaused && inView && !document.hidden) {
+            elapsed = 0;
+            render();
+            frame = requestAnimationFrame(tick);
+          }
+        }, loopPauseMs);
+      } else {
+        setPlaying(false);
+      }
+    } else {
+      frame = requestAnimationFrame(tick);
+    }
   }
   play.addEventListener('click', () => {
-    if (playing) { setPlaying(false); return; }
+    if (playing) { userPaused = true; setPlaying(false); return; }
+    userPaused = false;
     if (elapsed >= duration) { elapsed = 0; render(); }
     setPlaying(true);
   });
-  replay.addEventListener('click', () => { elapsed = 0; render(); setPlaying(true); });
-  progress.addEventListener('input', () => { setPlaying(false); elapsed = Number(progress.value) * 100; render(); });
-  steps.forEach((button, index) => button.addEventListener('click', () => { setPlaying(false); elapsed = stageStarts[index]; render(); }));
-  document.addEventListener('visibilitychange', () => { if (document.hidden && playing) setPlaying(false); });
+  replay.addEventListener('click', () => { userPaused = false; elapsed = 0; render(); setPlaying(true); });
+  progress.addEventListener('input', () => { userPaused = true; setPlaying(false); elapsed = Number(progress.value) * 100; render(); });
+  steps.forEach((button, index) => button.addEventListener('click', () => { userPaused = true; setPlaying(false); elapsed = stageStarts[index]; render(); }));
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (playing || loopTimer) setPlaying(false);
+    } else if (!reducedMotion && inView && !userPaused && !playing) {
+      if (elapsed >= duration) { elapsed = 0; render(); }
+      setPlaying(true);
+    }
+  });
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver((entries) => { if (!entries[0].isIntersecting && playing) setPlaying(false); }, { threshold: 0 }).observe(root);
+    new IntersectionObserver((entries) => {
+      inView = entries[0].isIntersecting;
+      if (inView) {
+        if (!reducedMotion && !userPaused && !playing && !document.hidden) {
+          if (elapsed >= duration) { elapsed = 0; render(); }
+          setPlaying(true);
+        }
+      } else if (playing || loopTimer) {
+        setPlaying(false);
+      }
+    }, { threshold: 0.25 }).observe(root);
+  } else if (!reducedMotion) {
+    inView = true;
+    setPlaying(true);
   }
   person.setAttribute('transform', 'translate(685 267)');
   controls.hidden = false;
