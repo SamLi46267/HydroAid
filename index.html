@@ -1,1199 +1,1219 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AquaSentry — Autonomous Water Rescue Robot</title>
-<meta name="description" content="AquaSentry is a portable, AI-powered water rescue robot that detects a drowning person in real time and automatically launches a self-inflating lifebuoy. National Gold Award, China International College Students' Innovation Competition 2025." />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AquaSentry (Hydro AI-D) | Autonomous Waterfront Flotation-Assistance Prototype</title>
+<meta name="description" content="AquaSentry (Hydro AI-D) is a portable ~9 kg shore-mounted robotics prototype using computer vision and a two-axis friction launcher to deliver a self-inflating lifebuoy within 10–30 m. National Gold-level Innovation Potential Award, CICSIC 2025." />
+<link rel="canonical" href="https://hydroaid.cn/" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://hydroaid.cn/" />
+<meta property="og:title" content="AquaSentry (Hydro AI-D) | Autonomous Waterfront Flotation Assistance" />
+<meta property="og:description" content="Student-engineered shore-mounted rescue robotics prototype delivering self-inflating flotation assistance. CICSIC 2025 National Gold-level Innovation Potential Award." />
+<meta property="og:image" content="https://hydroaid.cn/assets/img/aquasentry-cad-cutout.png" />
+<meta name="theme-color" content="#041320" />
+<link rel="icon" href="assets/img/aquasentry-logo.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48" />
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2" />
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=2" />
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2" />
-<link rel="stylesheet" href="assets/css/style.css?v=loopsii-6" />
-<link rel="stylesheet" href="assets/css/sequence.css?v=loopsii-6" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/style.css?v=wc-1" />
+<link rel="stylesheet" href="assets/css/sequence.css?v=wc-1" />
+<noscript><style>.seq-static{display:block!important}.seq-controls{display:none!important}</style></noscript>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
-<!-- ===================== FLOATING MORPHING NAV ===================== -->
-<header class="nav" id="nav">
-  <div class="nav__shell">
-    <div class="nav__bar">
-      <a class="brand" href="#top" aria-label="AquaSentry home">
-        <img class="brand__mark" src="assets/img/aquasentry-logo.png?v=2" width="34" height="34" alt="" />
-        <span class="brand__text">
-          <span class="brand__name">AquaSentry</span>
-          <span class="brand__tag">Hydro AI-D</span>
-        </span>
-      </a>
+<!-- ===================== ADAPTIVE HEADER ===================== -->
+<header class="hdr" id="hdr">
+  <div class="hdr__in">
+    <a class="brand" href="#top" aria-label="AquaSentry home">
+      <img class="brand__logo" src="assets/img/aquasentry-logo.png" alt="" width="30" height="30" />
+      <span class="brand__txt">
+        <span class="brand__name">AquaSentry</span>
+        <span class="brand__sub">Hydro AI-D</span>
+      </span>
+    </a>
 
-      <nav class="nav__links" aria-label="Main navigation">
-        <a href="#overview">Overview</a>
-        <a href="#how-it-works">Sequence</a>
-        <a href="#technology">Technology</a>
-        <a href="#film">Film</a>
-        <a href="#partners">Deployment</a>
-        <a href="#team">Team</a>
-      </nav>
+    <nav class="hdr__nav" aria-label="Primary navigation">
+      <a class="hdr__link" href="#origin">Origin</a>
+      <a class="hdr__link" href="#how-it-works">Sequence</a>
+      <a class="hdr__link" href="#technology">Engineering</a>
+      <a class="hdr__link" href="#journey">Journey</a>
+      <a class="hdr__link" href="#validation">Validation</a>
+      <a class="hdr__link" href="#awards">Awards</a>
+      <a class="hdr__link" href="#film">Film</a>
+      <a class="hdr__link" href="#team">Team</a>
+    </nav>
 
-      <a class="split-cta split-cta--sm nav__cta" href="#contact" data-wipe-cta>
-        <span class="split-cta__orb" aria-hidden="true">
-          <span class="wipe-layer wipe-layer--sage"></span>
-          <span class="wipe-layer wipe-layer--sky"></span>
-          <span class="wipe-layer wipe-layer--coral"></span>
-          <span class="wipe-layer wipe-layer--aqua"></span>
-          <svg class="split-cta__arrow split-cta__arrow--out" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <svg class="split-cta__arrow split-cta__arrow--in" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-        <span class="split-cta__pill">
-          <span class="wipe-layer wipe-layer--sage"></span>
-          <span class="wipe-layer wipe-layer--sky"></span>
-          <span class="wipe-layer wipe-layer--coral"></span>
-          <span class="wipe-layer wipe-layer--aqua"></span>
-          <span class="split-cta__text">Partner with us</span>
-        </span>
-      </a>
+    <a class="hdr__cta" href="#contact">Partner / Contact</a>
 
-      <button class="nav__toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-drawer">
-        <span></span>
-      </button>
-    </div>
-
-    <div class="nav__drawer" id="mobile-drawer" hidden>
-      <a href="#overview">Overview</a>
-      <a href="#how-it-works">Sequence</a>
-      <a href="#technology">Technology</a>
-      <a href="#film">Film</a>
-      <a href="#partners">Deployment</a>
-      <a href="#team">Team</a>
-      <a class="split-cta split-cta--full" href="#contact" data-wipe-cta>
-        <span class="split-cta__orb" aria-hidden="true">
-          <span class="wipe-layer wipe-layer--sage"></span>
-          <span class="wipe-layer wipe-layer--sky"></span>
-          <span class="wipe-layer wipe-layer--coral"></span>
-          <span class="wipe-layer wipe-layer--aqua"></span>
-          <svg class="split-cta__arrow split-cta__arrow--out" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <svg class="split-cta__arrow split-cta__arrow--in" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-        <span class="split-cta__pill">
-          <span class="wipe-layer wipe-layer--sage"></span>
-          <span class="wipe-layer wipe-layer--sky"></span>
-          <span class="wipe-layer wipe-layer--coral"></span>
-          <span class="wipe-layer wipe-layer--aqua"></span>
-          <span class="split-cta__text">Partner with us</span>
-        </span>
-      </a>
-    </div>
+    <button class="hdr__burger" id="burger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="drawer">
+      <span></span>
+      <span></span>
+    </button>
   </div>
+  <div class="hdr__progress" aria-hidden="true"></div>
 </header>
 
-<main>
-<!-- ===================== HERO & OVERVIEW ===================== -->
-<section class="hero" id="top">
-  <div class="container">
-    <div class="hero__head">
-      <div class="hero__title-col">
-        <p class="hand-eyebrow reveal-hero">2025 National Gold · Innovation Potential Award · Top 20 nationwide</p>
-        <h1 class="hero__h1" data-split-reveal>
-          Autonomous rescue<br />
-          for your
-          <span class="cycle" data-cycle-words="pools,lakes,parks,coastlines" aria-live="polite">
-            <span class="cycle__word is-active">pools</span>
-          </span>
-        </h1>
-      </div>
+<!-- Mobile Drawer -->
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Site navigation" hidden>
+  <div class="drawer__head">
+    <span class="brand">
+      <img class="brand__logo" src="assets/img/aquasentry-logo.png" alt="" width="28" height="28" />
+      <span class="brand__txt">
+        <span class="brand__name">AquaSentry</span>
+        <span class="brand__sub">Hydro AI-D</span>
+      </span>
+    </span>
+    <button class="drawer__close" id="drawer-close" type="button" aria-label="Close navigation menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <nav class="drawer__links" aria-label="Mobile navigation">
+    <a href="#top">Overview <span>01</span></a>
+    <a href="#origin">Origin &amp; Context <span>02</span></a>
+    <a href="#how-it-works">2D Rescue Sequence <span>03</span></a>
+    <a href="#technology">Four Subsystems <span>04</span></a>
+    <a href="#journey">Engineering Journey <span>05</span></a>
+    <a href="#validation">Evidence &amp; Limits <span>06</span></a>
+    <a href="#deployment">Proposed Pilots <span>07</span></a>
+    <a href="#awards">Awards &amp; IP <span>08</span></a>
+    <a href="#film">Competition Film <span>09</span></a>
+    <a href="#team">Team <span>10</span></a>
+    <a href="#contact">Contact <span>11</span></a>
+  </nav>
+  <div class="drawer__meta">
+    <a href="tel:+8613302335588">+86 133 0233 5588</a>
+    <a href="mailto:lilcash_2023@outlook.com">lilcash_2023@outlook.com</a>
+    <span>Tianhe District, Guangzhou, China</span>
+  </div>
+</div>
 
-      <div class="hero__copy-col reveal-hero">
-        <p class="hero__lead">
-          AquaSentry watches the water, identifies a drowning person in real time, tracks the target
-          and fires a self-inflating lifebuoy — automatically. Rescue no longer depends on who
-          happens to be looking.
-        </p>
-        <div class="hero__actions">
-          <div class="cta-pulse-wrap" data-pulse-wrap>
-            <span class="cta-pulse-ring cta-pulse-ring--1" aria-hidden="true"></span>
-            <span class="cta-pulse-ring cta-pulse-ring--2" aria-hidden="true"></span>
-            <span class="cta-pulse-ring cta-pulse-ring--3" aria-hidden="true"></span>
-            <a class="split-cta" href="#film" data-wipe-cta>
-              <span class="split-cta__orb" aria-hidden="true">
-                <span class="wipe-layer wipe-layer--sage"></span>
-                <span class="wipe-layer wipe-layer--sky"></span>
-                <span class="wipe-layer wipe-layer--coral"></span>
-                <span class="wipe-layer wipe-layer--aqua"></span>
-                <svg class="split-cta__arrow split-cta__arrow--out" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <svg class="split-cta__arrow split-cta__arrow--in" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </span>
-              <span class="split-cta__pill">
-                <span class="wipe-layer wipe-layer--sage"></span>
-                <span class="wipe-layer wipe-layer--sky"></span>
-                <span class="wipe-layer wipe-layer--coral"></span>
-                <span class="wipe-layer wipe-layer--aqua"></span>
-                <span class="split-cta__text">Watch competition film</span>
-              </span>
-            </a>
-          </div>
-          <a class="pill-btn" href="#how-it-works">Explore sequence</a>
-        </div>
-      </div>
-    </div>
+<main id="main">
+<!-- ===================== 01. HERO ===================== -->
+<section class="hero" id="top" data-nav-theme="dark">
+  <div class="hero__caustics" aria-hidden="true">
+    <svg viewBox="0 0 1440 860" preserveAspectRatio="none" fill="none">
+      <path class="hero__wave-a" d="M-80 610 C 180 560, 420 650, 720 600 C 1020 550, 1260 630, 1520 590" stroke="rgba(52,205,224,0.22)" stroke-width="1.2" />
+      <path class="hero__wave-b" d="M-80 675 C 210 720, 490 640, 760 690 C 1040 740, 1290 660, 1520 700" stroke="rgba(52,205,224,0.14)" stroke-width="1" />
+      <path class="hero__wave-a" d="M-80 745 C 260 705, 520 785, 840 740 C 1100 705, 1320 765, 1520 735" stroke="rgba(180,214,232,0.12)" stroke-width="1" />
+      <path d="M980 0 L1180 860" stroke="rgba(52,205,224,0.06)" stroke-width="90" />
+    </svg>
   </div>
 
-  <!-- 4-Node Architectural Wireframe Hero Stage -->
-  <div class="wf-band" id="overview">
-    <div class="wf-frame" data-wf-stage data-wf-draw>
-      <div class="wf-perimeter" aria-hidden="true">
-        <span class="wf-line wf-line--t"></span>
-        <span class="wf-line wf-line--r"></span>
-        <span class="wf-line wf-line--b"></span>
-        <span class="wf-line wf-line--l"></span>
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <p class="hero__eyebrow">CICSIC 2025 · National Gold · Innovation Potential Award</p>
+      <h1 class="hero__title">Autonomous waterfront <em>flotation assistance</em></h1>
+      <p class="hero__lead">
+        AquaSentry (Hydro AI-D) is a portable, ~9 kg shore-mounted robotics prototype engineered by six students to detect a person in distress using offline computer vision and launch a self-inflating lifebuoy across a 10–30 m shoreline zone to support trained responders.
+      </p>
+
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#how-it-works">Explore 2D Sequence</a>
+        <a class="btn btn--outline-dark" href="#film">Watch Competition Film</a>
+        <a class="btn btn--ghost-link" href="#awards">Awards &amp; IP →</a>
       </div>
-      <span class="wf-node wf-node--tl" aria-hidden="true"></span>
-      <span class="wf-node wf-node--tr" aria-hidden="true"></span>
-      <span class="wf-node wf-node--bl" aria-hidden="true"></span>
-      <span class="wf-node wf-node--br" aria-hidden="true"></span>
 
-      <span class="wf-tag wf-tag--tl">DETECT</span>
-      <span class="wf-tag wf-tag--tr">TRACK</span>
-      <span class="wf-tag wf-tag--bl">AIM</span>
-      <span class="wf-tag wf-tag--br">LAUNCH</span>
-
-      <div class="mosaic" aria-label="AquaSentry autonomous water rescue robot showcase">
-        <!-- Left Bauhaus geometric column -->
-        <div class="mosaic__wing mosaic__wing--left" aria-hidden="true">
-          <div class="m-tile m-tile--sky m-tile--circle" data-mosaic-tile>
-            <span class="m-tile__label">24/7</span>
-            <span class="m-tile__sub">WATCH</span>
-          </div>
-          <div class="m-tile m-tile--sage m-tile--arch" data-mosaic-tile>
-            <svg class="m-tile__icon" viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="24" stroke="#06232f" stroke-width="2.5"/><path d="M40 16v48M16 40h48" stroke="#06232f" stroke-width="2" stroke-dasharray="4 4"/></svg>
-            <span class="m-tile__label">2-DOF</span>
-            <span class="m-tile__sub">AUTO AIM</span>
-          </div>
-          <div class="m-tile m-tile--coral m-tile--wedge" data-mosaic-tile>
-            <span class="m-tile__label">60 s</span>
-            <span class="m-tile__sub">DEPLOY</span>
-          </div>
-          <div class="m-tile m-tile--steel m-tile--pill" data-mosaic-tile>
-            <svg class="m-tile__icon m-tile__icon--wide" viewBox="0 0 100 44" fill="none"><path d="M8 26c12-14 24-14 36 0s24 14 36 0 12-7 16-4" stroke="#06232f" stroke-width="3.5" stroke-linecap="round"/></svg>
-            <span class="m-tile__label">AUTO</span>
-            <span class="m-tile__sub">LIFEBUOY</span>
-          </div>
+      <div class="hero__specs" role="list" aria-label="Headline prototype specifications">
+        <div class="hero__spec" role="listitem">
+          <strong>~9 kg</strong>
+          <span>Detachable portable chassis</span>
         </div>
-
-        <!-- Center Robot CAD Showcase -->
-        <figure class="mosaic__center">
-          <div class="mosaic__badge-row">
-            <span class="mono-chip">YOLOv8n · PID · 2-DOF</span>
-            <span class="mono-chip mono-chip--coral">TARGET LOCKED · ARMED</span>
-          </div>
-          <img class="mosaic__robot" src="assets/img/banner-1-gIGYr_IW.png" alt="AquaSentry autonomous water rescue robot CAD render showing four-roller friction launcher and rotating turret" />
-          <figcaption class="mosaic__caption">
-            <span>Portable 9 kg detachable platform</span>
-            <span>Two-person carry · deployed in 60 s</span>
-          </figcaption>
-        </figure>
-
-        <!-- Right Bauhaus geometric column -->
-        <div class="mosaic__wing mosaic__wing--right" aria-hidden="true">
-          <div class="m-tile m-tile--aqua m-tile--quarter" data-mosaic-tile>
-            <span class="m-tile__label">10–30 m</span>
-            <span class="m-tile__sub">RANGE</span>
-          </div>
-          <div class="m-tile m-tile--navy m-tile--diamond" data-mosaic-tile>
-            <svg class="m-tile__icon" viewBox="0 0 80 80" fill="none"><rect x="20" y="20" width="40" height="40" rx="8" stroke="#bce6fa" stroke-width="2.5"/><circle cx="40" cy="40" r="9" fill="#fa8e66"/></svg>
-            <span class="m-tile__label">YOLOv8n</span>
-            <span class="m-tile__sub">VISION AI</span>
-          </div>
-          <div class="m-tile m-tile--sky m-tile--half" data-mosaic-tile>
-            <span class="m-tile__label">OFFLINE</span>
-            <span class="m-tile__sub">LOCAL GPU</span>
-          </div>
-          <div class="m-tile m-tile--sage m-tile--block" data-mosaic-tile>
-            <span class="m-tile__label">STM32</span>
-            <span class="m-tile__sub">IMU + PID</span>
-          </div>
+        <div class="hero__spec" role="listitem">
+          <strong>2-DOF</strong>
+          <span>Yaw turntable &amp; pitch arm</span>
+        </div>
+        <div class="hero__spec" role="listitem">
+          <strong>10–30 m</strong>
+          <span>Prototype launch envelope</span>
+        </div>
+        <div class="hero__spec" role="listitem">
+          <strong>YOLOv8n</strong>
+          <span>Offline local GPU detection</span>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- Unified Telemetry Stats & 3 Core Advantages -->
-  <div class="container">
-    <div class="telemetry reveal">
-      <div class="telemetry__cell">
-        <div class="telemetry__num"><span data-count="98.7" data-decimals="1">98.7</span><i>%</i></div>
-        <div class="telemetry__label">Recognition accuracy</div>
-        <p>Trained on 12,000 labelled drowning images with data augmentation.</p>
+    <div class="hero__visual">
+      <div class="hero__stage" id="hero-stage">
+        <svg class="hero__rings" viewBox="0 0 500 440" fill="none" aria-hidden="true">
+          <circle cx="250" cy="224" r="204" stroke="rgba(52,205,224,0.16)" stroke-width="1" stroke-dasharray="3 6" />
+          <circle cx="250" cy="224" r="158" stroke="rgba(180,214,232,0.14)" stroke-width="1" />
+          <line x1="28" y1="224" x2="64" y2="224" stroke="rgba(52,205,224,0.38)" stroke-width="1" />
+          <line x1="436" y1="224" x2="472" y2="224" stroke="rgba(52,205,224,0.38)" stroke-width="1" />
+          <line x1="250" y1="14" x2="250" y2="44" stroke="rgba(52,205,224,0.38)" stroke-width="1" />
+        </svg>
+        <img class="hero__cad" src="assets/img/aquasentry-cad-cutout.png" width="948" height="816" fetchpriority="high" decoding="sync"
+             alt="CAD assembly render of the AquaSentry (Hydro AI-D) shore-mounted robot showing circular azimuth ring, geared pitch bracket, twin brushless motors, four friction rollers, and orange self-inflating lifebuoy capsule" />
       </div>
-      <div class="telemetry__cell">
-        <div class="telemetry__num"><span data-count="2">2</span><i>ms</i></div>
-        <div class="telemetry__label">Inference per frame</div>
-        <p>Local offline inference on an NVIDIA GeForce RTX 3060 Laptop GPU.</p>
-      </div>
-      <div class="telemetry__cell">
-        <div class="telemetry__num"><span data-count="9">9</span><i>kg</i></div>
-        <div class="telemetry__label">Total system weight</div>
-        <p>Detachable, two-person carry, deployable in under a minute.</p>
-      </div>
-      <div class="telemetry__cell">
-        <div class="telemetry__num"><span data-count="1.12" data-decimals="2">1.12</span><i>%</i></div>
-        <div class="telemetry__label">Packet loss rate</div>
-        <p>Stable multi-protocol link between vision, control and launcher.</p>
-      </div>
-    </div>
-
-    <div class="pillars">
-      <div class="pillars__intro reveal">
-        <span class="hand-eyebrow">What is AquaSentry</span>
-        <h2 class="h2" data-split-reveal>A rescue robot that acts before the crowd reacts</h2>
-        <p class="lead">
-          Through innovative hardware design and cutting-edge software technology, AquaSentry
-          locates a drowning person across water environments and automatically launches a
-          self-inflating lifebuoy — improving rescue efficiency and reducing dependence on manpower.
-        </p>
-      </div>
-
-      <div class="pillars__grid">
-        <article class="pillar-card reveal">
-          <div class="pillar-card__top">
-            <span class="hand-index">01</span>
-            <span class="stage-pill">AUTOMATION</span>
-          </div>
-          <h3 class="h3">High degree of automation</h3>
-          <p>
-            Powered by an advanced YOLOv8n algorithm and a PID control system, AquaSentry identifies
-            the drowning person and launches the lifebuoy with precision — with no human
-            intervention required.
-          </p>
-          <div class="pillar-card__meta">Detect → track → launch, fully unattended</div>
-        </article>
-
-        <article class="pillar-card reveal reveal-delay-1">
-          <div class="pillar-card__top">
-            <span class="hand-index">02</span>
-            <span class="stage-pill">PORTABILITY</span>
-          </div>
-          <h3 class="h3">Portability &amp; multi-scenario adaptability</h3>
-          <p>
-            A detachable design weighing only 9 kg makes AquaSentry easy to carry and deploy. It
-            works efficiently in indoor pools, outdoor lakes and post-disaster emergency rescue
-            alike.
-          </p>
-          <div class="pillar-card__meta">One system · pools, lakes, flood response</div>
-        </article>
-
-        <article class="pillar-card reveal reveal-delay-2">
-          <div class="pillar-card__top">
-            <span class="hand-index">03</span>
-            <span class="stage-pill">PRECISION</span>
-          </div>
-          <h3 class="h3">Low latency &amp; high precision</h3>
-          <p>
-            The combination of hardware and software keeps every rescue task accurate even under
-            high-pressure conditions, outperforming comparable products by a wide margin.
-          </p>
-          <div class="pillar-card__meta">2 ms inference · 1.12% packet loss rate</div>
-        </article>
+      <div class="hero__stage-caption">
+        <span>CAD Assembly Render · Hydro AI-D Rev. Prototype</span>
+        <span>4-Roller Friction Launcher · STM32 / IMU</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===================== DARK 3-PHASE CLIP-PATH CRISIS REVEAL ===================== -->
-<section class="crisis-track" id="why-automation" data-dark-section data-crisis-track aria-labelledby="crisis-title">
-  <div class="crisis-sticky">
-    <div class="crisis-canvas" data-crisis-canvas>
-      <div class="crisis-wf">
-        <span class="wf-node wf-node--light wf-node--tl" aria-hidden="true"></span>
-        <span class="wf-node wf-node--light wf-node--tr" aria-hidden="true"></span>
-        <span class="wf-node wf-node--light wf-node--bl" aria-hidden="true"></span>
-        <span class="wf-node wf-node--light wf-node--br" aria-hidden="true"></span>
-
-        <div class="crisis-top">
-          <div class="crisis-tl" data-crisis-tl>
-            <span class="hand-eyebrow hand-eyebrow--light">Why automation matters</span>
-            <h2 class="crisis-corner-title" id="crisis-title">Built for the<br />worst minute</h2>
-          </div>
-          <div class="crisis-top__meta">
-            <span class="mono-chip mono-chip--dark">SURFACE SURVEILLANCE</span>
-            <span class="mono-chip mono-chip--dark">ZERO HUMAN DELAY</span>
-          </div>
-        </div>
-
-        <div class="crisis-center">
-          <div class="crisis-stat-group" data-crisis-stats>
-            <div class="crisis-stat">
-              <span class="crisis-stat__big">&lt;11.34<i>%</i></span>
-              <span class="crisis-stat__cap">Drowning incidents in China ending in a successful rescue</span>
-            </div>
-            <div class="crisis-stat-divider" aria-hidden="true"></div>
-            <div class="crisis-stat">
-              <span class="crisis-stat__big crisis-stat__big--aqua">27<i>min</i></span>
-              <span class="crisis-stat__cap">Golden rescue window stretched by rapid lifebuoy delivery</span>
-            </div>
-          </div>
-
-          <div class="crisis-parens" aria-label="Water rescue challenges solved by automation">
-            <span class="crisis-paren crisis-paren--l" data-crisis-paren-l aria-hidden="true">(</span>
-            <div class="crisis-pills" data-crisis-pills>
-              <span class="crisis-pill" data-crisis-pill="0">Murky water</span>
-              <span class="crisis-pill" data-crisis-pill="1">No lifeguard watching</span>
-              <span class="crisis-pill crisis-pill--coral" data-crisis-pill="2">Seconds to intervene</span>
-              <span class="crisis-pill" data-crisis-pill="3">Surface glare &amp; clutter</span>
-              <span class="crisis-pill" data-crisis-pill="4">Rescuer entry risk</span>
-              <span class="crisis-pill crisis-pill--sky" data-crisis-pill="5">Offline edge inference</span>
-            </div>
-            <span class="crisis-paren crisis-paren--r" data-crisis-paren-r aria-hidden="true">)</span>
-          </div>
-        </div>
-
-        <div class="crisis-bottom">
-          <ul class="crisis-points">
-            <li>Continuous monitoring instead of occasional human watch.</li>
-            <li>A lifebuoy reaches the person without a rescuer entering the water.</li>
-            <li>One 9 kg kit covers pools, lakes and post-disaster flood scenes.</li>
-          </ul>
-          <div class="crisis-corner-title crisis-corner-title--right" data-crisis-br aria-hidden="true">
-            removing the<br /><em>slowest link</em>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== INTERACTIVE RESCUE SEQUENCE ===================== -->
-<section class="section sequence-section" id="how-it-works" aria-labelledby="sequence-title">
+<!-- ===================== 02. ORIGIN & VERIFIED CONTEXT ===================== -->
+<section class="band band--studio" id="origin" data-nav-theme="light" aria-labelledby="origin-title">
   <div class="container">
-    <div class="sequence-heading reveal">
+    <div class="sec-head reveal">
       <div>
-        <span class="hand-eyebrow">How AquaSentry works</span>
-        <h2 class="h2" id="sequence-title" data-split-reveal>From a splash in the water to a lifebuoy on the way</h2>
+        <span class="sec-eyebrow">02 · Origin &amp; Real-World Context</span>
+        <h2 class="sec-title" id="origin-title">Why earlier <em>flotation matters</em></h2>
       </div>
-      <p class="lead">
-        Five autonomous stages executed entirely on the device — watch, identify, calculate, track
-        and launch without waiting for a human operator. Illustrative concept; not test footage.
+      <p class="sec-lead">
+        When open-water visibility drops, responders lose critical seconds before reaching a swimmer in distress. AquaSentry explores one narrow, practical question: can a compact shoreline unit put buoyancy on the water sooner?
       </p>
     </div>
 
-    <div class="wf-card sequence" data-sequence data-wf-draw>
-      <div class="wf-perimeter" aria-hidden="true">
-        <span class="wf-line wf-line--t"></span>
-        <span class="wf-line wf-line--r"></span>
-        <span class="wf-line wf-line--b"></span>
-        <span class="wf-line wf-line--l"></span>
-      </div>
-      <span class="wf-node wf-node--tl" aria-hidden="true"></span>
-      <span class="wf-node wf-node--tr" aria-hidden="true"></span>
-      <span class="wf-node wf-node--bl" aria-hidden="true"></span>
-      <span class="wf-node wf-node--br" aria-hidden="true"></span>
-
-      <div class="sequence-topbar">
-        <span class="mono-chip">ON-DEVICE RESCUE LOOP</span>
-        <span class="sequence-topbar__spec" data-sequence-spec>Always on · ultra-high-speed industrial camera</span>
+    <div class="origin-grid">
+      <div class="origin-story reveal">
+        <h3>Project origin</h3>
+        <p>
+          AquaSentry began after a drowning incident occurred near our school, where murky water conditions and the lack of immediately available shoreline flotation complicated the response. Drawing on skills built through FIRST Robotics Competition (FRC) engineering, six students set out to design a portable shore-mounted prototype capable of detecting distress cues and delivering a self-inflating lifebuoy quickly.
+        </p>
+        <p>
+          Rather than attempting to build an autonomous swimming vessel, the team kept the unit on the bank for simple recovery, rapid setup by two people, and clear maintenance access. All computer vision runs locally on an attached laptop GPU (graphics processing unit) so detection does not depend on cloud connectivity at remote reservoirs or campus lakes.
+        </p>
+        <div class="boundary-note">
+          <strong>Safety scope:</strong> AquaSentry is a student-built prototype intended strictly to assist human responders by delivering temporary flotation earlier. It does not guarantee rescue outcomes and cannot replace trained lifeguards, supervision, or water-safety infrastructure.
+        </div>
       </div>
 
-      <div class="sequence-scene">
-        <svg viewBox="0 0 960 430" role="img" aria-labelledby="sequence-svg-title sequence-svg-desc">
-          <title id="sequence-svg-title">AquaSentry rescue sequence</title>
-          <desc id="sequence-svg-desc">An illustration shows the AquaSentry launcher beside water, detecting and tracking a person, estimating distance and elevation, aiming, and delivering an inflatable lifebuoy.</desc>
+      <div class="reveal reveal-d1">
+        <div class="who-stats" role="list" aria-label="Verified World Health Organization global drowning data">
+          <div class="who-stat" role="listitem">
+            <span class="who-stat__val">~300,000</span>
+            <span class="who-stat__lbl">Estimated drowning deaths globally every year (~30 deaths per hour).</span>
+          </div>
+          <div class="who-stat" role="listitem">
+            <span class="who-stat__val who-stat__val--accent">92%</span>
+            <span class="who-stat__lbl">Share occurring in low- and middle-income countries where shoreline resources vary widely.</span>
+          </div>
+          <div class="who-stat" role="listitem">
+            <span class="who-stat__val">4th / 3rd</span>
+            <span class="who-stat__lbl">Leading cause of death worldwide for children ages 1–4 (4th) and ages 5–14 (3rd).</span>
+          </div>
+          <div class="who-stat" role="listitem">
+            <span class="who-stat__val">−38%</span>
+            <span class="who-stat__lbl">Global drowning mortality rate decline since 2000 (3.8 per 100,000 in 2021), showing prevention works.</span>
+          </div>
+        </div>
+        <p class="source-caption">
+          Source: World Health Organization (WHO), <em>Global Status Report on Drowning Prevention</em> (December 2024) &amp; WHO Drowning Fact Sheet. Prior site drafts cited unsourced regional rescue percentages and fixed response-window figures; those were removed pending verified primary citations.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 03. FLAGSHIP 5-STAGE 2D RESCUE SEQUENCE ===================== -->
+<section class="band band--navy" id="how-it-works" data-nav-theme="dark" aria-labelledby="seq-heading">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <span class="sec-eyebrow">03 · Interactive 2D Demonstration</span>
+        <h2 class="sec-title" id="seq-heading">Detect, track, calculate, <em>aim and launch</em></h2>
+      </div>
+      <p class="sec-lead">
+        A continuous waterfront schematic drawn from the actual Hydro AI-D CAD proportions — circular yaw turntable, geared pitch bracket, and four-roller launcher head. Use the controls or scrubber to inspect every stage at your own pace.
+      </p>
+    </div>
+
+    <div class="seq-card" id="seq-demo" data-stage="detect" role="region" aria-label="AquaSentry five-stage illustrative rescue sequence">
+      <div class="seq-topbar">
+        <span class="seq-topbar__status" id="seq-status">STAGE 01 / 05 · DETECT</span>
+        <span class="seq-topbar__tag">Simulated Sequence · Illustrative Concept (Not Live Telemetry)</span>
+      </div>
+
+      <div class="seq-stage">
+        <svg class="seq-svg" viewBox="0 0 960 440" role="img" aria-label="Side-view waterfront illustration showing the shore-mounted AquaSentry CAD mechanism scanning the water, tracking a swimmer, estimating a parabolic arc, elevating its launcher head, and delivering a self-inflating lifebuoy.">
           <defs>
-            <linearGradient id="sequence-water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d5eff9"/><stop offset="1" stop-color="#9ecce0"/></linearGradient>
-            <linearGradient id="sequence-person-ink" x1="0" y1="16" x2="0" y2="28" gradientUnits="userSpaceOnUse"><stop stop-color="#06232f"/><stop offset="1" stop-color="#2c6b7d"/></linearGradient>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#051726" />
+              <stop offset="68%" stop-color="#0a2b42" />
+              <stop offset="100%" stop-color="#0e3c56" />
+            </linearGradient>
+            <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0f5c78" />
+              <stop offset="28%" stop-color="#093d54" />
+              <stop offset="100%" stop-color="#031522" />
+            </linearGradient>
+            <linearGradient id="fovGrad" x1="0" y1="0" x2="1" y2="0.2">
+              <stop offset="0%" stop-color="#34cde0" stop-opacity="0.34" />
+              <stop offset="100%" stop-color="#34cde0" stop-opacity="0.03" />
+            </linearGradient>
+            <linearGradient id="dockGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#324756" />
+              <stop offset="100%" stop-color="#14222c" />
+            </linearGradient>
+            <linearGradient id="causticGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#5ae0f0" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#5ae0f0" stop-opacity="0" />
+            </linearGradient>
+            <clipPath id="waterClip">
+              <rect x="316" y="274" width="644" height="166" />
+            </clipPath>
           </defs>
-          <rect width="960" height="430" fill="#fafafa"/>
-          <path d="M365 286H960V430H365Z" fill="url(#sequence-water)"/>
-          <path d="M365 286H960" stroke="#0aa2ab" stroke-width="2"/>
-          <path d="M405 322h98m40 38h124m63-43h141m-218 83h105m38-38h96" stroke="#fff" stroke-width="2" opacity=".68"/>
-          <path d="M0 286H365V430H0Z" fill="#eaecec"/>
-          <path d="M0 286H365" fill="none" stroke="#9eb2b8" stroke-width="2"/>
-          <text x="42" y="52" class="sequence-svg-kicker">AQUASENTRY</text>
-          <text x="42" y="75" class="sequence-svg-small">Launcher assembly</text>
-          <text x="914" y="52" text-anchor="end" class="sequence-svg-kicker">ILLUSTRATIVE SEQUENCE</text>
-          <path data-scan d="M284 152L730 192L730 296Z" fill="#12c2c8" fill-opacity=".1" stroke="#0aa2ab" stroke-opacity=".4" stroke-width="1.5"/>
-          <path data-aim d="M283 156L708 245" fill="none" stroke="#fa8e66" stroke-width="2.2" stroke-dasharray="7 7" opacity="0"/>
-          <path data-trajectory d="M283 156Q490 31.6 715 286" fill="none" stroke="#ee5533" stroke-width="2.5" stroke-dasharray="5 8" opacity="0"/>
-          <image href="assets/img/banner-1-gIGYr_IW.png" x="48" y="76" width="258" height="220" preserveAspectRatio="xMidYMid meet" style="mix-blend-mode:multiply"/>
-          <g data-distance-measure opacity="0" fill="none" stroke="#06232f" stroke-width="2">
-            <path data-distance-line d="M315 378H715M315 369v18M715 369v18"/>
-            <path d="M326 372l-11 6 11 6"/><path data-distance-arrow d="M704 372l11 6-11 6"/>
+
+          <!-- Sky / Distant Horizon -->
+          <rect x="0" y="0" width="960" height="274" fill="url(#skyGrad)" />
+          <path d="M316 250 L410 232 L515 244 L645 224 L760 238 L880 226 L960 236 L960 274 L316 274 Z" fill="#062235" opacity="0.72" />
+          <line x1="316" y1="274" x2="960" y2="274" stroke="#34cde0" stroke-width="1.5" opacity="0.55" />
+
+          <!-- Subtle Horizon Scale Markers (Shoreline Datum -> 30 m) -->
+          <g class="seq-mono" font-size="10" fill="#89acc2" opacity="0.75">
+            <line x1="316" y1="274" x2="316" y2="265" stroke="#89acc2" />
+            <text x="316" y="259" text-anchor="middle">0 m</text>
+            <line x1="510" y1="274" x2="510" y2="267" stroke="#89acc2" opacity="0.6" />
+            <text x="510" y="261" text-anchor="middle">5 m</text>
+            <line x1="704" y1="274" x2="704" y2="265" stroke="#34cde0" />
+            <text x="704" y="259" text-anchor="middle" fill="#34cde0">≈9 m</text>
+            <line x1="898" y1="274" x2="898" y2="267" stroke="#89acc2" opacity="0.5" />
+            <text x="898" y="261" text-anchor="middle">14 m</text>
           </g>
-          <text data-distance-label x="515" y="400" text-anchor="middle" opacity="0" class="sequence-svg-measure">d = 9 m · simulated</text>
-          <g data-angle-measure opacity="0" fill="none" stroke="#d35f3c" stroke-width="2">
-            <path d="M310 146h78M310 146l70-42"/>
-            <path d="M350 146a40 40 0 0 0-5.7-20.6"/>
-          </g>
-          <text data-angle-label x="388" y="104" opacity="0" class="sequence-svg-measure sequence-svg-measure--angle" data-angle-text>θ ≈ 31° · simulated</text>
-          <path d="M38 287H329" stroke="#06232f" stroke-width="5"/>
-          <text x="42" y="365" class="sequence-svg-small">Robot illustration based on the product CAD</text>
-          <g data-person transform="translate(685 267)">
-            <g fill="none" stroke="url(#sequence-person-ink)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-              <path data-leg-left d="M-5 38L-15 55l-10 12"/>
-              <path data-leg-right d="M5 38l15 15 5 14"/>
-              <path d="M0 15v25" stroke-width="12"/>
-              <path data-arm-left d="M-6 19l-18-12-12-19"/>
-              <path data-arm-right d="M6 19L24 7l12-19"/>
+
+          <!-- Deep Water Volume + Light Shafts -->
+          <rect x="316" y="274" width="644" height="166" fill="url(#waterGrad)" />
+          <g clip-path="url(#waterClip)">
+            <polygon points="440,274 510,274 575,440 480,440" fill="url(#causticGrad)" />
+            <polygon points="645,274 715,274 795,440 695,440" fill="url(#causticGrad)" />
+            <polygon points="820,274 870,274 935,440 855,440" fill="url(#causticGrad)" opacity="0.7" />
+            <g id="seq-wave-a" opacity="0.55">
+              <path d="M290 278 Q350 270 410 278 T530 278 T650 278 T770 278 T890 278 T1010 278" fill="none" stroke="#68e3f2" stroke-width="1.6" />
+              <path d="M310 306 Q380 300 450 306 T590 306 T730 306 T870 306 T1010 306" fill="none" stroke="#4cc8da" stroke-width="1" opacity="0.45" />
             </g>
-            <circle cx="0" cy="0" r="12" fill="#06232f"/>
+            <g id="seq-wave-b" opacity="0.38">
+              <path d="M270 338 Q350 332 430 338 T590 338 T750 338 T910 338 T1050 338" fill="none" stroke="#9adff0" stroke-width="1" />
+              <path d="M290 378 Q390 372 490 378 T690 378 T890 378 T1060 378" fill="none" stroke="#7ecbe0" stroke-width="0.9" opacity="0.5" />
+            </g>
           </g>
-          <g data-target opacity="0" fill="none" stroke="#0aa2ab" stroke-width="2.5">
-            <path d="M-52 -25v-19h19M33-44h19v19M52 57v19H33M-33 76h-19V57"/>
-            <path d="M-3 -44h6M-3 76h6"/>
+
+          <!-- Shoreline Bulkhead Deck -->
+          <rect x="0" y="294" width="318" height="146" fill="url(#dockGrad)" />
+          <rect x="0" y="286" width="328" height="12" rx="2" fill="#465e6f" />
+          <line x1="0" y1="286" x2="328" y2="286" stroke="#85a6bd" stroke-width="1.2" opacity="0.6" />
+          <!-- Piling / Concrete Joint Detail -->
+          <rect x="292" y="298" width="26" height="142" fill="#1e2f3b" />
+          <line x1="112" y1="298" x2="112" y2="440" stroke="#0d1921" stroke-width="1.5" opacity="0.6" />
+          <line x1="212" y1="298" x2="212" y2="440" stroke="#0d1921" stroke-width="1.5" opacity="0.6" />
+          <text x="26" y="328" class="seq-mono" font-size="10" fill="#9fb6c7" letter-spacing="0.1em">SHORELINE DECK · 0.0 m DATUM</text>
+          <text x="26" y="346" class="seq-mono" font-size="9.5" fill="#6f8da3">Hydro AI-D portable base (~9 kg)</text>
+
+          <!-- Optical Vision FOV Cone (Stage 01) -->
+          <polygon id="seq-fov-cone" points="256,226 785,152 805,310" fill="url(#fovGrad)" opacity="0.8" />
+          <line x1="256" y1="226" x2="785" y2="152" stroke="#34cde0" stroke-width="0.9" stroke-dasharray="4 5" opacity="0.45" />
+
+          <!-- Ballistic Trajectory Arc (Stage 03–05) -->
+          <path id="seq-arc-ghost" d="M 266 210 Q 478 42 690 274" fill="none" stroke="#b4d6e8" stroke-width="1.2" stroke-dasharray="2 7" opacity="0" />
+          <path id="seq-arc-path" d="M 266 210 Q 478 42 690 274" fill="none" stroke="#34cde0" stroke-width="2.2" stroke-linecap="round" opacity="0" />
+
+          <!-- Illustrative Physics Callout Card (Stage 03) -->
+          <g id="seq-calc-card" opacity="0">
+            <rect x="384" y="42" width="222" height="86" rx="6" fill="#041320" fill-opacity="0.9" stroke="#34cde0" stroke-opacity="0.5" stroke-width="1" />
+            <text x="398" y="61" class="seq-mono" font-size="9.5" fill="#34cde0" letter-spacing="0.08em">SIMULATED ESTIMATE (NO WIND)</text>
+            <text x="398" y="80" class="seq-mono" font-size="12" fill="#ffffff" font-weight="600">d ≈ 9.0 m   ·   θ ≈ 31.0°</text>
+            <text x="398" y="98" class="seq-mono" font-size="11" fill="#b4c8d6">v₀ ≈ 10.0 m/s  ·  Δt ≈ 1.05 s</text>
+            <text x="398" y="116" class="seq-mono" font-size="9" fill="#89acc2">Conceptual physics — not measured data</text>
           </g>
-          <g data-capsule opacity="0"><rect x="-13" y="-7" width="26" height="14" rx="7" fill="#fa8e66" stroke="#8a3818" stroke-width="2"/><path d="M-2-7v14M3-7v14" stroke="#fff" stroke-width="2"/></g>
-          <g data-buoy opacity="0"><ellipse rx="38" ry="13" fill="none" stroke="#ff6a45" stroke-width="10"/><path d="M-33-6l8 4m50 0 8-4M-31 8l8-4m46 0 8 4" stroke="#fff" stroke-width="5"/></g>
-          <circle data-splash cx="0" cy="0" r="1" fill="none" stroke="#fff" stroke-width="3" opacity="0"/>
+
+          <!-- Swimmer Surface Ripple -->
+          <ellipse id="seq-swimmer-ripple" cx="720" cy="276" rx="34" ry="6" fill="none" stroke="#85e9f5" stroke-width="1.3" opacity="0.5" />
+
+          <!-- Legible Geometric Swimmer Silhouette (Upper Body Treading Water) -->
+          <g id="seq-swimmer" transform="translate(720,266)">
+            <ellipse cx="0" cy="14" rx="22" ry="6" fill="#031522" opacity="0.55" />
+            <!-- Raised arms -->
+            <path d="M-8 6 Q-20 -4 -26 -14" stroke="#f0f6fa" stroke-width="4.8" stroke-linecap="round" fill="none" />
+            <path d="M8 6 Q19 -3 25 -15" stroke="#f0f6fa" stroke-width="4.8" stroke-linecap="round" fill="none" />
+            <!-- Torso dipping below waterline -->
+            <path d="M-9 2 L9 2 L11 16 L-11 16 Z" rx="4" fill="#d9eef5" />
+            <!-- Head -->
+            <circle cx="0" cy="-7" r="7.5" fill="#f0f6fa" />
+            <path d="M-6 -10 Q0 -16 6 -10" fill="#183242" />
+            <!-- Waterline cut across chest -->
+            <path d="M-28 11 Q-14 7 0 11 T28 11 L28 24 L-28 24 Z" fill="#0f5c78" opacity="0.62" />
+          </g>
+
+          <!-- Stage 01 Computer Vision Bounding Box -->
+          <g id="seq-detect-box" transform="translate(720,258)" opacity="0">
+            <path d="M-36 -28 L-36 -38 L-24 -38" stroke="#34cde0" stroke-width="2" fill="none" />
+            <path d="M24 -38 L36 -38 L36 -28" stroke="#34cde0" stroke-width="2" fill="none" />
+            <path d="M-36 16 L-36 26 L-24 26" stroke="#34cde0" stroke-width="2" fill="none" />
+            <path d="M24 26 L36 26 L36 16" stroke="#34cde0" stroke-width="2" fill="none" />
+          </g>
+          <g id="seq-detect-label" opacity="0">
+            <rect x="652" y="198" width="136" height="20" rx="3" fill="#041320" fill-opacity="0.88" stroke="#34cde0" stroke-width="1" />
+            <text x="720" y="212" text-anchor="middle" class="seq-mono" font-size="9.5" fill="#34cde0" font-weight="600">DISTRESS · SIMULATED</text>
+          </g>
+
+          <!-- Stage 02 Continuous Tracking Reticle + Drift Vector -->
+          <circle id="seq-track-ring" cx="0" cy="0" r="38" fill="none" stroke="#34cde0" stroke-width="1.3" stroke-dasharray="8 8" opacity="0" />
+          <g id="seq-track-vector" opacity="0">
+            <line x1="0" y1="0" x2="-34" y2="0" stroke="#ffd38c" stroke-width="1.6" />
+            <polygon points="-38,0 -31,-3.5 -31,3.5" fill="#ffd38c" />
+            <text x="-44" y="-6" text-anchor="end" class="seq-mono" font-size="9.5" fill="#ffd38c">DRIFT VECTOR</text>
+          </g>
+
+          <!-- Aim Angle Arc (Stage 04) -->
+          <g id="seq-aim-arc" opacity="0">
+            <line x1="224" y1="244" x2="328" y2="244" stroke="#89acc2" stroke-width="1" stroke-dasharray="4 4" />
+            <path d="M 304 244 A 80 80 0 0 0 292.6 202.8" fill="none" stroke="#ffd38c" stroke-width="2" />
+          </g>
+          <text id="seq-aim-readout" x="316" y="228" class="seq-mono" font-size="12" font-weight="600" fill="#ffd38c" opacity="0">θ = 0°</text>
+
+          <!-- CAD-FAITHFUL AQUASENTRY MECHANISM (Side-Elevation) -->
+          <g id="seq-robot">
+            <!-- Base Mounting Ring / Azimuth Turntable -->
+            <rect x="116" y="278" width="164" height="8" rx="2" fill="#899aa6" />
+            <rect x="128" y="264" width="140" height="14" rx="2" fill="#cdd7de" stroke="#2c3e4a" stroke-width="1.2" />
+            <!-- Turntable gear teeth hints -->
+            <g stroke="#506573" stroke-width="1.5" opacity="0.65">
+              <line x1="142" y1="266" x2="142" y2="276" />
+              <line x1="156" y1="266" x2="156" y2="276" />
+              <line x1="170" y1="266" x2="170" y2="276" />
+              <line x1="184" y1="266" x2="184" y2="276" />
+              <line x1="198" y1="266" x2="198" y2="276" />
+              <line x1="212" y1="266" x2="212" y2="276" />
+              <line x1="226" y1="266" x2="226" y2="276" />
+              <line x1="240" y1="266" x2="240" y2="276" />
+              <line x1="254" y1="266" x2="254" y2="276" />
+            </g>
+            <!-- Yaw Index Indicator -->
+            <polygon id="seq-yaw-indicator" points="198,284 191,293 205,293" fill="#34cde0" opacity="0.7" />
+            <!-- Perimeter guide rollers -->
+            <circle cx="132" cy="272" r="5" fill="#465864" stroke="#e4ebf0" stroke-width="1.2" />
+            <circle cx="264" cy="272" r="5" fill="#465864" stroke="#e4ebf0" stroke-width="1.2" />
+            <!-- Fixed aluminum deck plate & pitch bracket upright -->
+            <rect x="148" y="254" width="102" height="10" rx="1.5" fill="#dbe5ec" stroke="#2c3e4a" stroke-width="1.1" />
+            <path d="M198 254 L204 218 L244 218 L250 254 Z" fill="#6f7d8c" stroke="#1e2b36" stroke-width="1.2" />
+            <!-- Geared Pitch Sector (Rotates during Aim) -->
+            <g id="seq-gear-pitch">
+              <circle cx="224" cy="244" r="19" fill="#b8c4ce" stroke="#2c3e4a" stroke-width="1.5" />
+              <circle cx="224" cy="244" r="7" fill="#344652" />
+              <line x1="224" y1="226" x2="224" y2="262" stroke="#344652" stroke-width="2" />
+              <line x1="206" y1="244" x2="242" y2="244" stroke="#344652" stroke-width="2" />
+            </g>
+            <!-- Pivoting 4-Roller Twin-Brushless Launcher Head -->
+            <g id="seq-launcher-head" transform="rotate(0 224 244)">
+              <!-- Main aluminum launcher rail/plates -->
+              <rect x="142" y="220" width="132" height="24" rx="4" fill="#d7e1e8" stroke="#1e2c36" stroke-width="1.3" />
+              <!-- Red anodized top guide shroud (matches CAD banner-1!) -->
+              <path d="M174 220 L186 202 L242 202 L252 220 Z" fill="#d95734" stroke="#5b2212" stroke-width="1.2" />
+              <!-- Dual upright black brushless motor canisters -->
+              <rect x="166" y="188" width="18" height="32" rx="3" fill="#172028" stroke="#475c6c" stroke-width="1" />
+              <rect x="234" y="188" width="18" height="32" rx="3" fill="#172028" stroke="#475c6c" stroke-width="1" />
+              <!-- Orange Self-Inflating Lifebuoy Capsule seated in breech -->
+              <g id="seq-breech-capsule">
+                <rect x="122" y="206" width="44" height="18" rx="9" fill="#eb8a2f" stroke="#7d4108" stroke-width="1.2" />
+                <rect x="140" y="206" width="8" height="18" fill="#ffffff" opacity="0.88" />
+              </g>
+              <!-- 4 Friction Flywheel Rollers (front/rear pair side view) -->
+              <g data-seq-roller data-cx="198" data-cy="232">
+                <circle cx="198" cy="232" r="10.5" fill="#9aa8b3" stroke="#1e2c36" stroke-width="1.3" />
+                <circle cx="198" cy="232" r="4.5" fill="#d95734" />
+                <line x1="198" y1="222" x2="198" y2="242" stroke="#1e2c36" stroke-width="1.3" />
+              </g>
+              <g data-seq-roller data-cx="224" data-cy="232">
+                <circle cx="224" cy="232" r="10.5" fill="#9aa8b3" stroke="#1e2c36" stroke-width="1.3" />
+                <circle cx="224" cy="232" r="4.5" fill="#d95734" />
+                <line x1="214" y1="232" x2="234" y2="232" stroke="#1e2c36" stroke-width="1.3" />
+              </g>
+              <g data-seq-roller data-cx="256" data-cy="232">
+                <circle cx="256" cy="232" r="11.5" fill="#c0cbd4" stroke="#1e2c36" stroke-width="1.3" />
+                <circle cx="256" cy="232" r="5" fill="#d95734" />
+                <line x1="256" y1="221" x2="256" y2="243" stroke="#1e2c36" stroke-width="1.4" />
+              </g>
+              <!-- Forward optical sensor housing -->
+              <rect x="250" y="206" width="16" height="11" rx="2" fill="#0d2230" stroke="#34cde0" stroke-width="1.1" />
+              <circle cx="263" cy="211.5" r="2.6" fill="#34cde0" />
+              <!-- Muzzle flash / air release glow -->
+              <circle id="seq-muzzle-glow" cx="274" cy="222" r="14" fill="#34cde0" opacity="0" />
+            </g>
+          </g>
+
+          <!-- In-Flight Capsule (Stage 05) -->
+          <g id="seq-flight-capsule" opacity="0">
+            <rect x="-15" y="-6.5" width="30" height="13" rx="6.5" fill="#eb8a2f" stroke="#7d4108" stroke-width="1.2" />
+            <rect x="-3" y="-6.5" width="6" height="13" fill="#ffffff" />
+          </g>
+
+          <!-- Water Impact Splash Plume (Stage 05) -->
+          <g id="seq-splash-group" opacity="0">
+            <ellipse id="seq-splash-1" cx="690" cy="274" rx="14" ry="4" fill="none" stroke="#d8f9ff" stroke-width="2" />
+            <ellipse id="seq-splash-2" cx="690" cy="268" rx="10" ry="18" fill="none" stroke="#8de8f5" stroke-width="2" />
+          </g>
+
+          <!-- Inflated Self-Inflating Lifebuoy Ring Beside Swimmer -->
+          <g id="seq-inflated-buoy" transform="translate(686,274)" opacity="0">
+            <ellipse cx="0" cy="4" rx="22" ry="7" fill="#031522" opacity="0.55" />
+            <ellipse cx="0" cy="0" rx="20" ry="8.5" fill="#eb6e2f" stroke="#7a2a0a" stroke-width="1.4" />
+            <ellipse cx="0" cy="0" rx="9" ry="3.5" fill="#0c4c63" />
+            <rect x="-16" y="-2.5" width="6" height="4" rx="1" fill="#ffffff" opacity="0.92" />
+            <rect x="10" y="-2.5" width="6" height="4" rx="1" fill="#ffffff" opacity="0.92" />
+          </g>
+
+          <!-- Closing Illustrative Outcome Callout -->
+          <g id="seq-outcome-banner" opacity="0">
+            <rect x="598" y="346" width="322" height="58" rx="6" fill="#041320" fill-opacity="0.9" stroke="#34cde0" stroke-opacity="0.45" />
+            <text x="614" y="368" class="seq-mono" font-size="10" fill="#34cde0" letter-spacing="0.1em">ILLUSTRATIVE FLOTATION ASSISTANCE</text>
+            <text x="614" y="388" class="seq-sans" font-size="12" fill="#e6f2f8">Buoyancy delivered while responders mobilize.</text>
+          </g>
+
+          <!-- Scene Title Corner Annotation -->
+          <text x="26" y="34" class="seq-mono" font-size="10.5" fill="#9fc0d4" letter-spacing="0.12em">WATERFRONT CROSS-SECTION · SCHEMATIC VIEW</text>
         </svg>
       </div>
 
-      <div class="sequence-details">
-        <div class="sequence-stage" aria-live="polite" aria-atomic="true">
-          <span class="sequence-stage__number" data-sequence-number>01 / 05</span>
-          <div class="sequence-stage__body">
-            <h3 data-sequence-title>Detect</h3>
-            <p data-sequence-description>An ultra-high-speed industrial camera keeps the water surface under continuous surveillance, day and night.</p>
-          </div>
+      <div class="seq-body">
+        <div>
+          <h3 class="seq-stage-title" id="seq-stage-title"><span>01 / 05</span>Optical observation of the water surface</h3>
+          <p class="seq-desc" id="seq-desc">
+            Shore-mounted vision continuously scans the designated swimming zone. A restrained detection overlay marks a candidate distress posture against surface ripples and glare.
+          </p>
         </div>
-
-        <div class="sequence-calculation" data-sequence-calculation hidden>
-          <p class="sequence-calculation__label">Simulated example · not actual robot measurements</p>
-          <ol aria-label="Example calculation inputs">
-            <li>Distance <b>d = 9 m</b></li>
-            <li>Launch speed <b>v = 10 m/s</b></li>
-            <li>Gravity <b>g = 9.81 m/s²</b></li>
-          </ol>
-          <p class="sequence-equation" data-sequence-equation>θ = ½ sin⁻¹((9.81 × 9) / 10²) ≈ 31.0°</p>
-          <p>Idealized example: launch and landing at the same height, with no air resistance or wind. The scene is not to scale; actual robot settings depend on its measurements and calibration.</p>
+        <div class="seq-callout">
+          <span class="seq-callout__label" id="seq-callout-label">Subsystem · Sensing (Simulated)</span>
+          <span class="seq-callout__value" id="seq-callout-value">Candidate distress silhouette localized inside shoreline field of view. Illustrative example — not live camera telemetry.</span>
         </div>
-
-        <div class="sequence-controls" data-sequence-controls hidden>
-          <button type="button" class="sequence-play" data-sequence-play>Play animation</button>
-          <button type="button" class="sequence-replay" data-sequence-replay>Replay</button>
-          <div class="sequence-timeline">
-            <label for="sequence-progress">Animation progress</label>
-            <input id="sequence-progress" data-sequence-progress type="range" min="0" max="100" value="0" aria-valuetext="0 seconds of 10 seconds" />
-            <span data-sequence-time>0:00 / 0:10</span>
-          </div>
-        </div>
-
-        <div class="sequence-steps" data-sequence-steps hidden aria-label="Jump to a step">
-          <button type="button" data-sequence-step="0" aria-current="step"><span>01</span> Detect</button>
-          <button type="button" data-sequence-step="1"><span>02</span> Track</button>
-          <button type="button" data-sequence-step="2"><span>03</span> Calculate</button>
-          <button type="button" data-sequence-step="3"><span>04</span> Aim</button>
-          <button type="button" data-sequence-step="4"><span>05</span> Launch</button>
-        </div>
-        <noscript><p class="sequence-noscript">Enable JavaScript to play the animation. AquaSentry detects, tracks, aims and launches a self-inflating lifebuoy.</p></noscript>
       </div>
+
+      <div class="seq-controls">
+        <button class="seq-btn seq-btn--play" id="seq-play" type="button">Pause sequence</button>
+        <button class="seq-btn seq-btn--replay" id="seq-replay" type="button">Replay</button>
+        <div class="seq-scrub-wrap">
+          <label class="sr-only" for="seq-scrubber">Scrub sequence timeline</label>
+          <input class="seq-scrubber" id="seq-scrubber" type="range" min="0" max="12" step="0.05" value="1.45" />
+          <span class="seq-time" id="seq-time">0:01 / 0:12</span>
+        </div>
+      </div>
+
+      <div class="seq-steps" role="group" aria-label="Jump to rescue sequence stage">
+        <button class="seq-step" type="button" data-seq-step="0" aria-current="step">
+          <span class="seq-step__num">01</span>
+          <span class="seq-step__lbl">Detect</span>
+        </button>
+        <button class="seq-step" type="button" data-seq-step="1">
+          <span class="seq-step__num">02</span>
+          <span class="seq-step__lbl">Track</span>
+        </button>
+        <button class="seq-step" type="button" data-seq-step="2">
+          <span class="seq-step__num">03</span>
+          <span class="seq-step__lbl">Calculate</span>
+        </button>
+        <button class="seq-step" type="button" data-seq-step="3">
+          <span class="seq-step__num">04</span>
+          <span class="seq-step__lbl">Aim</span>
+        </button>
+        <button class="seq-step" type="button" data-seq-step="4">
+          <span class="seq-step__num">05</span>
+          <span class="seq-step__lbl">Launch</span>
+        </button>
+      </div>
+
+      <!-- Reduced-Motion / No-JS Static Walkthrough -->
+      <div class="seq-static container">
+        <div class="seq-static__grid">
+          <div class="seq-static__card"><span>01</span><strong>Detect</strong><p>Shore camera scans water and highlights a candidate distress silhouette.</p></div>
+          <div class="seq-static__card"><span>02</span><strong>Track</strong><p>Tracking filter holds steady position lock across gentle surface drift.</p></div>
+          <div class="seq-static__card"><span>03</span><strong>Calculate</strong><p>Illustrative curve: d ≈ 9.0 m, v₀ ≈ 10.0 m/s, θ ≈ 31.0° (simulated).</p></div>
+          <div class="seq-static__card"><span>04</span><strong>Aim</strong><p>2-DOF azimuth base and geared pitch arm elevate the 4-roller launcher.</p></div>
+          <div class="seq-static__card"><span>05</span><strong>Launch</strong><p>Self-inflating capsule lands beside swimmer for temporary buoyancy aid.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="seq-foot-note">
+      <span>Educational illustration only — does not expose remote firing controls or represent certified rescue performance.</span>
+      <a href="#film">Watch authentic competition footage (1:36) →</a>
     </div>
   </div>
 </section>
 
-<!-- ===================== 3D PERSPECTIVE STICKY STACKING CARDS ===================== -->
-<section class="section stack-section" id="technology" aria-labelledby="tech-title">
+<!-- ===================== 04. FOUR SUBSYSTEMS ===================== -->
+<section class="band band--abyss" id="technology" data-nav-theme="dark" aria-labelledby="tech-title">
   <div class="container">
-    <div class="section-head section-head--center reveal">
-      <span class="hand-eyebrow">Technology · 4 coupled subsystems</span>
-      <h2 class="h2" id="tech-title" data-split-reveal>Engineering behind every launch</h2>
-      <p class="lead">
-        Four tightly coupled systems turn a camera frame into a lifebuoy in the water — mechanics,
-        sensing, algorithms and control.
+    <div class="sec-head reveal">
+      <div>
+        <span class="sec-eyebrow">04 · System Architecture</span>
+        <h2 class="sec-title" id="tech-title">Four integrated <em>subsystems</em></h2>
+      </div>
+      <p class="sec-lead">
+        Inspect each engineering layer — CAD mechanics, real on-water sensing video, computer-vision source code, and closed-loop STM32 control — with clear labels separating renders from authentic footage.
       </p>
     </div>
 
-    <div class="stack-list" data-stack-list>
-      <!-- 1/4 Mechanics & Launch -->
-      <article class="stack-card" data-stack-card style="--stack-i: 0;">
-        <div class="stack-card__scrim" aria-hidden="true"></div>
-        <div class="stack-card__copy">
-          <div class="stack-card__meta-top">
-            <span class="hand-counter">1/4</span>
-            <span class="stage-pill">MECHANICS</span>
+    <div class="subsystems reveal">
+      <div class="sub-tabs" role="tablist" aria-label="AquaSentry technical subsystems">
+        <button class="sub-tab is-active" type="button" role="tab" id="stab-mech" aria-selected="true" aria-controls="spanel-mech" data-sub-tab>
+          <span class="sub-tab__num">01 / 04 · Mechanics</span>
+          <span class="sub-tab__title">2-DOF Gimbal &amp; 4-Roller Launcher</span>
+          <span class="sub-tab__desc">Circular azimuth turntable, geared pitch arm, and twin brushless friction wheels firing a compact self-inflating lifebuoy.</span>
+        </button>
+
+        <button class="sub-tab" type="button" role="tab" id="stab-sense" aria-selected="false" aria-controls="spanel-sense" data-sub-tab>
+          <span class="sub-tab__num">02 / 04 · Sensing</span>
+          <span class="sub-tab__title">Real-Time Water Surface Vision</span>
+          <span class="sub-tab__desc">Shore-side camera captures surface motion and streams frames directly into local offline inference software.</span>
+        </button>
+
+        <button class="sub-tab" type="button" role="tab" id="stab-algo" aria-selected="false" aria-controls="spanel-algo" data-sub-tab>
+          <span class="sub-tab__num">03 / 04 · Algorithm</span>
+          <span class="sub-tab__title">YOLOv8n Detection &amp; Aiming Logic</span>
+          <span class="sub-tab__desc">Custom model trained on 12,000 labelled drowning frames with data augmentation to run offline on a laptop GPU.</span>
+        </button>
+
+        <button class="sub-tab" type="button" role="tab" id="stab-ctrl" aria-selected="false" aria-controls="spanel-ctrl" data-sub-tab>
+          <span class="sub-tab__num">04 / 04 · Control</span>
+          <span class="sub-tab__title">STM32 + IMU Closed-Loop Stabilization</span>
+          <span class="sub-tab__desc">STM32 microcontroller fuses inertial measurement unit (IMU) attitude data with proportional-integral-derivative (PID) control.</span>
+        </button>
+      </div>
+
+      <div class="sub-stage">
+        <!-- 01 Mechanics -->
+        <div class="sub-panel is-active" id="spanel-mech" role="tabpanel" aria-labelledby="stab-mech">
+          <div class="sub-panel__media sub-panel__media--white">
+            <span class="media-tag sub-panel__badge">CAD Exploded Animation</span>
+            <video src="assets/video/introduction.mp4" poster="assets/img/poster-introduction.jpg" controls playsinline preload="none" aria-label="Exploded CAD animation of the AquaSentry launcher assembly"></video>
           </div>
-          <h3 class="stack-card__title">Two-degree-of-freedom structure &amp; friction launcher</h3>
-          <p class="stack-card__text">
-            It has two degrees of freedom of pitch and yaw rotation. Combined with the four-roller
-            high-speed friction launch mechanism driven by two brushless motors, it flexibly adjusts
-            the launch angle and achieves long-distance, accurate delivery of the self-inflating
-            lifebuoy.
-          </p>
-          <ul class="stack-specs">
-            <li><span>Pitch &amp; yaw turret</span><em>2-DOF gimbal</em></li>
-            <li><span>Friction launch head</span><em>4 rollers · twin brushless</em></li>
-            <li><span>Detachable 9 kg hull</span><em>10–30 m range</em></li>
-          </ul>
-        </div>
-        <div class="stack-card__visual stack-card__visual--coral">
-          <figure class="stack-media clip">
-            <div class="stack-media__frame">
-              <video src="assets/video/introduction.mp4" poster="assets/img/poster-introduction.jpg"
-                     controls muted loop playsinline preload="none"
-                     aria-label="Exploded assembly animation of the AquaSentry platform"></video>
+          <div class="sub-panel__body">
+            <h3>Detachable ~9 kg shoreline launcher assembly</h3>
+            <p>
+              Designed for two-person transport and quick bankside setup, the mechanical assembly pairs a large-diameter internal ring gear for horizontal rotation with dual brushless motors driving four friction rollers.
+            </p>
+            <div class="sub-panel__specs">
+              <span>Mass: <strong>~9 kg (prototype)</strong></span>
+              <span>Degrees of freedom: <strong>2-DOF (yaw + pitch)</strong></span>
+              <span>Payload: <strong>Self-inflating capsule</strong></span>
             </div>
-            <figcaption>
-              <strong>Exploded assembly</strong> — launcher head, sensor turret and 9 kg hull
-              separate and re-seat cleanly.
-            </figcaption>
-          </figure>
-        </div>
-      </article>
-
-      <!-- 2/4 Sensing & Tracking -->
-      <article class="stack-card" data-stack-card style="--stack-i: 1;">
-        <div class="stack-card__scrim" aria-hidden="true"></div>
-        <div class="stack-card__copy">
-          <div class="stack-card__meta-top">
-            <span class="hand-counter">2/4</span>
-            <span class="stage-pill">SENSING</span>
           </div>
-          <h3 class="stack-card__title">High-precision sensing and tracking system</h3>
-          <p class="stack-card__text">
-            Equipped with a high-definition, ultra-high-speed industrial camera sensor matched with
-            the PID control algorithm, it locates and automatically tracks the drowning person in
-            real time across environments. In raw field footage, the lock holds on the swimmer while
-            the surface keeps moving.
-          </p>
-          <ul class="stack-specs">
-            <li><span>Optical sensor</span><em>Ultra-high-speed industrial cam</em></li>
-            <li><span>Tracking loop</span><em>Closed-loop PID control</em></li>
-            <li><span>Validation</span><em>Raw open-water field footage</em></li>
-          </ul>
         </div>
-        <div class="stack-card__visual stack-card__visual--sky">
-          <figure class="stack-media clip">
-            <div class="stack-media__frame stack-media__frame--dark">
-              <video src="assets/video/cardlist_right1.mp4" poster="assets/img/poster-sensing.jpg"
-                     controls muted loop playsinline preload="none"
-                     aria-label="AquaSentry tracking a target on the water"></video>
+
+        <!-- 02 Sensing -->
+        <div class="sub-panel" id="spanel-sense" role="tabpanel" aria-labelledby="stab-sense" hidden>
+          <div class="sub-panel__media sub-panel__media--contain">
+            <span class="media-tag media-tag--dark sub-panel__badge">Authentic On-Water Detection Clip</span>
+            <video src="assets/video/cardlist_right1.mp4" poster="assets/img/poster-sensing.jpg" controls playsinline preload="none" aria-label="Authentic video clip showing drowning detection overlay on open water"></video>
+          </div>
+          <div class="sub-panel__body">
+            <h3>Open-water detection under ripple and glare</h3>
+            <p>
+              Footage captured during model evaluation illustrates bounding-box localization on water against surface reflections, waves, and partial occlusion. Detection runs locally without cloud round-trips.
+            </p>
+            <div class="sub-panel__specs">
+              <span>Processing: <strong>Offline local GPU</strong></span>
+              <span>Feed clip length: <strong>4:02</strong></span>
+              <span>Mode: <strong>Visual distress cues</strong></span>
             </div>
-            <figcaption>
-              <strong>Live field tracking</strong> — bounding box holds steady on the target across
-              ripples and glare.
-            </figcaption>
-          </figure>
-        </div>
-      </article>
-
-      <!-- 3/4 Vision Algorithm + Spring-Knob 3D Page-Peel Switcher -->
-      <article class="stack-card" data-stack-card style="--stack-i: 2;">
-        <div class="stack-card__scrim" aria-hidden="true"></div>
-        <div class="stack-card__copy">
-          <div class="stack-card__meta-top">
-            <span class="hand-counter">3/4</span>
-            <span class="stage-pill">ALGORITHM</span>
-          </div>
-          <h3 class="stack-card__title">Efficient software algorithm optimization</h3>
-          <p class="stack-card__text">
-            Based on 12,000 labelled drowning images and data augmentation, an exclusive YOLOv8n
-            model achieves 98.7% recognition accuracy with a 1.12% packet loss rate. AquaSentry runs
-            local offline inference on an NVIDIA GeForce RTX 3060 Laptop GPU at only 2 ms per frame.
-          </p>
-          <ul class="stack-specs">
-            <li><span>Training dataset</span><em>12,000 augmented frames</em></li>
-            <li><span>Model performance</span><em>98.7% accuracy · 2 ms/frame</em></li>
-            <li><span>Edge runtime</span><em>Offline RTX 3060 Laptop GPU</em></li>
-          </ul>
-        </div>
-        <div class="stack-card__visual stack-card__visual--steel" data-peel-switcher>
-          <div class="peel-toggle" role="tablist" aria-label="Algorithm media view" data-peel-toggle data-active="0">
-            <span class="peel-toggle__knob" aria-hidden="true"></span>
-            <button type="button" role="tab" aria-selected="true" class="peel-toggle__btn is-active" data-peel-btn="0">Control &amp; code clip</button>
-            <button type="button" role="tab" aria-selected="false" class="peel-toggle__btn" data-peel-btn="1">Live detection frame</button>
-          </div>
-
-          <div class="peel-stage" data-peel-stage>
-            <figure class="stack-media clip peel-sheet is-active" data-peel-panel="0" role="tabpanel">
-              <div class="peel-sheet__inner">
-                <div class="stack-media__frame stack-media__frame--dark">
-                  <video src="assets/video/cardlist_right2.mp4" poster="assets/img/poster-algorithm.jpg"
-                         controls muted loop playsinline preload="none"
-                         aria-label="Live output of the AquaSentry detection model"></video>
-                </div>
-                <figcaption>
-                  <strong>On-device pipeline</strong> — aiming and launcher control code running locally
-                  at 2 ms per frame.
-                </figcaption>
-              </div>
-              <span class="peel-curl" aria-hidden="true"></span>
-            </figure>
-
-            <figure class="stack-media peel-sheet" data-peel-panel="1" role="tabpanel" aria-hidden="true">
-              <div class="peel-sheet__inner">
-                <div class="stack-media__frame stack-media__frame--dark">
-                  <img src="assets/img/banner-3-C8HXgVAi.jpg" alt="Drowning detection output of the AquaSentry vision model" />
-                </div>
-                <figcaption>
-                  <strong>Live detection output</strong> — the YOLOv8n vision model isolates the drowning
-                  target from surface clutter.
-                </figcaption>
-              </div>
-              <span class="peel-curl" aria-hidden="true"></span>
-            </figure>
           </div>
         </div>
-      </article>
 
-      <!-- 4/4 STM32 Control & Multi-protocol Communication -->
-      <article class="stack-card" data-stack-card style="--stack-i: 3;">
-        <div class="stack-card__scrim" aria-hidden="true"></div>
-        <div class="stack-card__copy">
-          <div class="stack-card__meta-top">
-            <span class="hand-counter">4/4</span>
-            <span class="stage-pill">CONTROL</span>
+        <!-- 03 Algorithm -->
+        <div class="sub-panel" id="spanel-algo" role="tabpanel" aria-labelledby="stab-algo" hidden>
+          <div class="sub-panel__media sub-panel__media--contain">
+            <div class="sub-algo-view is-active" data-algo-view>
+              <span class="media-tag media-tag--dark sub-panel__badge">Real Source Capture · autoaim.py</span>
+              <video src="assets/video/cardlist_right2.mp4" poster="assets/img/poster-algorithm.jpg" controls playsinline preload="none" aria-label="Screen recording showing AquaSentry autoaim control code"></video>
+            </div>
+            <div class="sub-algo-view" data-algo-view>
+              <span class="media-tag media-tag--dark sub-panel__badge">Authentic Model Output Frame</span>
+              <img src="assets/img/banner-3-C8HXgVAi.jpg" alt="Single output frame from AquaSentry YOLOv8n detection software showing a blue bounding box labelled drowning 0.39" />
+            </div>
           </div>
-          <h3 class="stack-card__title">High-precision control &amp; multi-protocol communication</h3>
-          <p class="stack-card__text">
-            The control system is built on a self-developed STM32 board and a high-precision IMU
-            inertial navigation chip. It supports multiple communication protocols and keeps
-            positioning and launch control accurate throughout every rescue cycle.
-          </p>
-          <ul class="stack-specs">
-            <li><span>Core controller</span><em>Custom STM32 board</em></li>
-            <li><span>Attitude sensing</span><em>High-precision IMU chip</em></li>
-            <li><span>Bus reliability</span><em>Multi-protocol · 1.12% loss</em></li>
-          </ul>
+          <div class="sub-panel__body">
+            <div class="sub-algo-toggle" role="tablist" aria-label="Algorithm media view">
+              <button type="button" role="tab" aria-selected="true" data-algo-tab>Control &amp; code clip (0:35)</button>
+              <button type="button" role="tab" aria-selected="false" data-algo-tab>Sample detection frame</button>
+            </div>
+            <h3>YOLOv8n inference &amp; dataset pipeline</h3>
+            <p>
+              The detection pipeline uses You Only Look Once (YOLO) v8n trained on 12,000 labelled images expanded with augmentation. Notice in the real sample output frame that raw per-frame confidence scores can be modest (e.g., 0.39) in splash-heavy conditions — illustrating why temporal filtering matters before launch.
+            </p>
+            <div class="sub-panel__specs">
+              <span>Dataset: <strong>12,000 labelled frames</strong></span>
+              <span>Model: <strong>YOLOv8n</strong></span>
+              <span>GPU latency: <strong>2 ms/frame (RTX 3060 Laptop)</strong></span>
+            </div>
+          </div>
         </div>
-        <div class="stack-card__visual stack-card__visual--sage">
-          <div class="control-diagram" data-control-diagram aria-label="STM32 control and multi-protocol telemetry architecture diagram">
-            <svg viewBox="0 0 540 360" role="img" aria-label="Signal flow from YOLOv8n vision through STM32 and IMU to the 2-DOF gimbal and 4-roller launcher">
+
+        <!-- 04 Control -->
+        <div class="sub-panel" id="spanel-ctrl" role="tabpanel" aria-labelledby="stab-ctrl" hidden>
+          <div class="sub-panel__media">
+            <span class="media-tag media-tag--dark sub-panel__badge">System Block Diagram</span>
+            <svg class="ctrl-svg" viewBox="0 0 640 360" role="img" aria-label="Signal flow block diagram from Shore Camera and YOLOv8n laptop GPU through STM32 controller with IMU attitude feedback and PID loop to yaw/pitch actuators and 4-roller launcher">
               <defs>
-                <marker id="ctrl-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M0 1L8 5L0 9Z" fill="#06232f"/>
+                <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#34cde0" />
+                </marker>
+                <marker id="arrW" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#ffd38c" />
                 </marker>
               </defs>
-              <!-- Drawable Base Connectors -->
-              <path class="ctrl-wire" data-draw-wire d="M168 106 H218" stroke="#06232f" stroke-width="2" marker-end="url(#ctrl-arrow)"/>
-              <path class="ctrl-wire ctrl-wire--pulse" d="M168 106 H218" stroke="#0aa2ab" stroke-width="3"/>
+              <!-- Nodes -->
+              <rect x="28" y="64" width="136" height="72" rx="8" fill="#0c273d" stroke="#34cde0" stroke-width="1.4" />
+              <text x="96" y="92" text-anchor="middle" class="seq-mono" font-size="10" fill="#34cde0">01 · INPUT</text>
+              <text x="96" y="114" text-anchor="middle" class="seq-sans" font-size="13.5" font-weight="700" fill="#ffffff">Shore Camera</text>
 
-              <path class="ctrl-wire" data-draw-wire d="M298 152 V214" stroke="#06232f" stroke-width="2" marker-end="url(#ctrl-arrow)"/>
-              <path class="ctrl-wire ctrl-wire--pulse" d="M298 214 V152" stroke="#fa8e66" stroke-width="2.5"/>
+              <rect x="206" y="64" width="152" height="72" rx="8" fill="#0c273d" stroke="#34cde0" stroke-width="1.4" />
+              <text x="282" y="92" text-anchor="middle" class="seq-mono" font-size="10" fill="#34cde0">02 · LOCAL GPU</text>
+              <text x="282" y="114" text-anchor="middle" class="seq-sans" font-size="13.5" font-weight="700" fill="#ffffff">YOLOv8n + Filter</text>
 
-              <path class="ctrl-wire" data-draw-wire d="M376 106 H422" stroke="#06232f" stroke-width="2" marker-end="url(#ctrl-arrow)"/>
-              <path class="ctrl-wire ctrl-wire--pulse" d="M376 106 H422" stroke="#fa8e66" stroke-width="3"/>
+              <rect x="402" y="64" width="198" height="72" rx="8" fill="#0c273d" stroke="#34cde0" stroke-width="1.6" />
+              <text x="501" y="92" text-anchor="middle" class="seq-mono" font-size="10" fill="#34cde0">03 · CONTROLLER</text>
+              <text x="501" y="114" text-anchor="middle" class="seq-sans" font-size="13.5" font-weight="700" fill="#ffffff">STM32 + PID Loop</text>
 
-              <path class="ctrl-wire" data-draw-wire d="M376 124 C402 124, 396 254, 422 254" fill="none" stroke="#06232f" stroke-width="2" marker-end="url(#ctrl-arrow)"/>
-              <path class="ctrl-wire ctrl-wire--pulse" d="M376 124 C402 124, 396 254, 422 254" fill="none" stroke="#0aa2ab" stroke-width="2.5"/>
+              <rect x="206" y="218" width="152" height="70" rx="8" fill="#081e30" stroke="#ffd38c" stroke-width="1.3" />
+              <text x="282" y="246" text-anchor="middle" class="seq-mono" font-size="10" fill="#ffd38c">FEEDBACK</text>
+              <text x="282" y="268" text-anchor="middle" class="seq-sans" font-size="13" font-weight="700" fill="#ffffff">IMU Attitude</text>
 
-              <!-- Node 1: Vision -->
-              <g transform="translate(24 58)">
-                <rect width="144" height="96" rx="18" fill="#ffffff" stroke="#06232f" stroke-width="1.5"/>
-                <text x="16" y="28" class="ctrl-tag">VISION NODE</text>
-                <text x="16" y="54" class="ctrl-title">YOLOv8n</text>
-                <text x="16" y="76" class="ctrl-sub">RTX 3060 · 2 ms</text>
-              </g>
+              <rect x="402" y="218" width="198" height="70" rx="8" fill="#0c273d" stroke="#d95734" stroke-width="1.5" />
+              <text x="501" y="246" text-anchor="middle" class="seq-mono" font-size="10" fill="#ffb199">04 · ACTUATION</text>
+              <text x="501" y="268" text-anchor="middle" class="seq-sans" font-size="13.5" font-weight="700" fill="#ffffff">2-DOF &amp; 4-Roller Head</text>
 
-              <!-- Node 2: STM32 Core -->
-              <g transform="translate(220 48)">
-                <rect width="156" height="104" rx="18" fill="#06232f"/>
-                <text x="18" y="30" class="ctrl-tag ctrl-tag--light">MASTER MCU</text>
-                <text x="18" y="58" class="ctrl-title ctrl-title--light">STM32 Board</text>
-                <text x="18" y="82" class="ctrl-sub ctrl-sub--light">Multi-protocol bus</text>
-              </g>
+              <!-- Arrows -->
+              <line x1="164" y1="100" x2="200" y2="100" stroke="#34cde0" stroke-width="2" marker-end="url(#arr)" />
+              <line x1="358" y1="100" x2="396" y2="100" stroke="#34cde0" stroke-width="2" marker-end="url(#arr)" />
+              <line x1="501" y1="136" x2="501" y2="212" stroke="#34cde0" stroke-width="2" marker-end="url(#arr)" />
+              <path d="M 402 253 L 364 253" stroke="#ffd38c" stroke-width="1.8" marker-end="url(#arrW)" />
+              <path d="M 282 218 L 282 178 Q 282 162 300 162 L 456 162 L 456 142" fill="none" stroke="#ffd38c" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrW)" />
 
-              <!-- Node 3: IMU Feedback -->
-              <g transform="translate(220 216)">
-                <rect width="156" height="86" rx="18" fill="#bce6fa" stroke="#06232f" stroke-width="1.5"/>
-                <text x="18" y="28" class="ctrl-tag">FEEDBACK</text>
-                <text x="18" y="54" class="ctrl-title">IMU + PID</text>
-                <text x="18" y="74" class="ctrl-sub">Stabilised pose</text>
-              </g>
-
-              <!-- Node 4: 2-DOF Gimbal -->
-              <g transform="translate(424 58)">
-                <rect width="96" height="96" rx="18" fill="#ffffff" stroke="#06232f" stroke-width="1.5"/>
-                <text x="14" y="28" class="ctrl-tag">AIM</text>
-                <text x="14" y="54" class="ctrl-title">2-DOF</text>
-                <text x="14" y="76" class="ctrl-sub">Pitch/Yaw</text>
-              </g>
-
-              <!-- Node 5: 4-Roller Launcher -->
-              <g transform="translate(424 206)">
-                <rect width="96" height="96" rx="18" fill="#fa8e66" stroke="#06232f" stroke-width="1.5"/>
-                <text x="14" y="28" class="ctrl-tag">FIRE</text>
-                <text x="14" y="54" class="ctrl-title">4-Roller</text>
-                <text x="14" y="76" class="ctrl-sub">Brushless</text>
-              </g>
-
-              <!-- Telemetry Footer Pill -->
-              <g transform="translate(24 238)">
-                <rect width="144" height="64" rx="14" fill="#f0f0f0" stroke="#06232f" stroke-width="1.2" stroke-dasharray="4 4"/>
-                <text x="16" y="28" class="ctrl-tag">LINK QUALITY</text>
-                <text x="16" y="50" class="ctrl-title">1.12% loss</text>
-              </g>
+              <text x="320" y="330" text-anchor="middle" class="seq-mono" font-size="10" fill="#89acc2" letter-spacing="0.08em">CLOSED-LOOP CONTROL ARCHITECTURE · CONCEPTUAL BLOCK DIAGRAM</text>
             </svg>
-            <div class="control-diagram__cap">
-              <strong>Closed-loop telemetry</strong> — real-time target coordinates drive pitch, yaw
-              and roller RPM synchronously.
+          </div>
+          <div class="sub-panel__body">
+            <h3>Closed-loop aiming with aluminum-arm inertia compensation</h3>
+            <p>
+              Target coordinates from the local GPU pass to an STM32 microcontroller board paired with an inertial measurement unit (IMU). Feedback from encoders and IMU orientation lets the PID loop compensate for mechanical load and uneven dock leveling.
+            </p>
+            <div class="sub-panel__specs">
+              <span>MCU: <strong>STM32 series</strong></span>
+              <span>Control loop: <strong>PID + IMU feedback</strong></span>
+              <span>Reported packet loss: <strong>1.12%</strong></span>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 05. ENGINEERING DEVELOPMENT & ITERATION ===================== -->
+<section class="band band--studio" id="journey" data-nav-theme="light" aria-labelledby="journey-title">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <span class="sec-eyebrow">05 · Engineering Journey</span>
+        <h2 class="sec-title" id="journey-title">Iterations, failures <em>and tradeoffs</em></h2>
+      </div>
+      <p class="sec-lead">
+        Real robotics hardware rarely works on the first revision. Below is a retrospective record of key design choices, a structural failure we had to solve, and model-selection tradeoffs from prototype to national finals.
+      </p>
+    </div>
+
+    <div class="journey-list">
+      <article class="journey-item reveal">
+        <span class="journey-item__step">Phase 01</span>
+        <div class="journey-item__content">
+          <h3>Concept &amp; Shoreline Prototype</h3>
+          <p>
+            Starting from FRC flywheel-launcher experience, the team designed a compact shore-mounted turret instead of an in-water boat so the unit stays dry, accessible, and portable (~9 kg, two-person carry). Mechanical CAD established the circular ring-gear azimuth base and dual-motor roller spacing around a self-inflating capsule.
+          </p>
+        </div>
+        <figure class="journey-item__media journey-item__media--contain">
+          <img src="assets/img/poster-introduction.jpg" alt="Exploded CAD view of the AquaSentry mechanical assembly" loading="lazy" />
+          <figcaption>CAD Render · Exploded Assembly</figcaption>
+        </figure>
+      </article>
+
+      <article class="journey-item reveal">
+        <span class="journey-item__step">Phase 02</span>
+        <div class="journey-item__content">
+          <h3>Computer Vision &amp; Dataset Pipeline</h3>
+          <p>
+            The team assembled a 12,000-frame labelled drowning image library expanded with augmentation and built Python detection scripts (<code>detect.py</code>) paired with pitch-control integration (<code>autoaim.py</code>) to link frame detections to launcher commands offline.
+          </p>
+        </div>
+        <figure class="journey-item__media">
+          <img src="assets/img/banner-2-BzNuMjs1.jpg" alt="Screenshot of detect.py Python computer vision inference script using Ultralytics YOLO and OpenCV" loading="lazy" />
+          <figcaption>Real Source Capture · detect.py</figcaption>
+        </figure>
+      </article>
+
+      <article class="journey-item reveal">
+        <span class="journey-item__step">Phase 03</span>
+        <div class="journey-item__content">
+          <h3>Model Iteration: YOLOv11 → YOLOv8n for Lower Latency</h3>
+          <p>
+            During local laptop GPU benchmarking, the team transitioned from YOLOv11 to the lighter YOLOv8n architecture to prioritize lower per-frame inference latency and stable real-time processing alongside the control loop.
+          </p>
+          <span class="journey-item__tradeoff">
+            <strong>Tradeoff:</strong> Choosing a compact nano detector lowered GPU inference cost; exact side-by-side YOLOv11 vs. YOLOv8n timing logs are awaiting archival publication.
+          </span>
+        </div>
+        <figure class="journey-item__media">
+          <img src="assets/img/poster-algorithm.jpg" alt="Screenshot of autoaim.py showing incremental motor position limits and control logic" loading="lazy" />
+          <figcaption>Real Source Capture · autoaim.py</figcaption>
+        </figure>
+      </article>
+
+      <article class="journey-item reveal">
+        <span class="journey-item__step">Phase 04</span>
+        <div class="journey-item__content">
+          <h3>Structural Failure: 3D-Printed Support → Aluminum Alloy</h3>
+          <p>
+            An early 3D-printed launching-arm support fractured under repeated mechanical load during prototype testing. The team replaced that structural support with aluminum alloy plates to achieve reliable stiffness and durability. (Documented retrospectively as a materials engineering lesson, not as launcher modification guidance.)
+          </p>
+          <span class="journey-item__tradeoff journey-item__tradeoff--warn">
+            <strong>Engineering tradeoff:</strong> Switching to aluminum alloy solved structural failure, but increased rotational inertia on the elevation axis — making precise PID movement control noticeably more challenging to tune.
+          </span>
+        </div>
+        <figure class="journey-item__media journey-item__media--contain">
+          <img src="assets/img/aquasentry-cad-cutout.png" alt="Aluminum-alloy launcher plates and circular gear base CAD assembly" loading="lazy" />
+          <figcaption>CAD Render · Aluminum-Alloy Redesign</figcaption>
+        </figure>
+      </article>
+
+      <article class="journey-item reveal">
+        <span class="journey-item__step">Phase 05</span>
+        <div class="journey-item__content">
+          <h3>Integrated Testing &amp; National Finals Presentation</h3>
+          <p>
+            Integrating mechanical hardware, local vision inference, and STM32/IMU control enabled live outdoor demonstration filming and presentation at the 2025 China International College Students' Innovation Competition (CICSIC) national finals.
+          </p>
+        </div>
+        <figure class="journey-item__media">
+          <img src="assets/img/poster-slogan.jpg" alt="All six AquaSentry team members standing behind the physical prototype robot in their robotics lab" loading="lazy" />
+          <figcaption>Authentic Lab Photo · Physical Prototype</figcaption>
+        </figure>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 06. EVIDENCE, METRICS & LIMITATIONS ===================== -->
+<section class="band band--white" id="validation" data-nav-theme="light" aria-labelledby="val-title">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <span class="sec-eyebrow">06 · Evidence &amp; Technical Credibility</span>
+        <h2 class="sec-title" id="val-title">Prototype metrics, <em>context and limits</em></h2>
+      </div>
+      <p class="sec-lead">
+        A single benchmark never tells the whole story of a safety-adjacent robot. Every stated figure below separates reported prototype observations from hardware specifications and design envelopes.
+      </p>
+    </div>
+
+    <div class="metrics-table-wrap reveal">
+      <table class="metrics-table">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Reported Value</th>
+            <th>Classification</th>
+            <th>Test Context &amp; Important Caveats</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Recognition accuracy</td>
+            <td><span class="metrics-val">98.7%</span></td>
+            <td><span class="status-pill status-pill--reported">Reported Project Test</span></td>
+            <td>Reported on the team's 12,000-frame augmented drowning dataset. Confusion matrix, precision/recall split, and external-water holdout tests are not yet published in this repository.</td>
+          </tr>
+          <tr>
+            <td>Inference latency</td>
+            <td><span class="metrics-val">2 ms / frame</span></td>
+            <td><span class="status-pill status-pill--reported">Reported Project Test</span></td>
+            <td>Per-frame YOLOv8n GPU inference on an RTX 3060 Laptop GPU only. <strong>Does NOT equal total rescue response time</strong>, which adds multi-frame confirmation, gimbal slew, roller spin-up, capsule flight (~1 s+), and inflation.</td>
+          </tr>
+          <tr>
+            <td>Platform mass</td>
+            <td><span class="metrics-val">~9 kg</span></td>
+            <td><span class="status-pill status-pill--spec">Hardware Spec</span></td>
+            <td>Detachable prototype launcher base designed for two-person carry and rapid bankside placement (excluding external laptop power station).</td>
+          </tr>
+          <tr>
+            <td>Control packet loss</td>
+            <td><span class="metrics-val">1.12%</span></td>
+            <td><span class="status-pill status-pill--reported">Reported Project Test</span></td>
+            <td>Reported vision-to-controller communication loss during prototype evaluation. Long-duration outdoor RF/weather stress logs remain pending.</td>
+          </tr>
+          <tr>
+            <td>Delivery range</td>
+            <td><span class="metrics-val">10–30 m</span></td>
+            <td><span class="status-pill status-pill--env">Design Envelope</span></td>
+            <td>Target shoreline throw envelope for the self-inflating lifebuoy capsule; crosswinds, waves, and bank elevation affect real landing dispersion.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="limits-grid reveal">
+      <div class="limit-item">
+        <h3>Environmental factors</h3>
+        <p>
+          Strong sun glare, surface foam, rain/fog, murky water, and partial submersion can lower frame-level confidence (as seen in the 0.39 sample frame above). Wind gusts also deflect lightweight flotation capsules in flight.
+        </p>
+      </div>
+      <div class="limit-item limit-item--safety">
+        <h3>Human oversight required</h3>
+        <p>
+          AquaSentry is engineered as an assistive flotation tool — never a replacement for certified lifeguards. A human supervisor must oversee deployment areas, verify alerts, and lead in-water recovery and medical care.
+        </p>
+      </div>
+      <div class="limit-item">
+        <h3>Prototype vs. commercial readiness</h3>
+        <p>
+          The current unit is a student competition prototype. Waterproof IP ratings, marine corrosion qualification, electrical safety certification, and multi-site field reliability trials remain future engineering steps.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 07. PROPOSED DEPLOYMENT SCENARIOS ===================== -->
+<section class="band band--mist" id="deployment" data-nav-theme="light" aria-labelledby="dep-title">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <span class="sec-eyebrow">07 · Proposed Pilot Applications</span>
+        <h2 class="sec-title" id="dep-title">Where shoreline aid <em>could help</em></h2>
+      </div>
+      <p class="sec-lead">
+        Proposed evaluation environments for future supervised pilots with local authorities. No commercial installations, customers, or completed field deployments are claimed at this stage.
+      </p>
+    </div>
+
+    <div class="scenario-grid reveal">
+      <article class="scenario-card">
+        <div class="scenario-card__top">
+          <span class="scenario-card__idx">01 · CAMPUS</span>
+          <span class="media-tag">Proposed Pilot</span>
+        </div>
+        <svg class="scenario-card__icon" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 38V18L32 7l24 11v20" />
+          <path d="M24 38V26a8 8 0 0 1 16 0v12" />
+          <path d="M4 43c8-4 16-4 24 0s16 4 24 0 8-2 8-2" stroke="#0b8ea1" stroke-linecap="round" />
+        </svg>
+        <h3>Schools &amp; Campus Lakes</h3>
+        <p>
+          Supplemental shoreline flotation stations along campus ponds, rowing docks, and supervised swimming facilities where rapid initial buoyancy could assist campus security teams.
+        </p>
+        <span class="scenario-card__note">Status: Concept / seeking supervised pilot partner</span>
+      </article>
+
+      <article class="scenario-card">
+        <div class="scenario-card__top">
+          <span class="scenario-card__idx">02 · CIVIC</span>
+          <span class="media-tag">Proposed Pilot</span>
+        </div>
+        <svg class="scenario-card__icon" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="22" cy="18" r="10" />
+          <line x1="22" y1="28" x2="22" y2="38" />
+          <circle cx="44" cy="22" r="8" />
+          <line x1="44" y1="30" x2="44" y2="38" />
+          <path d="M6 43c10-4 20-4 30 0s16 4 22 0" stroke="#0b8ea1" />
+        </svg>
+        <h3>Public Parks &amp; Waterfronts</h3>
+        <p>
+          Scenic walkways and municipal park lakes experiencing seasonal weekend peaks, paired directly with existing ranger patrol routes and clearly marked warning signage.
+        </p>
+        <span class="scenario-card__note">Status: Concept / requires park authority review</span>
+      </article>
+
+      <article class="scenario-card">
+        <div class="scenario-card__top">
+          <span class="scenario-card__idx">03 · REMOTE</span>
+          <span class="media-tag">Proposed Pilot</span>
+        </div>
+        <svg class="scenario-card__icon" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 10h12l8 28H8V10Z" />
+          <path d="M26 26c8-5 18-5 30 0v12H26V26Z" stroke="#0b8ea1" />
+          <line x1="6" y1="43" x2="58" y2="43" stroke-linecap="round" />
+        </svg>
+        <h3>Reservoirs &amp; Remote Basins</h3>
+        <p>
+          Unstaffed water edges and flood-control basins where offline local inference avoids dependence on cellular coverage, alerting designated human monitoring posts.
+        </p>
+        <span class="scenario-card__note">Status: Concept / weatherproofing &amp; power trials pending</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 08. AWARDS, RECOGNITION & IP ===================== -->
+<section class="band band--navy" id="awards" data-nav-theme="dark" aria-labelledby="awards-title">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <span class="sec-eyebrow">08 · Recognition &amp; Intellectual Property</span>
+        <h2 class="sec-title" id="awards-title">Awards &amp; <em>documented IP</em></h2>
+      </div>
+      <p class="sec-lead">
+        Official competition recognition and project intellectual-property filings presented transparently, distinguishing confirmed competition honors from records awaiting primary certificate upload.
+      </p>
+    </div>
+
+    <div class="awards-layout">
+      <article class="award-exhibit reveal">
+        <span class="award-exhibit__year">October 2025 · National Finals · Zhengzhou, China</span>
+        <h3>China International College Students' Innovation Competition (CICSIC) 2025</h3>
+        <span class="award-exhibit__result">Innovation Potential Award · National Gold-Level</span>
+        <p>
+          Recognized in the Emerging Talent track (described as Top 20 nationally within that track). AquaSentry was presented live with its physical prototype, competition film, and vision/control system walkthrough.
+        </p>
+        <dl class="award-exhibit__facts">
+          <div>
+            <dt>Official Award</dt>
+            <dd>Innovation Potential Award</dd>
+          </div>
+          <div>
+            <dt>Level / Track</dt>
+            <dd>National Gold · Emerging Talent (Top 20)</dd>
+          </div>
+          <div>
+            <dt>Year</dt>
+            <dd>2025</dd>
+          </div>
+          <div>
+            <dt>Certificate Scan</dt>
+            <dd>Awaiting redacted archive upload</dd>
+          </div>
+        </dl>
+
+        <button class="award-photo-btn" type="button"
+                data-lightbox-src="assets/img/poster-slogan.jpg"
+                data-lightbox-alt="The six AquaSentry team members in their workshop with the Hydro AI-D prototype"
+                data-lightbox-cap="Authentic workshop photograph: the six AquaSentry student engineers with the physical Hydro AI-D prototype prepared for CICSIC 2025. Click outside or press Escape to close.">
+          <img src="assets/img/poster-slogan.jpg" alt="AquaSentry six-member team with physical prototype" loading="lazy" />
+          <span class="award-photo-btn__cap">
+            <span>Authentic Team &amp; Prototype Photo</span>
+            <span>Inspect full size →</span>
+          </span>
+        </button>
+      </article>
+
+      <aside class="ip-panel reveal reveal-d1" aria-label="Intellectual property status">
+        <span class="sec-eyebrow" style="margin-bottom: 10px;">Intellectual Property</span>
+        <h3>Project Patent &amp; Copyright Records</h3>
+        <p>
+          Intellectual property filings belong to the project engineering effort as a whole and are distinct from competition awards.
+        </p>
+
+        <div class="ip-item">
+          <div class="ip-item__head">
+            <strong>Mechanical Launcher Patent</strong>
+            <span class="media-tag media-tag--warn">Type Unconfirmed</span>
+          </div>
+          <p>
+            One mechanical patent covering the dual-axis launcher structure is referenced in project records. Exact legal classification (invention vs. utility model) and official grant certificate remain to be verified from primary filing documents.
+          </p>
+        </div>
+
+        <div class="ip-item">
+          <div class="ip-item__head">
+            <strong>Software Copyright</strong>
+            <span class="media-tag media-tag--dark">Recorded</span>
+          </div>
+          <p>
+            One registered software copyright covering the detection and control software system is referenced in project records; registration certificate number awaiting redacted upload.
+          </p>
+        </div>
+
+        <div class="ip-notice">
+          <strong>Editorial transparency:</strong> Earlier versions of this site described the mechanical patent as an “invention patent” in one badge and a “granted utility-model patent” in a team card. Because no patent certificate PDF is present in the repository, we do not guess the classification here.
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 09. COMPETITION FILM THEATER ===================== -->
+<section class="band band--studio" id="film" data-nav-theme="light" aria-labelledby="film-title">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div>
+        <span class="sec-eyebrow">09 · Authentic Footage</span>
+        <h2 class="sec-title" id="film-title">Competition <em>film theater</em></h2>
+      </div>
+      <p class="sec-lead">
+        Watch the original 96-second (1:36) CICSIC 2025 presentation film featuring the team, CAD assembly, vision training pipeline, and on-water prototype context. Clearly separate from the illustrative 2D sequence above.
+      </p>
+    </div>
+
+    <div class="theater reveal" id="film-theater">
+      <div class="theater__screen">
+        <video class="theater__video" id="film-video" src="assets/video/aquasentry-competition-film.mp4" poster="assets/img/film-poster-b.jpg" playsinline preload="none" aria-label="AquaSentry 2025 competition film"></video>
+        <button class="theater__overlay" id="film-play" type="button" aria-label="Play the AquaSentry competition film">
+          <span class="theater__play-circle" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+          <span class="theater__play-label">Play competition film · 1:36</span>
+        </button>
+      </div>
+      <div class="theater__bar">
+        <span><strong>Authentic Competition Film</strong> — CAD walkthrough, detection scripts, and team narrative (Chinese narration &amp; subtitles).</span>
+        <span class="theater__meta">MP4 · 1:36 · No Autoplay Audio</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 10. TEAM ===================== -->
+<section class="band band--white" id="team" data-nav-theme="light" aria-labelledby="team-title">
+  <div class="container">
+    <div class="team-intro reveal">
+      <div>
+        <span class="sec-eyebrow">10 · Engineering Team</span>
+        <h2 class="sec-title" id="team-title">Six robotics builders, <em>shared contribution</em></h2>
+        <p class="sec-lead" style="margin-top: 14px;">
+          Friends from the same FRC robotics program collaborating across mechanical design, computer vision, data curation, embedded control, and pilot planning. Credits highlight real project contributions rather than claiming any subsystem or filing belongs to one person alone.
+        </p>
+      </div>
+      <figure class="slogan-fig">
+        <video src="assets/video/team-slogan.mp4" poster="assets/img/poster-slogan.jpg" controls playsinline preload="none" aria-label="AquaSentry team short introduction video"></video>
+        <figcaption><strong>In their own words</strong> — short lab introduction beside the prototype (0:05).</figcaption>
+      </figure>
+    </div>
+
+    <div class="team-grid reveal">
+      <article class="member-card">
+        <div class="member-card__photo">
+          <img src="assets/img/team/yanfeng-li.jpg" alt="Portrait of Sam Li (Yanfeng Li)" loading="lazy" />
+        </div>
+        <div class="member-card__body">
+          <span class="member-card__role">Project Lead · Strategy &amp; Pitch</span>
+          <h3>Sam Li</h3>
+          <p>Framed the project's shoreline flotation-assistance direction after the incident near school, led national-finals presentations, and coordinates external pilot outreach alongside the team.</p>
+          <div class="member-card__tags"><span>Problem framing</span><span>CICSIC pitch</span><span>Outreach</span></div>
+        </div>
+      </article>
+
+      <article class="member-card">
+        <div class="member-card__photo">
+          <img src="assets/img/team/angye-liu.jpg" alt="Portrait of Angye Liu" loading="lazy" />
+        </div>
+        <div class="member-card__body">
+          <span class="member-card__role">System Architecture · Control</span>
+          <h3>Angye Liu</h3>
+          <p>Coordinated overall hardware–software integration across power distribution, STM32 control electronics, and the communication link connecting perception to launcher actuation.</p>
+          <div class="member-card__tags"><span>Integration</span><span>STM32 electronics</span><span>Power</span></div>
+        </div>
+      </article>
+
+      <article class="member-card">
+        <div class="member-card__photo">
+          <img src="assets/img/team/chuhang-xu.jpg" alt="Portrait of Chuhang Xu" loading="lazy" />
+        </div>
+        <div class="member-card__body">
+          <span class="member-card__role">Perception · Real-Time Detection</span>
+          <h3>Chuhang Xu</h3>
+          <p>Developed the real-time detection pipeline from frame capture through inference and target locking, evaluating performance against outdoor water footage rather than static lab frames alone.</p>
+          <div class="member-card__tags"><span>Computer vision</span><span>Tracking logic</span><span>On-water tests</span></div>
+        </div>
+      </article>
+
+      <article class="member-card">
+        <div class="member-card__photo">
+          <img src="assets/img/team/kairui-yang.jpg" alt="Portrait of Kairui Yang" loading="lazy" />
+        </div>
+        <div class="member-card__body">
+          <span class="member-card__role">Data &amp; Model Training</span>
+          <h3>Kairui Yang</h3>
+          <p>Curated the 12,000-frame labelled drowning image dataset with data augmentation and trained the YOLOv8n detector for fast local GPU inference.</p>
+          <div class="member-card__tags"><span>Dataset curation</span><span>Augmentation</span><span>YOLOv8n</span></div>
+        </div>
+      </article>
+
+      <article class="member-card">
+        <div class="member-card__photo">
+          <img src="assets/img/team/zhengyuan-ni.jpg" alt="Portrait of Zhengyuan Ni" loading="lazy" />
+        </div>
+        <div class="member-card__body">
+          <span class="member-card__role">Mechanical Design · Fabrication</span>
+          <h3>Zhengyuan Ni</h3>
+          <p>Led CAD design and fabrication for the 2-DOF gimbal turntable, four-roller friction launcher, and the aluminum-alloy structural redesign following the 3D-printed support failure.</p>
+          <div class="member-card__tags"><span>CAD &amp; CNC</span><span>2-DOF launcher</span><span>IP coordination</span></div>
+        </div>
+      </article>
+
+      <article class="member-card">
+        <div class="member-card__photo">
+          <img src="assets/img/team/hao-yang.jpg" alt="Portrait of Hao Yang" loading="lazy" />
+        </div>
+        <div class="member-card__body">
+          <span class="member-card__role">Deployment Analysis · Outreach</span>
+          <h3>Hao Yang</h3>
+          <p>Analyzed prospective waterfront deployment scenarios for schools, parks, and reservoirs, supporting public-safety discussions and pilot proposal planning.</p>
+          <div class="member-card__tags"><span>Scenario modeling</span><span>Pilot planning</span><span>Outreach</span></div>
         </div>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ===================== COMPETITION FILM THEATER ===================== -->
-<section class="section film-section" id="film" aria-labelledby="film-title">
+<!-- ===================== 11. CONTACT & FOOTER ===================== -->
+<footer class="band band--abyss" id="contact" data-nav-theme="dark" style="padding-bottom: 44px;">
   <div class="container">
-    <div class="film-header reveal">
+    <div class="contact-grid">
       <div>
-        <span class="hand-eyebrow">The competition film · Runtime 1:36</span>
-        <h2 class="h2" id="film-title" data-split-reveal>AquaSentry at the China International College Students' Innovation Competition</h2>
-      </div>
-      <p class="lead">
-        The official promotional film presented at the national finals — where the team took the
-        Innovation Potential Award, the highest gold-level honour of the competition's Emerging
-        Talent track, granted to only 20 projects nationwide.
-      </p>
-    </div>
-
-    <div class="theater reveal">
-      <figure class="film__frame" id="film-frame">
-        <video id="promo-video" controls playsinline preload="metadata"
-               poster="assets/img/film-poster.jpg"
-               src="assets/video/aquasentry-competition-film.mp4"></video>
-        <div class="film__overlay">
-          <button class="film__play" type="button" aria-label="Play the promotional film">
-            <span class="film__play-orb">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M8 5.2v13.6L19.2 12 8 5.2Z" fill="currentColor"/>
-              </svg>
-            </span>
-            <span class="film__play-label">Play competition film · 1:36</span>
-          </button>
-          <figcaption class="film__caption">
-            Official competition film · Hydro AI-D · presented by the AquaSentry team
-          </figcaption>
-        </div>
-      </figure>
-
-      <div class="film__meta">
-        <span class="honor-pill">China International College Students' Innovation Competition (2025)</span>
-        <span class="honor-pill honor-pill--dark">Innovation Potential Award · National Gold</span>
-        <span class="honor-pill">Top 20 projects nationwide</span>
-        <span class="honor-pill">1 invention patent · 1 software copyright</span>
-      </div>
-
-      <p class="film__note">
-        <strong>In the film:</strong> the team walks through why the robot exists, how the vision
-        model was trained, how the two-degree-of-freedom launcher was engineered, and what a faster
-        response means for the people still in the water.
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== DEPLOYMENT BENTO (3D FLIP-UP + HOVER SWAP) ===================== -->
-<section class="section deploy-section" id="partners" aria-labelledby="deploy-title">
-  <div class="container">
-    <div class="deploy-layout">
-      <div class="deploy-sticky reveal">
-        <span class="stage-pill">DEPLOYMENT</span>
-        <span class="hand-eyebrow">Potential partnership</span>
-        <h2 class="h2" id="deploy-title" data-split-reveal>Where AquaSentry belongs</h2>
-        <p class="lead">
-          Anywhere people swim, train or work next to water. We are looking for pilot sites and
-          partners to deploy the first units.
+        <span class="sec-eyebrow">11 · Connect</span>
+        <h2 class="sec-title" style="color: #fff; margin-bottom: 18px;">Explore a supervised <em>pilot conversation</em></h2>
+        <p class="sec-lead" style="margin-bottom: 26px;">
+          We welcome feedback from water-safety educators, robotics mentors, municipal park teams, and research collaborators interested in evaluating shore-mounted flotation-assistance prototypes.
         </p>
-        <a class="split-cta" href="#contact" data-wipe-cta>
-          <span class="split-cta__orb" aria-hidden="true">
-            <span class="wipe-layer wipe-layer--sage"></span>
-            <span class="wipe-layer wipe-layer--sky"></span>
-            <span class="wipe-layer wipe-layer--coral"></span>
-            <span class="wipe-layer wipe-layer--aqua"></span>
-            <svg class="split-cta__arrow split-cta__arrow--out" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <svg class="split-cta__arrow split-cta__arrow--in" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-          <span class="split-cta__pill">
-            <span class="wipe-layer wipe-layer--sage"></span>
-            <span class="wipe-layer wipe-layer--sky"></span>
-            <span class="wipe-layer wipe-layer--coral"></span>
-            <span class="wipe-layer wipe-layer--aqua"></span>
-            <span class="split-cta__text">Request a pilot site</span>
-          </span>
-        </a>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <a class="btn btn--primary" href="mailto:lilcash_2023@outlook.com">Email the Team</a>
+          <a class="btn btn--outline-dark" href="#how-it-works">Replay 2D Sequence</a>
+        </div>
       </div>
 
-      <div class="bento-grid" data-bento-grid>
-        <article class="bento-card bento-card--sky" data-bento-card tabindex="0">
-          <div class="bento-card__top">
-            <span class="hand-counter">01</span>
-            <span class="bento-card__tag">CAMPUS</span>
-          </div>
-          <h3 class="bento-card__title">Schools</h3>
-          <div class="bento-card__swap">
-            <span class="bento-card__note" aria-hidden="true">Campus watch</span>
-            <p class="bento-card__desc">
-              Campus lakes, swimming programmes and boarding schools that need supervision beyond
-              staffing limits.
-            </p>
-          </div>
-          <div class="bento-card__glyph" aria-hidden="true">
-            <svg viewBox="0 0 140 110" fill="none">
-              <g class="glyph-bob">
-                <path d="M18 82V42l52-24 52 24v40" stroke="#06232f" stroke-width="3" stroke-linejoin="round"/>
-                <path d="M44 82V58a26 26 0 0 1 52 0v24" fill="#ffffff" stroke="#06232f" stroke-width="3"/>
-              </g>
-              <path class="glyph-wave" d="M10 96c16-8 32-8 48 0s32 8 48 0 16-4 24 0" stroke="#06232f" stroke-width="3" stroke-linecap="round"/>
-            </svg>
-          </div>
-        </article>
-
-        <article class="bento-card bento-card--sage" data-bento-card tabindex="0">
-          <div class="bento-card__top">
-            <span class="hand-counter">02</span>
-            <span class="bento-card__tag">PUBLIC WATERFRONT</span>
-          </div>
-          <h3 class="bento-card__title">Parks</h3>
-          <div class="bento-card__swap">
-            <span class="bento-card__note" aria-hidden="true">Seasonal peaks</span>
-            <p class="bento-card__desc">
-              Public parks, waterfront promenades and scenic areas with open water and seasonal
-              visitor peaks.
-            </p>
-          </div>
-          <div class="bento-card__glyph" aria-hidden="true">
-            <svg viewBox="0 0 140 110" fill="none">
-              <g class="glyph-canopy-a">
-                <circle cx="44" cy="44" r="24" fill="#ffffff" stroke="#06232f" stroke-width="3"/>
-                <path d="M44 68v18" stroke="#06232f" stroke-width="3" stroke-linecap="round"/>
-              </g>
-              <g class="glyph-canopy-b">
-                <circle cx="88" cy="52" r="18" fill="#06232f"/>
-                <path d="M88 70v16" stroke="#06232f" stroke-width="3" stroke-linecap="round"/>
-              </g>
-              <path class="glyph-wave" d="M14 96c18-10 36-10 54 0s36 10 58 0" stroke="#06232f" stroke-width="3" stroke-linecap="round"/>
-            </svg>
-          </div>
-        </article>
-
-        <article class="bento-card bento-card--coral" data-bento-card tabindex="0">
-          <div class="bento-card__top">
-            <span class="hand-counter">03</span>
-            <span class="bento-card__tag">REMOTE &amp; FLOOD</span>
-          </div>
-          <h3 class="bento-card__title">Reservoirs</h3>
-          <div class="bento-card__swap">
-            <span class="bento-card__note" aria-hidden="true">Unattended water</span>
-            <p class="bento-card__desc">
-              Reservoirs, dams and flood-control facilities where remote water bodies stay unattended
-              for days.
-            </p>
-          </div>
-          <div class="bento-card__glyph" aria-hidden="true">
-            <svg viewBox="0 0 140 110" fill="none">
-              <path d="M16 28h32l18 58H16V28Z" fill="#06232f"/>
-              <path class="glyph-water" d="M62 56c18-10 36-10 62 0v30H62V56Z" fill="#ffffff" stroke="#06232f" stroke-width="3" stroke-linejoin="round"/>
-              <path class="glyph-wave" d="M16 98h108" stroke="#06232f" stroke-width="3" stroke-linecap="round"/>
-            </svg>
-          </div>
-        </article>
+      <div class="contact-card">
+        <div class="contact-row">
+          <span>Email</span>
+          <a href="mailto:lilcash_2023@outlook.com">lilcash_2023@outlook.com</a>
+        </div>
+        <div class="contact-row">
+          <span>Phone</span>
+          <a href="tel:+8613302335588">+86 133 0233 5588</a>
+        </div>
+        <div class="contact-row">
+          <span>Location</span>
+          <strong>Tianhe District, Guangzhou, Guangdong Province</strong>
+        </div>
       </div>
+    </div>
+
+    <div class="footer-bar">
+      <span>© <span id="year">2026</span> AquaSentry · Hydro AI-D · CICSIC 2025 Innovation Potential Award</span>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#origin">Origin</a>
+        <a href="#how-it-works">Sequence</a>
+        <a href="#technology">Engineering</a>
+        <a href="#journey">Journey</a>
+        <a href="#validation">Validation</a>
+        <a href="#awards">Awards &amp; IP</a>
+        <a href="#film">Film</a>
+        <a href="#team">Team</a>
+        <a href="https://hydroaid.cn" target="_blank" rel="noopener">hydroaid.cn</a>
+      </nav>
     </div>
   </div>
-</section>
-
-<!-- ===================== TEAM ===================== -->
-<section class="section team-section" id="team" aria-labelledby="team-title">
-  <div class="container">
-    <div class="team-header reveal">
-      <div>
-        <span class="hand-eyebrow">The team · 6 robotics builders</span>
-        <h2 class="h2" id="team-title" data-split-reveal>Six students, one robot, one shared obsession</h2>
-        <p class="lead">
-          We have been friends for a long time and come from the same robotics team. We trust each
-          other, we enjoy building together, and we share one ideal: to help others with our robot
-          building capabilities.
-        </p>
-      </div>
-
-      <figure class="slogan-card clip">
-        <div class="slogan-card__media">
-          <video src="assets/video/team-slogan.mp4" poster="assets/img/poster-slogan.jpg"
-                 controls playsinline preload="none" data-autoplay="off"
-                 aria-label="The AquaSentry team delivering their slogan on camera"></video>
-        </div>
-        <figcaption>
-          <strong>In their own words</strong> — the whole team on camera, saying what AquaSentry is
-          built for.
-        </figcaption>
-      </figure>
-    </div>
-
-    <!-- Featured CEO Card -->
-    <article class="founder-card reveal">
-      <div class="founder-card__portrait-wrap">
-        <img class="founder-card__portrait" src="assets/img/team/yanfeng-li.jpg"
-             alt="Sam Li, CEO of AquaSentry" />
-      </div>
-      <div class="founder-card__story">
-        <div class="founder-card__top">
-          <span class="stage-pill stage-pill--light">CEO</span>
-          <span class="founder-card__sub">Project lead · strategy &amp; external affairs</span>
-        </div>
-        <h3 class="founder-card__name">Sam Li</h3>
-        <blockquote class="founder-card__quote">
-          “If there had been a lifebuoy on the bank…” — a classmate drowned in the campus lake last
-          summer, and the body was only recovered at dawn because the water was too murky to search.
-        </blockquote>
-        <p>
-          Sam opens the film with that night and turns it into a direction: an FRC robot could be
-          built into a lifesaver. He framed the product thesis, led the team through the national
-          finals of the China International College Students' Innovation Competition, and owns the
-          roadmap, the strategy and every external conversation AquaSentry has.
-        </p>
-        <div class="member-tags member-tags--light">
-          <span>Vision &amp; strategy</span>
-          <span>National finals pitch</span>
-          <span>Partnerships</span>
-        </div>
-      </div>
-    </article>
-
-    <!-- All 5 Remaining Team Members in Wireframe Architectural Grid -->
-    <div class="wf-card team-wf reveal" data-wf-draw>
-      <div class="wf-perimeter" aria-hidden="true">
-        <span class="wf-line wf-line--t"></span>
-        <span class="wf-line wf-line--r"></span>
-        <span class="wf-line wf-line--b"></span>
-        <span class="wf-line wf-line--l"></span>
-      </div>
-      <span class="wf-node wf-node--tl" aria-hidden="true"></span>
-      <span class="wf-node wf-node--tr" aria-hidden="true"></span>
-      <span class="wf-node wf-node--bl" aria-hidden="true"></span>
-      <span class="wf-node wf-node--br" aria-hidden="true"></span>
-
-      <div class="team-grid">
-        <article class="member-card">
-          <div class="member-card__head">
-            <img class="member-card__avatar" src="assets/img/team/angye-liu.jpg" alt="Angye Liu" />
-            <div>
-              <span class="stage-pill stage-pill--sm">CTO</span>
-              <h3>Angye Liu</h3>
-              <div class="member-card__role-sub">System architecture · autonomous patrol</div>
-            </div>
-          </div>
-          <p>
-            Angye presents the machine itself in the film: an AI-networked surface rescue robot that
-            identifies a drowning person on its own and patrols a lake 24 hours a day without an
-            operator. He owns the architecture — the control board, the drive and power system, the
-            link between perception and launcher, and the integration that makes four subsystems
-            behave as one unit on open water.
-          </p>
-          <div class="member-tags">
-            <span>System architecture</span><span>Control &amp; electronics</span><span>24/7 patrol</span>
-          </div>
-        </article>
-
-        <article class="member-card">
-          <div class="member-card__head">
-            <img class="member-card__avatar" src="assets/img/team/chuhang-xu.jpg" alt="Chuhang Xu" />
-            <div>
-              <span class="stage-pill stage-pill--sm">Chief AI Officer</span>
-              <h3>Chuhang Xu</h3>
-              <div class="member-card__role-sub">Perception · real-time recognition</div>
-            </div>
-          </div>
-          <p>
-            Chuhang owns perception. In the film he stands on the bank and shows the robot picking a
-            swimmer in distress out of the water in real time, then cuts to the training scripts
-            behind it. He built the recognition pipeline — frame sampling, inference, target lock
-            and the trigger that fires the launcher — and validates it on real water rather than
-            only on a benchmark.
-          </p>
-          <div class="member-tags">
-            <span>Computer vision</span><span>Real-time detection</span><span>On-water validation</span>
-          </div>
-        </article>
-
-        <article class="member-card">
-          <div class="member-card__head">
-            <img class="member-card__avatar" src="assets/img/team/kairui-yang.jpg" alt="Kairui Yang" />
-            <div>
-              <span class="stage-pill stage-pill--sm">Chief Data Officer</span>
-              <h3>Kairui Yang</h3>
-              <div class="member-card__role-sub">Dataset · model training &amp; optimisation</div>
-            </div>
-          </div>
-          <p>
-            Kairui built what the model learns from: a labelled library of drowning images that has
-            now passed 12,000 frames, expanded with data augmentation, and an exclusive YOLOv8n model
-            trained on it. His optimisation work brings inference down to 2 ms per frame at 98.7%
-            recognition accuracy, which is what makes a rescue decision possible before a person
-            could react.
-          </p>
-          <div class="member-tags">
-            <span>Dataset &amp; augmentation</span><span>YOLOv8n training</span><span>Inference speed</span>
-          </div>
-        </article>
-
-        <article class="member-card">
-          <div class="member-card__head">
-            <img class="member-card__avatar" src="assets/img/team/zhengyuan-ni.jpg" alt="Zhengyuan Ni" />
-            <div>
-              <span class="stage-pill stage-pill--sm">Chief Product Officer</span>
-              <h3>Zhengyuan Ni</h3>
-              <div class="member-card__role-sub">Mechanical design · launch mechanism &amp; IP</div>
-            </div>
-          </div>
-          <p>
-            Zhengyuan turned the concept into hardware. He designed the two-degree-of-freedom arm
-            and the four-roller friction launcher that sends the self-inflating lifebuoy 10–30 m
-            with accuracy, and carried the design through to a granted utility-model patent; the
-            algorithm and system now hold a software copyright as well.
-          </p>
-          <div class="member-tags">
-            <span>Mechanical structure</span><span>Launcher</span><span>Patents &amp; IP</span>
-          </div>
-        </article>
-
-        <article class="member-card">
-          <div class="member-card__head">
-            <img class="member-card__avatar" src="assets/img/team/hao-yang.jpg" alt="Hao Yang" />
-            <div>
-              <span class="stage-pill stage-pill--sm">Chief Marketing Officer</span>
-              <h3>Hao Yang</h3>
-              <div class="member-card__role-sub">Impact modelling · pilots &amp; business plan</div>
-            </div>
-          </div>
-          <p>
-            Hao makes the case in numbers. In the film he walks through the arithmetic of a drowning:
-            survival falls with every minute of delay, and Hydro AI-D stretches the golden rescue
-            window to 27 minutes. He turns that into pilots with schools, parks and reservoir
-            operators, public-interest campaigns, and the commercial plan behind the product.
-          </p>
-          <div class="member-tags">
-            <span>Impact modelling</span><span>Pilots &amp; outreach</span><span>Business plan</span>
-          </div>
-        </article>
-      </div>
-    </div>
-
-    <p class="team-note reveal">
-      <strong>Roles mirror the film.</strong> Each member presents the part of the system they built
-      in the competition film above — Sam opens with why the robot exists, and the team then walks
-      through the machine, perception, data, mechanics and impact in turn.
-    </p>
-  </div>
-</section>
-
-<!-- ===================== PARABOLIC WAVE OUTRO + HALFTONE CANVAS CTA ===================== -->
-<section class="outro-section" id="contact" aria-labelledby="cta-title">
-  <div class="container">
-    <div class="wave-outro" data-wave-outro aria-hidden="true">
-      <span data-wave-word="0">Ready</span>
-      <span data-wave-word="1">in seconds,</span>
-      <span data-wave-word="2">built</span>
-      <span data-wave-word="3">to save</span>
-      <span data-wave-word="4">lives.</span>
-    </div>
-  </div>
-
-  <div class="outro-stage" data-outro-trigger>
-    <canvas class="outro-halftone" data-halftone-canvas aria-hidden="true"></canvas>
-
-    <div class="container">
-      <div class="wf-card cta-card reveal" data-wf-draw>
-        <div class="wf-perimeter" aria-hidden="true">
-          <span class="wf-line wf-line--t"></span>
-          <span class="wf-line wf-line--r"></span>
-          <span class="wf-line wf-line--b"></span>
-          <span class="wf-line wf-line--l"></span>
-        </div>
-        <span class="wf-node wf-node--tl" aria-hidden="true"></span>
-        <span class="wf-node wf-node--tr" aria-hidden="true"></span>
-        <span class="wf-node wf-node--bl" aria-hidden="true"></span>
-        <span class="wf-node wf-node--br" aria-hidden="true"></span>
-
-        <span class="wf-tag wf-tag--tl">PARTNER</span>
-        <span class="wf-tag wf-tag--tr">PILOTS</span>
-        <span class="wf-tag wf-tag--bl">GUANGZHOU</span>
-        <span class="wf-tag wf-tag--br">HYDROAID.CN</span>
-
-        <div class="cta-card__inner">
-          <span class="hand-eyebrow">Partner with us</span>
-          <h2 class="cta-card__title" id="cta-title" data-split-reveal>Bring AquaSentry to your waterfront</h2>
-          <p class="cta-card__lead">
-            We are opening pilot deployments with schools, park authorities and reservoir operators.
-            Tell us about your site and we will come back with a deployment plan.
-          </p>
-
-          <div class="cta-card__actions">
-            <div class="cta-pulse-wrap" data-pulse-wrap>
-              <span class="cta-pulse-ring cta-pulse-ring--1" aria-hidden="true"></span>
-              <span class="cta-pulse-ring cta-pulse-ring--2" aria-hidden="true"></span>
-              <span class="cta-pulse-ring cta-pulse-ring--3" aria-hidden="true"></span>
-              <a class="split-cta" href="mailto:lilcash_2023@outlook.com" data-wipe-cta>
-                <span class="split-cta__orb" aria-hidden="true">
-                  <span class="wipe-layer wipe-layer--sage"></span>
-                  <span class="wipe-layer wipe-layer--sky"></span>
-                  <span class="wipe-layer wipe-layer--coral"></span>
-                  <span class="wipe-layer wipe-layer--aqua"></span>
-                  <svg class="split-cta__arrow split-cta__arrow--out" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <svg class="split-cta__arrow split-cta__arrow--in" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-                <span class="split-cta__pill">
-                  <span class="wipe-layer wipe-layer--sage"></span>
-                  <span class="wipe-layer wipe-layer--sky"></span>
-                  <span class="wipe-layer wipe-layer--coral"></span>
-                  <span class="wipe-layer wipe-layer--aqua"></span>
-                  <span class="split-cta__text">Start a conversation</span>
-                </span>
-              </a>
-            </div>
-            <a class="pill-btn" href="#film">Watch the film again</a>
-          </div>
-
-          <div class="contact-grid">
-            <div class="contact-item">
-              <span class="contact-item__label">PHONE</span>
-              <a href="tel:+8613302335588">+86 133 0233 5588</a>
-            </div>
-            <div class="contact-item">
-              <span class="contact-item__label">EMAIL</span>
-              <a href="mailto:lilcash_2023@outlook.com">lilcash_2023@outlook.com</a>
-            </div>
-            <div class="contact-item contact-item--wide">
-              <span class="contact-item__label">ADDRESS</span>
-              <span>Tianhe District, Guangzhou City, Guangdong Province</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Detached Rounded Footer Pill Bar -->
-    <footer class="footer">
-      <div class="container">
-        <div class="footer__bar">
-          <a class="footer__brand" href="#top">
-            <img src="assets/img/aquasentry-logo.png?v=2" width="28" height="28" alt="" />
-            <span>AquaSentry</span>
-          </a>
-
-          <nav class="footer__links" aria-label="Footer navigation">
-            <a href="#overview">Overview</a>
-            <a href="#how-it-works">Sequence</a>
-            <a href="#technology">Technology</a>
-            <a href="#film">Film</a>
-            <a href="#partners">Deployment</a>
-            <a href="#team">Team</a>
-            <a href="https://hydroaid.cn" target="_blank" rel="noopener">hydroaid.cn</a>
-          </nav>
-
-          <div class="footer__legal">
-            <span>© <span id="year">2026</span> AquaSentry · Hydro AI-D · National Gold 2025</span>
-          </div>
-        </div>
-      </div>
-    </footer>
-  </div>
-</section>
+</footer>
 </main>
 
-<script src="assets/js/main.js?v=loopsii-6"></script>
-<script src="assets/js/sequence.js?v=loopsii-6" defer></script>
+<!-- Accessible Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full-size photo viewer" hidden>
+  <button class="lightbox__close" id="lightbox-close" type="button" aria-label="Close photo viewer">×</button>
+  <img class="lightbox__img" id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
+  <p class="lightbox__cap" id="lightbox-cap"></p>
+</div>
+
+<script src="assets/js/main.js?v=wc-1" defer></script>
+<script src="assets/js/sequence.js?v=wc-1" defer></script>
 </body>
 </html>
