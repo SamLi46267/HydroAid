@@ -144,7 +144,7 @@
 
   /* ---------- 5. Four Subsystems Tab Switcher + Algorithm Toggle ---------- */
   var subTabs = $$('[data-sub-tab]');
-  var subPanels = $$('[data-sub-panel]');
+  var subPanels = $$('.sub-panel');
 
   function activateSub(idx) {
     subTabs.forEach(function (t, i) {

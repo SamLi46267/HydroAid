@@ -146,6 +146,8 @@ section, [id] {
   padding-inline: var(--gutter);
 }
 
+[hidden] { display: none !important; }
+
 /* =====================================================================
    Adaptive Header & Mobile Drawer
    ===================================================================== */
@@ -157,16 +159,16 @@ section, [id] {
   z-index: 100;
   height: var(--hdr-h);
   color: var(--on-dark);
-  background: rgba(4, 19, 32, 0.72);
+  background: rgba(4, 19, 32, 0.82);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid rgba(180, 214, 232, 0.1);
-  transition: background 0.35s var(--ease-out), color 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
+  transition: background 0.18s var(--ease-out), color 0.18s var(--ease-out), border-color 0.18s var(--ease-out);
 }
 
 .hdr.theme-light {
   color: var(--ink);
-  background: rgba(244, 248, 251, 0.88);
+  background: rgba(244, 248, 251, 0.96);
   border-bottom-color: var(--line-light);
 }
 

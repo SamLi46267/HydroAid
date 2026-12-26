@@ -4,6 +4,8 @@
    ===================================================================== */
 
 .seq-card {
+  max-width: 960px;
+  margin-inline: auto;
   border: 1px solid var(--line-dark-strong);
   border-radius: var(--radius-lg);
   background: var(--navy-elev);
@@ -17,7 +19,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px 20px;
-  padding: 14px 22px;
+  padding: 12px 20px;
   background: var(--abyss);
   border-bottom: 1px solid var(--line-dark);
 }
@@ -72,8 +74,8 @@
 .seq-body {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
-  gap: 20px 32px;
-  padding: 22px 24px 18px;
+  gap: 16px 28px;
+  padding: 16px 20px 14px;
   border-top: 1px solid var(--line-dark);
   align-items: start;
 }
@@ -87,21 +89,24 @@
 }
 
 .seq-stage-title {
-  margin: 0 0 8px;
-  font-size: 22px;
+  margin: 0 0 6px;
+  font-size: clamp(17px, 1.75vw, 21px);
   font-weight: 700;
   letter-spacing: -0.02em;
   color: #ffffff;
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 12px;
+  gap: 6px 12px;
 }
 
 .seq-stage-title span {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--cyan-bright);
   letter-spacing: 0.08em;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .seq-desc {
