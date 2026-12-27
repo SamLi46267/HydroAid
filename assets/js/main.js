@@ -1072,4 +1072,609 @@
   /* ---------- 18. Footer Year ---------- */
   const year = $('#year');
   if (year) year.textContent = new Date().getFullYear();
+
+  /* ---------- 19. Hydro-Telemetry Fluid Field Background Canvas ---------- */
+  const aquaCanvas = $('[data-aqua-bg]');
+  if (aquaCanvas && aquaCanvas.getContext) {
+    const ctx = aquaCanvas.getContext('2d');
+    const isMobileViewport = () => width < 768;
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let rafId = 0;
+    let ambientTimer = 0;
+    let running = false;
+    let lastTime = 0;
+    let elapsed = 1.65; // Start sweep beam partway into view for immediate legibility
+    let bgOp = 1;
+    let lastAppliedOp = -1;
+
+    // Scroll coupling state
+    let lastScrollY = window.scrollY || 0;
+    let bgScrollVel = 0;
+
+    // Pointer & ripple state
+    const pointer = {
+      x: -9999,
+      y: -9999,
+      tx: -9999,
+      ty: -9999,
+      lastRippleX: -9999,
+      lastRippleY: -9999,
+      lastRippleAt: 0,
+      active: false,
+    };
+
+    const ripples = [];
+    const MAX_RIPPLES = 16;
+    const sonarPings = [];
+    const MAX_SONAR = 6;
+    let ambientSide = 0;
+
+    const resizeAquaBg = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = Math.max(1, window.innerWidth);
+      height = Math.max(1, window.innerHeight);
+      aquaCanvas.width = Math.floor(width * dpr);
+      aquaCanvas.height = Math.floor(height * dpr);
+      aquaCanvas.style.width = `${width}px`;
+      aquaCanvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (reducedMotion) {
+        renderAquaFrame(0, true);
+      }
+    };
+
+    const computeOutroOpacity = () => {
+      if (!outroStage) return 1;
+      const vh = Math.max(1, window.innerHeight);
+      const top = outroStage.getBoundingClientRect().top;
+      const fadeStart = vh * 0.68;
+      const fadeEnd = vh * 0.08;
+      return clamp((top - fadeEnd) / Math.max(1, fadeStart - fadeEnd), 0, 1);
+    };
+
+    const applyBgOpacity = (op) => {
+      bgOp = op;
+      if (Math.abs(op - lastAppliedOp) > 0.004) {
+        lastAppliedOp = op;
+        aquaCanvas.style.setProperty('--aqua-bg-op', op.toFixed(3));
+      }
+    };
+
+    const spawnRipple = (x, y, maxR = 145, duration = 1.65, strength = 1) => {
+      if (ripples.length >= MAX_RIPPLES) {
+        ripples.shift();
+      }
+      ripples.push({
+        x,
+        y,
+        r: 6,
+        maxR,
+        age: 0,
+        duration,
+        strength,
+      });
+    };
+
+    const spawnSonarPing = (x, y) => {
+      if (sonarPings.length >= MAX_SONAR) {
+        sonarPings.shift();
+      }
+      sonarPings.push({
+        x,
+        y,
+        r: 8,
+        maxR: 290,
+        age: 0,
+        duration: 1.55,
+      });
+    };
+
+    const spawnAmbientDroplet = () => {
+      if (document.hidden || bgOp <= 0.05 || !running) return;
+      const onLeft = ambientSide % 2 === 0;
+      ambientSide += 1;
+      const x = onLeft
+        ? width * (0.04 + Math.random() * 0.12)
+        : width * (0.84 + Math.random() * 0.12);
+      const y = height * (0.14 + Math.random() * 0.72);
+      spawnRipple(x, y, 138, 2.2, 0.88);
+    };
+
+    // Wave curve evaluator (shared by ribbons, contours, and crest glints)
+    const evalWaveY = (i, count, x, t, scrollY, vel, mobile) => {
+      const frac = count > 1 ? i / (count - 1) : 0.5;
+      const baseY = height * (0.07 + frac * 0.87);
+      const parallax = ((scrollY * (0.032 + i * 0.006)) % (height * 0.22));
+      const pShift = (parallax - height * 0.11) * 0.26;
+      const freq1 = (mobile ? 0.0054 : 0.0036) + (i % 3) * 0.00055;
+      const freq2 = (mobile ? 0.0112 : 0.0082) + (i % 2) * 0.0014;
+      const speed1 = 0.62 + (i % 4) * 0.12;
+      const speed2 = 1.05 + (i % 3) * 0.18;
+      const amp1 = (mobile ? 15 : 22) + (i % 3) * 4.5;
+      const amp2 = (mobile ? 6 : 9) + (i % 2) * 3;
+      const phase = i * 1.17;
+
+      let y =
+        baseY +
+        pShift +
+        Math.sin(x * freq1 + t * speed1 + phase) * amp1 +
+        Math.cos(x * freq2 - t * speed2 + phase * 1.4) * amp2;
+
+      // Hydrodynamic scroll-velocity surge crest
+      if (Math.abs(vel) > 0.01) {
+        const surgeWave = Math.sin(x * 0.0042 + t * 2.1 + i * 0.7);
+        y += vel * (11 + (i % 3) * 3.5) * (0.45 + 0.55 * surgeWave);
+      }
+
+      // Smooth Gaussian pointer surface wave bending (up to 28px)
+      if (!reducedMotion && canHover && pointer.active) {
+        const dx = x - pointer.x;
+        const dy = y - pointer.y;
+        const distSq = dx * dx + dy * dy;
+        if (distSq < 235 * 235) {
+          const dist = Math.sqrt(distSq);
+          const falloff = Math.exp(-(distSq) / (2 * 96 * 96));
+          const edgeTap = clamp(1 - dist / 235, 0, 1);
+          const smoothDir = Math.tanh(dy / 46);
+          y += smoothDir * 28 * falloff * (0.45 + 0.55 * edgeTap);
+        }
+      }
+
+      return y;
+    };
+
+    const renderAquaFrame = (t, isStatic) => {
+      ctx.clearRect(0, 0, width, height);
+
+      const mobile = isMobileViewport();
+      const scrollY = window.scrollY || 0;
+      const vel = isStatic ? 0 : bgScrollVel;
+
+      // Optical 24/7 surface scan beam position (6.5s cycle)
+      const scanPeriod = 6.5;
+      const scanH = 96;
+      const scanProgress = (t % scanPeriod) / scanPeriod;
+      const scanLeadY = isStatic ? -999 : -scanH + scanProgress * (height + scanH + 48);
+
+      // ----- Layer A: Bathymetric Wave Isobars & Luminous Caustic Ribbons -----
+      const waveCount = mobile ? 6 : 8;
+      const xStep = mobile ? 28 : 22;
+      const curves = [];
+      const xs = [];
+      for (let x = 0; x < width; x += xStep) xs.push(x);
+      if (xs[xs.length - 1] !== width) xs.push(width);
+
+      for (let i = 0; i < waveCount; i++) {
+        const ys = new Float32Array(xs.length);
+        for (let k = 0; k < xs.length; k++) {
+          ys[k] = evalWaveY(i, waveCount, xs[k], t, scrollY, vel, mobile);
+        }
+        curves.push(ys);
+      }
+
+      // Paired sky-to-aqua caustic ribbons
+      for (let i = 0; i + 1 < waveCount; i += 2) {
+        const topYs = curves[i];
+        const botYs = curves[i + 1];
+        let minY = height;
+        let maxY = 0;
+        for (let k = 0; k < xs.length; k++) {
+          if (topYs[k] < minY) minY = topYs[k];
+          if (botYs[k] > maxY) maxY = botYs[k];
+        }
+        const grad = ctx.createLinearGradient(0, minY, 0, maxY);
+        grad.addColorStop(0, 'rgba(188, 230, 250, 0.34)');
+        grad.addColorStop(0.55, 'rgba(18, 194, 200, 0.14)');
+        grad.addColorStop(1, 'rgba(188, 230, 250, 0)');
+
+        ctx.beginPath();
+        ctx.moveTo(xs[0], topYs[0]);
+        for (let k = 1; k < xs.length; k++) ctx.lineTo(xs[k], topYs[k]);
+        for (let k = xs.length - 1; k >= 0; k--) ctx.lineTo(xs[k], botYs[k]);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+      }
+
+      // Crisp wave contour strokes
+      for (let i = 0; i < waveCount; i++) {
+        const ys = curves[i];
+        const even = i % 2 === 0;
+        const alphaBase = even ? 0.32 + (i / waveCount) * 0.14 : 0.30 + (i / waveCount) * 0.12;
+        ctx.beginPath();
+        ctx.moveTo(xs[0], ys[0]);
+        for (let k = 1; k < xs.length; k++) ctx.lineTo(xs[k], ys[k]);
+        ctx.strokeStyle = even
+          ? `rgba(10, 162, 171, ${alphaBase.toFixed(3)})`
+          : `rgba(18, 194, 200, ${alphaBase.toFixed(3)})`;
+        ctx.lineWidth = even ? 1.55 + (i % 3) * 0.32 : 1.5 + (i % 2) * 0.35;
+        ctx.stroke();
+      }
+
+      // Luminous white/aqua crest glints gliding along 3 primary curves
+      if (!isStatic) {
+        const glintIndices = mobile ? [1, 2, 4] : [1, 3, 5];
+        glintIndices.forEach((ci, gi) => {
+          if (ci >= waveCount) return;
+          const glintSpan = mobile ? 140 : 210;
+          const speed = 78 + gi * 22;
+          const center = ((t * speed + gi * width * 0.37) % (width + glintSpan * 2)) - glintSpan;
+          const startX = Math.max(0, center - glintSpan * 0.5);
+          const endX = Math.min(width, center + glintSpan * 0.5);
+          if (endX <= startX + 8) return;
+
+          const grad = ctx.createLinearGradient(startX, 0, endX, 0);
+          grad.addColorStop(0, 'rgba(188, 230, 250, 0)');
+          grad.addColorStop(0.35, 'rgba(18, 194, 200, 0.62)');
+          grad.addColorStop(0.55, 'rgba(255, 255, 255, 0.88)');
+          grad.addColorStop(0.75, 'rgba(188, 230, 250, 0.72)');
+          grad.addColorStop(1, 'rgba(188, 230, 250, 0)');
+
+          ctx.beginPath();
+          const segs = 14;
+          for (let s = 0; s <= segs; s++) {
+            const gx = startX + ((endX - startX) * s) / segs;
+            const gy = evalWaveY(ci, waveCount, gx, t, scrollY, vel, mobile);
+            if (s === 0) ctx.moveTo(gx, gy);
+            else ctx.lineTo(gx, gy);
+          }
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 2.6;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+        });
+      }
+
+      // ----- Layer B: Hydrographic '+' Survey Crosshair Matrix -----
+      const gridStep = mobile ? 96 : 72;
+      const offsetX = (width % gridStep) * 0.5;
+      const offsetY = (height % gridStep) * 0.5;
+      const baseArm = 3.5;
+
+      const litCrosshairs = [];
+      ctx.beginPath();
+      for (let gy = offsetY; gy <= height; gy += gridStep) {
+        const scanInf = isStatic ? 0 : Math.max(0, 1 - Math.abs(gy - scanLeadY) / 58);
+
+        for (let gx = offsetX; gx <= width; gx += gridStep) {
+          let aquaInf = scanInf * 0.78;
+          let coralInf = 0;
+
+          if (!isStatic && canHover && pointer.active) {
+            const pd = Math.hypot(gx - pointer.x, gy - pointer.y);
+            if (pd < 230) {
+              aquaInf = Math.max(aquaInf, Math.pow(1 - pd / 230, 1.25));
+            }
+          }
+
+          if (!isStatic) {
+            for (let ri = 0; ri < ripples.length; ri++) {
+              const rp = ripples[ri];
+              const rd = Math.hypot(gx - rp.x, gy - rp.y);
+              const band = Math.abs(rd - rp.r);
+              if (band < 34) {
+                const lifeFade = 1 - rp.age / rp.duration;
+                aquaInf = Math.max(aquaInf, (1 - band / 34) * lifeFade * rp.strength);
+              }
+            }
+
+            for (let si = 0; si < sonarPings.length; si++) {
+              const sp = sonarPings[si];
+              const sd = Math.hypot(gx - sp.x, gy - sp.y);
+              const band = Math.abs(sd - sp.r);
+              if (band < 34) {
+                const lifeFade = 1 - sp.age / sp.duration;
+                coralInf = Math.max(coralInf, (1 - band / 34) * lifeFade);
+              }
+            }
+          }
+
+          if (aquaInf > 0.06 || coralInf > 0.06) {
+            litCrosshairs.push({ gx, gy, aquaInf, coralInf });
+          } else {
+            ctx.moveTo(gx - baseArm, gy);
+            ctx.lineTo(gx + baseArm, gy);
+            ctx.moveTo(gx, gy - baseArm);
+            ctx.lineTo(gx, gy + baseArm);
+          }
+        }
+      }
+      ctx.strokeStyle = 'rgba(6, 35, 47, 0.11)';
+      ctx.lineWidth = 1;
+      ctx.lineCap = 'butt';
+      ctx.stroke();
+
+      for (let li = 0; li < litCrosshairs.length; li++) {
+        const ch = litCrosshairs[li];
+        const intensity = Math.max(ch.aquaInf, ch.coralInf);
+        const arm = baseArm + intensity * 3.0; // scales 3.5px -> 6.5px
+        const isCoral = ch.coralInf >= ch.aquaInf && ch.coralInf > 0.08;
+        const color = isCoral
+          ? `rgba(232, 98, 57, ${(0.22 + ch.coralInf * 0.56).toFixed(3)})`
+          : `rgba(10, 162, 171, ${(0.18 + ch.aquaInf * 0.54).toFixed(3)})`;
+
+        ctx.beginPath();
+        ctx.moveTo(ch.gx - arm, ch.gy);
+        ctx.lineTo(ch.gx + arm, ch.gy);
+        ctx.moveTo(ch.gx, ch.gy - arm);
+        ctx.lineTo(ch.gx, ch.gy + arm);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1 + intensity * 0.45;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(ch.gx, ch.gy, 1.4, 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.fill();
+      }
+
+      if (isStatic) return;
+
+      // ----- Layer C: Cursor Sheen, Water Ripples & Rescue Sonar Pings -----
+      if (canHover && pointer.active) {
+        const sheen = ctx.createRadialGradient(
+          pointer.x,
+          pointer.y,
+          0,
+          pointer.x,
+          pointer.y,
+          240
+        );
+        sheen.addColorStop(0, 'rgba(18, 194, 200, 0.15)');
+        sheen.addColorStop(0.55, 'rgba(188, 230, 250, 0.07)');
+        sheen.addColorStop(1, 'rgba(188, 230, 250, 0)');
+        ctx.fillStyle = sheen;
+        ctx.beginPath();
+        ctx.arc(pointer.x, pointer.y, 240, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Dual-crest concentric water ripples
+      for (let i = 0; i < ripples.length; i++) {
+        const rp = ripples[i];
+        const p = clamp(rp.age / rp.duration, 0, 1);
+        const fade = Math.pow(1 - p, 1.45) * rp.strength;
+        if (fade <= 0.01) continue;
+
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(18, 194, 200, ${(0.56 * fade).toFixed(3)})`;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        const innerR = rp.r * 0.72;
+        if (innerR > 4) {
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, innerR, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(10, 162, 171, ${(0.38 * fade).toFixed(3)})`;
+          ctx.lineWidth = 1.15;
+          ctx.stroke();
+        }
+      }
+
+      // Click Rescue Sonar Pings
+      for (let i = 0; i < sonarPings.length; i++) {
+        const sp = sonarPings[i];
+        const p = clamp(sp.age / sp.duration, 0, 1);
+        const fade = Math.pow(1 - p, 1.35);
+        if (fade <= 0.01) continue;
+
+        // Translucent aqua fill flash
+        const flashAlpha = 0.16 * Math.pow(1 - p, 2.2);
+        if (flashAlpha > 0.005) {
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(18, 194, 200, ${flashAlpha.toFixed(3)})`;
+          ctx.fill();
+        }
+
+        // Primary aqua ring
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(10, 162, 171, ${(0.88 * fade).toFixed(3)})`;
+        ctx.lineWidth = 2.4;
+        ctx.stroke();
+
+        // Lagging coral echo ring
+        const echoR = Math.max(0, sp.r - 22);
+        if (echoR > 5) {
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, echoR, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(232, 98, 57, ${(0.82 * fade).toFixed(3)})`;
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+        }
+
+        // 4 cardinal 0/90/180/270 deg crosshair ticks around circumference
+        const tickHalf = 7;
+        ctx.beginPath();
+        ctx.moveTo(sp.x, sp.y - sp.r - tickHalf);
+        ctx.lineTo(sp.x, sp.y - sp.r + tickHalf);
+        ctx.moveTo(sp.x + sp.r - tickHalf, sp.y);
+        ctx.lineTo(sp.x + sp.r + tickHalf, sp.y);
+        ctx.moveTo(sp.x, sp.y + sp.r - tickHalf);
+        ctx.lineTo(sp.x, sp.y + sp.r + tickHalf);
+        ctx.moveTo(sp.x - sp.r - tickHalf, sp.y);
+        ctx.lineTo(sp.x - sp.r + tickHalf, sp.y);
+        ctx.strokeStyle = `rgba(232, 98, 57, ${(0.86 * fade).toFixed(3)})`;
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+      }
+
+      // ----- Layer D: Autonomous 24/7 Optical Surface Scan Beam -----
+      const beamTop = scanLeadY - scanH;
+      const beamGrad = ctx.createLinearGradient(0, beamTop, 0, scanLeadY);
+      beamGrad.addColorStop(0, 'rgba(188, 230, 250, 0)');
+      beamGrad.addColorStop(0.7, 'rgba(188, 230, 250, 0.28)');
+      beamGrad.addColorStop(1, 'rgba(18, 194, 200, 0.16)');
+      ctx.fillStyle = beamGrad;
+      ctx.fillRect(0, beamTop, width, scanH);
+
+      if (scanLeadY >= 0 && scanLeadY <= height) {
+        ctx.beginPath();
+        ctx.moveTo(0, scanLeadY);
+        ctx.lineTo(width, scanLeadY);
+        ctx.strokeStyle = 'rgba(18, 194, 200, 0.48)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+    };
+
+    const tick = (now) => {
+      if (!running) return;
+      if (!lastTime) lastTime = now;
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+      lastTime = now;
+
+      elapsed += dt;
+      bgScrollVel *= Math.exp(-dt * 5.2);
+      if (Math.abs(bgScrollVel) < 0.002) bgScrollVel = 0;
+
+      if (pointer.active) {
+        pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 11);
+        pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 11);
+      }
+
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i];
+        rp.age += dt;
+        const p = rp.age / rp.duration;
+        if (p >= 1) {
+          ripples.splice(i, 1);
+        } else {
+          const eased = 1 - Math.pow(1 - p, 2.1);
+          rp.r = 6 + (rp.maxR - 6) * eased;
+        }
+      }
+
+      for (let i = sonarPings.length - 1; i >= 0; i--) {
+        const sp = sonarPings[i];
+        sp.age += dt;
+        const p = sp.age / sp.duration;
+        if (p >= 1) {
+          sonarPings.splice(i, 1);
+        } else {
+          const eased = 1 - Math.pow(1 - p, 2.25);
+          sp.r = 8 + (sp.maxR - 8) * eased;
+        }
+      }
+
+      renderAquaFrame(elapsed, false);
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const stopLoop = () => {
+      running = false;
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      if (ambientTimer) {
+        window.clearInterval(ambientTimer);
+        ambientTimer = 0;
+      }
+    };
+
+    const startLoop = () => {
+      if (reducedMotion || running || document.hidden || bgOp <= 0.01) return;
+      running = true;
+      lastTime = 0;
+      rafId = window.requestAnimationFrame(tick);
+      if (!ambientTimer) {
+        ambientTimer = window.setInterval(spawnAmbientDroplet, 2600);
+      }
+    };
+
+    const syncVisibilityAndScroll = () => {
+      const sy = window.scrollY || 0;
+      const dy = sy - lastScrollY;
+      lastScrollY = sy;
+      if (Math.abs(dy) > 0) {
+        bgScrollVel = clamp(bgScrollVel + dy * 0.028, -2.2, 2.2);
+      }
+
+      const op = computeOutroOpacity();
+      applyBgOpacity(op);
+
+      if (!reducedMotion) {
+        if (op <= 0.01 || document.hidden) {
+          stopLoop();
+        } else {
+          startLoop();
+        }
+      }
+    };
+
+    resizeAquaBg();
+    applyBgOpacity(computeOutroOpacity());
+
+    window.addEventListener('resize', resizeAquaBg, { passive: true });
+    window.addEventListener('scroll', syncVisibilityAndScroll, { passive: true });
+
+    if (!reducedMotion) {
+      // Seed one gentle margin ripple immediately so initial frame reads as alive
+      spawnRipple(width * 0.11, height * 0.32, 138, 2.2, 0.85);
+      ripples[0].age = 0.35;
+      ripples[0].r = 44;
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          stopLoop();
+        } else {
+          syncVisibilityAndScroll();
+        }
+      });
+
+      if (canHover) {
+        window.addEventListener(
+          'pointermove',
+          (e) => {
+            if (e.pointerType === 'touch') return;
+            if (!pointer.active) {
+              pointer.x = e.clientX;
+              pointer.y = e.clientY;
+              pointer.active = true;
+            }
+            pointer.tx = e.clientX;
+            pointer.ty = e.clientY;
+
+            const now = performance.now();
+            const moved = Math.hypot(
+              e.clientX - pointer.lastRippleX,
+              e.clientY - pointer.lastRippleY
+            );
+            if (moved > 38 && now - pointer.lastRippleAt >= 105) {
+              pointer.lastRippleX = e.clientX;
+              pointer.lastRippleY = e.clientY;
+              pointer.lastRippleAt = now;
+              spawnRipple(e.clientX, e.clientY, 145, 1.65, 1);
+            }
+          },
+          { passive: true }
+        );
+
+        document.documentElement.addEventListener(
+          'pointerleave',
+          () => {
+            pointer.active = false;
+          },
+          { passive: true }
+        );
+      }
+
+      document.addEventListener(
+        'click',
+        (e) => {
+          if (document.hidden || bgOp <= 0.05) return;
+          spawnSonarPing(e.clientX, e.clientY);
+        },
+        { passive: true }
+      );
+
+      startLoop();
+    }
+  }
 })();

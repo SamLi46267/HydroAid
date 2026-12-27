@@ -3486,3 +3486,128 @@ section[id],
   }
 }
 
+/* 18. AquaSentry Hydro-Telemetry Animated Background (loopsii-10) */
+.aqua-bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--aqua-bg-op, 1);
+  transition: opacity 0.45s ease;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+main .hero,
+main .crisis-track,
+main .sequence-section,
+main .stack-section,
+main .deploy-section,
+main .outro-section {
+  background: transparent;
+}
+
+main .film-section,
+main .team-section {
+  background: rgba(255, 255, 255, 0.60);
+}
+
+main .awards-section {
+  background: rgba(246, 247, 247, 0.56);
+}
+
+/* Deep-Water Sonar Radar Chamber inside #why-automation */
+.crisis-canvas {
+  position: relative;
+  overflow: hidden;
+}
+
+.crisis-wf {
+  position: relative;
+  z-index: 2;
+}
+
+.crisis-canvas::before {
+  content: "";
+  position: absolute;
+  inset: -6%;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(18, 194, 200, 0.24) 0%,
+      rgba(10, 162, 171, 0.08) 42%,
+      transparent 74%
+    ),
+    repeating-radial-gradient(
+      circle at 50% 50%,
+      rgba(188, 230, 250, 0.12) 0px,
+      rgba(188, 230, 250, 0.12) 1px,
+      transparent 1px,
+      transparent 84px
+    );
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  animation: crisisSonarBreathe 7.5s ease-in-out infinite;
+}
+
+.crisis-canvas::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 140vmax;
+  height: 140vmax;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0deg,
+    transparent 288deg,
+    rgba(18, 194, 200, 0.04) 312deg,
+    rgba(18, 194, 200, 0.13) 338deg,
+    rgba(18, 194, 200, 0.22) 354deg,
+    rgba(250, 142, 102, 0.36) 359deg,
+    transparent 360deg
+  );
+  transform-origin: 50% 50%;
+  will-change: transform;
+  animation: crisisRadarSweep 12s linear infinite;
+}
+
+@keyframes crisisSonarBreathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.84;
+  }
+  50% {
+    transform: scale(1.045);
+    opacity: 1;
+  }
+}
+
+@keyframes crisisRadarSweep {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crisis-canvas::before,
+  .crisis-canvas::after {
+    animation: none !important;
+  }
+  .crisis-canvas::after {
+    opacity: 0.25;
+  }
+}
