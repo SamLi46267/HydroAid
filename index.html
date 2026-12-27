@@ -12,8 +12,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2" />
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=2" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2" />
-<link rel="stylesheet" href="assets/css/style.css?v=loopsii-10" />
-<link rel="stylesheet" href="assets/css/sequence.css?v=loopsii-10" />
+<link rel="stylesheet" href="assets/css/style.css?v=loopsii-11" />
+<link rel="stylesheet" href="assets/css/sequence.css?v=loopsii-11" />
 </head>
 <body>
 <!-- Site-Wide Hydro-Telemetry Fluid Field Animated Background -->
@@ -167,22 +167,22 @@
 
       <div class="mosaic" aria-label="AquaSentry autonomous water rescue robot showcase">
         <!-- Left Bauhaus geometric column -->
-        <div class="mosaic__wing mosaic__wing--left" aria-hidden="true">
-          <div class="m-tile m-tile--sky m-tile--circle" data-mosaic-tile>
+        <div class="mosaic__wing mosaic__wing--left">
+          <div class="m-tile m-tile--sky m-tile--circle" data-mosaic-tile data-tile-jump="#how-it-works" role="link" tabindex="0" aria-label="24/7 Watch — jump to rescue sequence">
             <span class="m-tile__label">24/7</span>
             <span class="m-tile__sub">WATCH</span>
           </div>
-          <div class="m-tile m-tile--sage m-tile--arch" data-mosaic-tile>
-            <svg class="m-tile__icon" viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="24" stroke="#06232f" stroke-width="2.5"/><path d="M40 16v48M16 40h48" stroke="#06232f" stroke-width="2" stroke-dasharray="4 4"/></svg>
+          <div class="m-tile m-tile--sage m-tile--arch" data-mosaic-tile data-tile-jump="#tech-card-1" role="link" tabindex="0" aria-label="2-DOF Auto Aim — jump to mechanics subsystem">
+            <svg class="m-tile__icon" viewBox="0 0 80 80" fill="none" aria-hidden="true"><circle cx="40" cy="40" r="24" stroke="#06232f" stroke-width="2.5"/><path d="M40 16v48M16 40h48" stroke="#06232f" stroke-width="2" stroke-dasharray="4 4"/></svg>
             <span class="m-tile__label">2-DOF</span>
             <span class="m-tile__sub">AUTO AIM</span>
           </div>
-          <div class="m-tile m-tile--coral m-tile--wedge" data-mosaic-tile>
+          <div class="m-tile m-tile--coral m-tile--wedge" data-mosaic-tile data-tile-jump="#partners" role="link" tabindex="0" aria-label="60 s Deploy — jump to deployment profiles">
             <span class="m-tile__label">60 s</span>
             <span class="m-tile__sub">DEPLOY</span>
           </div>
-          <div class="m-tile m-tile--steel m-tile--pill" data-mosaic-tile>
-            <svg class="m-tile__icon m-tile__icon--wide" viewBox="0 0 100 44" fill="none"><path d="M8 26c12-14 24-14 36 0s24 14 36 0 12-7 16-4" stroke="#06232f" stroke-width="3.5" stroke-linecap="round"/></svg>
+          <div class="m-tile m-tile--steel m-tile--pill" data-mosaic-tile data-tile-jump="#how-it-works" role="link" tabindex="0" aria-label="Auto Lifebuoy — jump to rescue sequence">
+            <svg class="m-tile__icon m-tile__icon--wide" viewBox="0 0 100 44" fill="none" aria-hidden="true"><path d="M8 26c12-14 24-14 36 0s24 14 36 0 12-7 16-4" stroke="#06232f" stroke-width="3.5" stroke-linecap="round"/></svg>
             <span class="m-tile__label">AUTO</span>
             <span class="m-tile__sub">LIFEBUOY</span>
           </div>
@@ -194,7 +194,21 @@
             <span class="mono-chip">YOLOv8n · PID · 2-DOF</span>
             <span class="mono-chip mono-chip--coral">TARGET LOCKED · ARMED</span>
           </div>
-          <img class="mosaic__robot" src="assets/img/banner-1-gIGYr_IW.png" alt="AquaSentry autonomous water rescue robot CAD render showing four-roller friction launcher and rotating turret" />
+          <div class="mosaic__cad-stage" data-cad-stage>
+            <img class="mosaic__robot" src="assets/img/banner-1-gIGYr_IW.png" alt="AquaSentry autonomous water rescue robot CAD render showing four-roller friction launcher and rotating turret" />
+            <button type="button" class="cad-pin is-active" data-cad-pin="0" style="--pin-x: 33%; --pin-y: 53%;" aria-pressed="true" aria-label="Hotspot 01: Four-Roller Friction Launcher">01</button>
+            <button type="button" class="cad-pin" data-cad-pin="1" style="--pin-x: 64%; --pin-y: 27%;" aria-pressed="false" aria-label="Hotspot 02: Self-Inflating Lifebuoy Capsule">02</button>
+            <button type="button" class="cad-pin" data-cad-pin="2" style="--pin-x: 70%; --pin-y: 48%;" aria-pressed="false" aria-label="Hotspot 03: 2-DOF Pitch and Yaw Gear Turret">03</button>
+            <button type="button" class="cad-pin" data-cad-pin="3" style="--pin-x: 50%; --pin-y: 82%;" aria-pressed="false" aria-label="Hotspot 04: 9 kg Detachable Yaw Ring Base">04</button>
+          </div>
+          <div class="cad-readout" data-cad-readout aria-live="polite">
+            <span class="cad-readout__num" data-cad-num>01</span>
+            <div class="cad-readout__text">
+              <strong data-cad-title>Four-Roller Friction Launcher</strong>
+              <span data-cad-spec>10–30 m twin brushless friction head</span>
+            </div>
+            <a class="cad-readout__link" data-cad-link href="#tech-card-1">Inspect subsystem →</a>
+          </div>
           <figcaption class="mosaic__caption">
             <span>Portable 9 kg detachable platform</span>
             <span>Two-person carry · deployed in 60 s</span>
@@ -202,21 +216,21 @@
         </figure>
 
         <!-- Right Bauhaus geometric column -->
-        <div class="mosaic__wing mosaic__wing--right" aria-hidden="true">
-          <div class="m-tile m-tile--aqua m-tile--quarter" data-mosaic-tile>
+        <div class="mosaic__wing mosaic__wing--right">
+          <div class="m-tile m-tile--aqua m-tile--quarter" data-mosaic-tile data-tile-jump="#how-it-works" role="link" tabindex="0" aria-label="10 to 30 m Range — jump to rescue sequence">
             <span class="m-tile__label">10–30 m</span>
             <span class="m-tile__sub">RANGE</span>
           </div>
-          <div class="m-tile m-tile--navy m-tile--diamond" data-mosaic-tile>
-            <svg class="m-tile__icon" viewBox="0 0 80 80" fill="none"><rect x="20" y="20" width="40" height="40" rx="8" stroke="#bce6fa" stroke-width="2.5"/><circle cx="40" cy="40" r="9" fill="#fa8e66"/></svg>
+          <div class="m-tile m-tile--navy m-tile--diamond" data-mosaic-tile data-tile-jump="#tech-card-3" role="link" tabindex="0" aria-label="YOLOv8n Vision AI — jump to algorithm subsystem">
+            <svg class="m-tile__icon" viewBox="0 0 80 80" fill="none" aria-hidden="true"><rect x="20" y="20" width="40" height="40" rx="8" stroke="#bce6fa" stroke-width="2.5"/><circle cx="40" cy="40" r="9" fill="#fa8e66"/></svg>
             <span class="m-tile__label">YOLOv8n</span>
             <span class="m-tile__sub">VISION AI</span>
           </div>
-          <div class="m-tile m-tile--sky m-tile--half" data-mosaic-tile>
+          <div class="m-tile m-tile--sky m-tile--half" data-mosaic-tile data-tile-jump="#tech-card-3" role="link" tabindex="0" aria-label="Offline Local GPU — jump to algorithm subsystem">
             <span class="m-tile__label">OFFLINE</span>
             <span class="m-tile__sub">LOCAL GPU</span>
           </div>
-          <div class="m-tile m-tile--sage m-tile--block" data-mosaic-tile>
+          <div class="m-tile m-tile--sage m-tile--block" data-mosaic-tile data-tile-jump="#tech-card-4" role="link" tabindex="0" aria-label="STM32 IMU and PID — jump to control subsystem">
             <span class="m-tile__label">STM32</span>
             <span class="m-tile__sub">IMU + PID</span>
           </div>
@@ -510,6 +524,41 @@
           <p>Idealized example: launch and landing at the same height, with no air resistance or wind. The scene is not to scale; actual robot settings depend on its measurements and calibration.</p>
         </div>
 
+        <div class="sandbox-wrap" data-ballistic-sandbox>
+          <div class="sandbox-bar">
+            <button type="button" class="sandbox-toggle" data-sandbox-toggle aria-expanded="false" aria-controls="ballistic-sandbox-panel">
+              Try Interactive Ballistics
+            </button>
+            <span class="sandbox-badge">Simulated Physics · 10–30 m</span>
+          </div>
+          <div class="sandbox-panel" id="ballistic-sandbox-panel" data-sandbox-panel hidden>
+            <div class="sandbox-grid">
+              <div class="sandbox-field">
+                <div class="sandbox-field__head">
+                  <label for="sandbox-dist">Target distance</label>
+                  <span class="sandbox-field__val" data-sandbox-dist-val>18 m</span>
+                </div>
+                <input id="sandbox-dist" data-sandbox-dist type="range" min="10" max="30" step="1" value="18" />
+              </div>
+              <div class="sandbox-field">
+                <div class="sandbox-field__head">
+                  <label for="sandbox-speed">Launch speed</label>
+                  <span class="sandbox-field__val" data-sandbox-speed-val>16.0 m/s</span>
+                </div>
+                <input id="sandbox-speed" data-sandbox-speed type="range" min="12" max="20" step="0.5" value="16" />
+              </div>
+              <div class="sandbox-actions">
+                <button type="button" class="sandbox-launch" data-sandbox-launch>Launch Simulated Lifebuoy</button>
+                <button type="button" class="sandbox-exit" data-sandbox-exit>Return to 5-stage loop</button>
+              </div>
+            </div>
+            <div class="sandbox-readout">
+              <span class="sandbox-eq" data-sandbox-eq>θ = ½ sin⁻¹((9.81 × 18) / 16.0²) = 21.8°</span>
+              <span class="sandbox-note" data-sandbox-note>Simulated physics model · max 26.1 m @ 16.0 m/s · illustrative, not measured field telemetry</span>
+            </div>
+          </div>
+        </div>
+
         <div class="sequence-controls" data-sequence-controls hidden>
           <button type="button" class="sequence-play" data-sequence-play>Play animation</button>
           <button type="button" class="sequence-replay" data-sequence-replay>Replay</button>
@@ -548,7 +597,7 @@
 
     <div class="stack-list" data-stack-list>
       <!-- 1/4 Mechanics & Launch -->
-      <article class="stack-card" data-stack-card style="--stack-i: 0;">
+      <article class="stack-card" id="tech-card-1" data-stack-card style="--stack-i: 0;">
         <div class="stack-card__scrim" aria-hidden="true"></div>
         <div class="stack-card__copy">
           <div class="stack-card__meta-top">
@@ -585,7 +634,7 @@
       </article>
 
       <!-- 2/4 Sensing & Tracking -->
-      <article class="stack-card" data-stack-card style="--stack-i: 1;">
+      <article class="stack-card" id="tech-card-2" data-stack-card style="--stack-i: 1;">
         <div class="stack-card__scrim" aria-hidden="true"></div>
         <div class="stack-card__copy">
           <div class="stack-card__meta-top">
@@ -622,7 +671,7 @@
       </article>
 
       <!-- 3/4 Vision Algorithm + Spring-Knob 3D Page-Peel Switcher -->
-      <article class="stack-card" data-stack-card style="--stack-i: 2;">
+      <article class="stack-card" id="tech-card-3" data-stack-card style="--stack-i: 2;">
         <div class="stack-card__scrim" aria-hidden="true"></div>
         <div class="stack-card__copy">
           <div class="stack-card__meta-top">
@@ -683,7 +732,7 @@
       </article>
 
       <!-- 4/4 STM32 Control & Multi-protocol Communication -->
-      <article class="stack-card" data-stack-card style="--stack-i: 3;">
+      <article class="stack-card" id="tech-card-4" data-stack-card style="--stack-i: 3;">
         <div class="stack-card__scrim" aria-hidden="true"></div>
         <div class="stack-card__copy">
           <div class="stack-card__meta-top">
@@ -816,6 +865,15 @@
           </figcaption>
         </div>
       </figure>
+
+      <div class="film-chapters" role="group" aria-label="Competition film chapters" data-film-chapters>
+        <button type="button" class="film-chapter is-active" aria-current="true" data-film-seek="0" data-chapter-end="24"><span>0:00</span> Origin</button>
+        <button type="button" class="film-chapter" data-film-seek="24" data-chapter-end="43"><span>0:24</span> 24/7 System</button>
+        <button type="button" class="film-chapter" data-film-seek="43" data-chapter-end="51"><span>0:43</span> Live Detection</button>
+        <button type="button" class="film-chapter" data-film-seek="51" data-chapter-end="60"><span>0:51</span> YOLOv8n &amp; Data</button>
+        <button type="button" class="film-chapter" data-film-seek="60" data-chapter-end="75"><span>1:00</span> Launcher &amp; IP</button>
+        <button type="button" class="film-chapter" data-film-seek="75" data-chapter-end="96"><span>1:15</span> Impact &amp; Team</button>
+      </div>
 
       <div class="film__meta">
         <span class="honor-pill">China International College Students' Innovation Competition (2025)</span>
@@ -1084,8 +1142,8 @@
         </a>
       </div>
 
-      <div class="bento-grid" data-bento-grid>
-        <article class="bento-card bento-card--sky" data-bento-card tabindex="0">
+      <div class="bento-grid" data-bento-grid role="tablist" aria-label="Deployment pilot site profiles">
+        <article class="bento-card bento-card--sky is-selected" data-bento-card role="tab" tabindex="0" aria-selected="true" aria-controls="pilot-readiness-panel" data-pilot-tab="schools">
           <div class="bento-card__top">
             <span class="hand-counter">01</span>
             <span class="bento-card__tag">CAMPUS</span>
@@ -1113,7 +1171,7 @@
           </div>
         </article>
 
-        <article class="bento-card bento-card--sage" data-bento-card tabindex="0">
+        <article class="bento-card bento-card--sage" data-bento-card role="tab" tabindex="0" aria-selected="false" aria-controls="pilot-readiness-panel" data-pilot-tab="parks">
           <div class="bento-card__top">
             <span class="hand-counter">02</span>
             <span class="bento-card__tag">PUBLIC WATERFRONT</span>
@@ -1145,7 +1203,7 @@
           </div>
         </article>
 
-        <article class="bento-card bento-card--coral" data-bento-card tabindex="0">
+        <article class="bento-card bento-card--coral" data-bento-card role="tab" tabindex="0" aria-selected="false" aria-controls="pilot-readiness-panel" data-pilot-tab="reservoirs">
           <div class="bento-card__top">
             <span class="hand-counter">03</span>
             <span class="bento-card__tag">REMOTE &amp; FLOOD</span>
@@ -1170,6 +1228,50 @@
             <span>Offline GPU</span>
           </div>
         </article>
+      </div>
+    </div>
+
+    <div class="pilot-panel wf-card reveal" id="pilot-readiness-panel" role="tabpanel" aria-live="polite" data-pilot-panel data-wf-draw>
+      <div class="wf-perimeter" aria-hidden="true">
+        <span class="wf-line wf-line--t"></span>
+        <span class="wf-line wf-line--r"></span>
+        <span class="wf-line wf-line--b"></span>
+        <span class="wf-line wf-line--l"></span>
+      </div>
+      <span class="wf-node wf-node--tl" aria-hidden="true"></span>
+      <span class="wf-node wf-node--tr" aria-hidden="true"></span>
+      <span class="wf-node wf-node--bl" aria-hidden="true"></span>
+      <span class="wf-node wf-node--br" aria-hidden="true"></span>
+
+      <div class="pilot-panel__head">
+        <div class="pilot-panel__meta">
+          <span class="mono-chip">PILOT TARGET PROFILE · PROPOSED DEPLOYMENT</span>
+          <span class="stage-pill" data-pilot-badge>01 · SCHOOLS</span>
+        </div>
+        <h3 class="pilot-panel__title" data-pilot-title>Campus lake &amp; pool edge readiness</h3>
+      </div>
+
+      <div class="pilot-panel__grid">
+        <div class="pilot-spec">
+          <span class="pilot-spec__k">Launch envelope</span>
+          <span class="pilot-spec__v" data-pilot-s1-v>10–30 m shoreline arc</span>
+          <p class="pilot-spec__d" data-pilot-s1-d>Four-roller twin brushless friction head sized for campus lakes and swimming zones.</p>
+        </div>
+        <div class="pilot-spec">
+          <span class="pilot-spec__k">Setup &amp; footprint</span>
+          <span class="pilot-spec__v" data-pilot-s2-v>9 kg · &lt; 60 s placement</span>
+          <p class="pilot-spec__d" data-pilot-s2-d>Detachable two-person carry unit deployable along bank walkways or pool decks.</p>
+        </div>
+        <div class="pilot-spec">
+          <span class="pilot-spec__k">Monitoring profile</span>
+          <span class="pilot-spec__v" data-pilot-s3-v>2 ms offline RTX 3060</span>
+          <p class="pilot-spec__d" data-pilot-s3-d>Local YOLOv8n inference (98.7% dataset accuracy, 1.12% packet loss) with no cloud dependency.</p>
+        </div>
+      </div>
+
+      <div class="pilot-panel__foot">
+        <span class="pilot-panel__disclaimer">Proposed pilot target profile — prototype assists trained personnel; no commercial deployment claimed.</span>
+        <a class="pilot-panel__cta" data-pilot-cta href="mailto:lilcash_2023@outlook.com?subject=AquaSentry%20Pilot%20Inquiry%20%E2%80%94%20Schools">Inquire for Schools pilot ↗</a>
       </div>
     </div>
   </div>
@@ -1229,6 +1331,7 @@
           <span>National finals pitch</span>
           <span>Partnerships</span>
         </div>
+        <button type="button" class="team-film-link team-film-link--light" data-film-seek="0">Watch Sam's segment · 0:00 ↗</button>
       </div>
     </article>
 
@@ -1265,6 +1368,7 @@
           <div class="member-tags">
             <span>System architecture</span><span>Control &amp; electronics</span><span>24/7 patrol</span>
           </div>
+          <button type="button" class="team-film-link" data-film-seek="24">Watch segment · 0:24 ↗</button>
         </article>
 
         <article class="member-card">
@@ -1286,6 +1390,7 @@
           <div class="member-tags">
             <span>Computer vision</span><span>Real-time detection</span><span>On-water validation</span>
           </div>
+          <button type="button" class="team-film-link" data-film-seek="43">Watch segment · 0:43 ↗</button>
         </article>
 
         <article class="member-card">
@@ -1307,6 +1412,7 @@
           <div class="member-tags">
             <span>Dataset &amp; augmentation</span><span>YOLOv8n training</span><span>Inference speed</span>
           </div>
+          <button type="button" class="team-film-link" data-film-seek="56">Watch segment · 0:56 ↗</button>
         </article>
 
         <article class="member-card">
@@ -1327,6 +1433,7 @@
           <div class="member-tags">
             <span>Mechanical structure</span><span>Launcher</span><span>Patents &amp; IP</span>
           </div>
+          <button type="button" class="team-film-link" data-film-seek="60">Watch segment · 1:00 ↗</button>
         </article>
 
         <article class="member-card">
@@ -1347,6 +1454,7 @@
           <div class="member-tags">
             <span>Impact modelling</span><span>Pilots &amp; outreach</span><span>Business plan</span>
           </div>
+          <button type="button" class="team-film-link" data-film-seek="75">Watch segment · 1:15 ↗</button>
         </article>
       </div>
     </div>
@@ -1429,16 +1537,23 @@
           <div class="contact-grid">
             <div class="contact-item">
               <span class="contact-item__label">PHONE</span>
-              <a href="tel:+8613302335588">+86 133 0233 5588</a>
+              <div class="contact-item__row">
+                <a href="tel:+8613302335588">+86 133 0233 5588</a>
+                <button type="button" class="copy-btn" data-copy-value="+86 133 0233 5588" aria-label="Copy phone number">Copy</button>
+              </div>
             </div>
             <div class="contact-item">
               <span class="contact-item__label">EMAIL</span>
-              <a href="mailto:lilcash_2023@outlook.com">lilcash_2023@outlook.com</a>
+              <div class="contact-item__row">
+                <a href="mailto:lilcash_2023@outlook.com">lilcash_2023@outlook.com</a>
+                <button type="button" class="copy-btn" data-copy-value="lilcash_2023@outlook.com" aria-label="Copy email address">Copy</button>
+              </div>
             </div>
             <div class="contact-item contact-item--wide">
               <span class="contact-item__label">ADDRESS</span>
               <span>Tianhe District, Guangzhou City, Guangdong Province</span>
             </div>
+            <span class="sr-only" aria-live="polite" data-copy-status></span>
           </div>
         </div>
       </div>
@@ -1497,7 +1612,7 @@
   </div>
 </div>
 
-<script src="assets/js/main.js?v=loopsii-10"></script>
-<script src="assets/js/sequence.js?v=loopsii-10" defer></script>
+<script src="assets/js/main.js?v=loopsii-11"></script>
+<script src="assets/js/sequence.js?v=loopsii-11" defer></script>
 </body>
 </html>

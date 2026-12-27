@@ -377,3 +377,216 @@
   }
 }
 
+/* ============================================================
+   Interactive Ballistic Trajectory Sandbox (loopsii-11)
+   ============================================================ */
+
+.sandbox-wrap {
+  margin-top: 14px;
+}
+
+.sandbox-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px dashed rgba(10, 162, 171, 0.42);
+  background: rgba(18, 194, 200, 0.06);
+}
+
+.sandbox-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--aqua-deep);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.22s ease, color 0.22s ease, transform 0.25s var(--spring);
+}
+.sandbox-toggle:hover {
+  background: var(--aqua-deep);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+.sandbox-toggle[aria-expanded="true"] {
+  background: var(--black);
+  border-color: var(--black);
+  color: #ffffff;
+}
+.sandbox-toggle:focus-visible {
+  outline: 2px solid var(--aqua-deep);
+  outline-offset: 2px;
+}
+
+.sandbox-badge {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--aqua-deep);
+}
+
+.sandbox-panel {
+  margin-top: 10px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(6, 35, 47, 0.16);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.sandbox-panel[hidden] {
+  display: none;
+}
+
+.sandbox-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  gap: 14px 18px;
+  align-items: end;
+}
+
+.sandbox-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.sandbox-field__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.sandbox-field__val {
+  color: var(--aqua-deep);
+  font-variant-numeric: tabular-nums;
+}
+.sandbox-field input[type="range"] {
+  width: 100%;
+  min-height: 28px;
+  accent-color: var(--aqua-deep);
+  cursor: pointer;
+}
+
+.sandbox-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.sandbox-launch,
+.sandbox-exit {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--r-pill);
+  font-family: var(--display);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.25s var(--spring), opacity 0.2s ease;
+}
+.sandbox-launch {
+  border: 0;
+  background: var(--coral);
+  color: var(--black);
+}
+.sandbox-launch:hover:not(:disabled) {
+  background: #f47748;
+  transform: translateY(-1px);
+}
+.sandbox-launch:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.sandbox-exit {
+  border: 1px solid rgba(6, 35, 47, 0.24);
+  background: var(--surface);
+  color: var(--ink);
+}
+.sandbox-exit:hover {
+  border-color: var(--black);
+}
+.sandbox-launch:focus-visible,
+.sandbox-exit:focus-visible {
+  outline: 2px solid var(--aqua-deep);
+  outline-offset: 2px;
+}
+
+.sandbox-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-soft);
+}
+.sandbox-eq {
+  font-family: var(--mono);
+  font-size: clamp(13px, 1.3vw, 15px);
+  font-weight: 600;
+  color: var(--black);
+  font-variant-numeric: tabular-nums;
+}
+.sandbox-note {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.sandbox-panel.is-out-of-range {
+  border-color: rgba(201, 76, 36, 0.46);
+  background: rgba(250, 142, 102, 0.08);
+}
+.sandbox-panel.is-out-of-range .sandbox-eq {
+  color: #8f2d0f;
+}
+
+@media (max-width: 900px) {
+  .sandbox-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sandbox-actions {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .sandbox-grid {
+    grid-template-columns: 1fr;
+  }
+  .sandbox-launch,
+  .sandbox-exit {
+    flex: 1 1 140px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 520px) {
+  .sequence-stage {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+

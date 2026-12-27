@@ -210,19 +210,229 @@
       frame = requestAnimationFrame(tick);
     }
   }
+  /* ---------- Interactive Ballistic Trajectory Sandbox (loopsii-11) ---------- */
+  const sandboxRoot = get('ballistic-sandbox');
+  const sandboxToggle = get('sandbox-toggle');
+  const sandboxPanel = get('sandbox-panel');
+  const sandboxDist = get('sandbox-dist');
+  const sandboxSpeed = get('sandbox-speed');
+  const sandboxDistVal = get('sandbox-dist-val');
+  const sandboxSpeedVal = get('sandbox-speed-val');
+  const sandboxLaunch = get('sandbox-launch');
+  const sandboxExit = get('sandbox-exit');
+  const sandboxEq = get('sandbox-eq');
+  const sandboxNote = get('sandbox-note');
+
+  const anglePaths = angleMeasure ? Array.from(angleMeasure.querySelectorAll('path')) : [];
+  const origAngleRaysD = anglePaths[0] ? anglePaths[0].getAttribute('d') : '';
+  const origAngleArcD = anglePaths[1] ? anglePaths[1].getAttribute('d') : '';
+  const origAngleY = angleLabel ? angleLabel.getAttribute('y') : '104';
+  const origTrajectoryD = trajectory ? trajectory.getAttribute('d') : '';
+
+  let sandboxActive = false;
+  let sandboxRaf = 0;
+  let sandboxGeom = { sx: 283, sy: 156, cx: 490, cy: 31.6, ex: 689, ey: 286, ok: true };
+
+  function cancelSandboxAnim() {
+    if (sandboxRaf) {
+      cancelAnimationFrame(sandboxRaf);
+      sandboxRaf = 0;
+    }
+  }
+
+  function renderSandbox() {
+    if (!sandboxActive || !sandboxDist || !sandboxSpeed) return;
+    cancelSandboxAnim();
+    const d = parseFloat(sandboxDist.value);
+    const v = parseFloat(sandboxSpeed.value);
+    const targetX = Math.min(895, 365 + d * 18);
+    const maxRange = (v * v) / gravity;
+    const ratio = (gravity * d) / (v * v);
+
+    if (sandboxDistVal) sandboxDistVal.textContent = `${d.toFixed(0)} m`;
+    if (sandboxSpeedVal) sandboxSpeedVal.textContent = `${v.toFixed(1)} m/s`;
+    if (sandboxNote) {
+      sandboxNote.textContent = `Simulated physics model · max ${maxRange.toFixed(1)} m @ ${v.toFixed(1)} m/s · illustrative, not measured field telemetry`;
+    }
+
+    // Align swimmer & distance ruler to exact SVG range ticks (0m=365, 10m=545, 20m=725, 30m=905)
+    person.setAttribute('transform', `translate(${targetX} 267)`);
+    target.setAttribute('transform', `translate(${targetX} 267)`);
+    opacity(target, 1);
+    if (targetPulse) opacity(targetPulse, 0);
+    scan.setAttribute('d', `M284 152L${Math.min(940, targetX + 44)} 205L${Math.min(940, targetX + 44)} 345Z`);
+    opacity(scan, 0.2);
+    opacity(aim, 0);
+    opacity(capsule, 0);
+    opacity(buoy, 0);
+    opacity(splash, 0);
+    if (splashOuter) opacity(splashOuter, 0);
+
+    distanceLine.setAttribute('d', `M315 378H${targetX}M315 369v18M${targetX} 369v18`);
+    distanceArrow.setAttribute('d', `M${targetX - 11} 372l11 6-11 6`);
+    distanceLabel.setAttribute('x', String((315 + targetX) / 2));
+    distanceLabel.textContent = `d = ${d.toFixed(0)} m · simulated`;
+    opacity(distanceMeasure, 1);
+    opacity(distanceLabel, 1);
+
+    if (ratio > 1) {
+      sandboxGeom.ok = false;
+      if (sandboxPanel) sandboxPanel.classList.add('is-out-of-range');
+      if (sandboxLaunch) sandboxLaunch.disabled = true;
+      if (sandboxEq) sandboxEq.textContent = `Out of range (d > v²/g) — increase speed or shorten distance`;
+      angleText.textContent = `Out of range`;
+      opacity(angleMeasure, 0.35);
+      opacity(angleLabel, 1);
+      trajectory.setAttribute('d', `M283 156Q${((283 + targetX) / 2).toFixed(1)} 95 ${targetX} 286`);
+      opacity(trajectory, 0.22);
+      return;
+    }
+
+    if (sandboxPanel) sandboxPanel.classList.remove('is-out-of-range');
+    if (sandboxLaunch) sandboxLaunch.disabled = false;
+    const thetaRad = 0.5 * Math.asin(ratio);
+    const thetaDeg = (thetaRad * 180) / Math.PI;
+    const cx = (283 + targetX) / 2;
+    const cy = clamp(220 - Math.sin(thetaRad) * (targetX - 283) * 0.55, 18, 165);
+    sandboxGeom = { sx: 283, sy: 156, cx, cy, ex: targetX, ey: 286, ok: true };
+
+    if (anglePaths[0] && anglePaths[1]) {
+      const rayLen = 78;
+      const rx = 310 + rayLen * Math.cos(thetaRad);
+      const ry = 146 - rayLen * Math.sin(thetaRad);
+      const arcR = 40;
+      const ax = 310 + arcR * Math.cos(thetaRad);
+      const ay = 146 - arcR * Math.sin(thetaRad);
+      anglePaths[0].setAttribute('d', `M310 146h78M310 146L${rx.toFixed(1)} ${ry.toFixed(1)}`);
+      anglePaths[1].setAttribute('d', `M350 146A40 40 0 0 0 ${ax.toFixed(1)} ${ay.toFixed(1)}`);
+      if (angleLabel) angleLabel.setAttribute('y', String(Math.max(82, ry - 6).toFixed(1)));
+    }
+    angleText.textContent = `θ ≈ ${thetaDeg.toFixed(1)}° · simulated`;
+    opacity(angleMeasure, 1);
+    opacity(angleLabel, 1);
+
+    trajectory.setAttribute('d', `M283 156Q${cx.toFixed(1)} ${cy.toFixed(1)} ${targetX} 286`);
+    trajectory.setAttribute('stroke-dashoffset', '0');
+    opacity(trajectory, 1);
+    if (sandboxEq) {
+      sandboxEq.textContent = `θ = ½ sin⁻¹((${gravity} × ${d.toFixed(0)}) / ${v.toFixed(1)}²) = ${thetaDeg.toFixed(1)}°`;
+    }
+  }
+
+  function launchSandboxCapsule() {
+    if (!sandboxActive || !sandboxGeom.ok) return;
+    cancelSandboxAnim();
+    const g = sandboxGeom;
+    if (reducedMotion) {
+      opacity(capsule, 0);
+      buoy.setAttribute('transform', `translate(${g.ex} ${g.ey}) scale(1)`);
+      opacity(buoy, 1);
+      return;
+    }
+    const flightMs = 900;
+    const splashMs = 550;
+    const start = performance.now();
+    opacity(buoy, 0);
+    opacity(splash, 0);
+    if (splashOuter) opacity(splashOuter, 0);
+    const stepAnim = (now) => {
+      const dt = now - start;
+      if (dt < flightMs) {
+        const t = dt / flightMs;
+        const u = 1 - t;
+        const x = u * u * g.sx + 2 * u * t * g.cx + t * t * g.ex;
+        const y = u * u * g.sy + 2 * u * t * g.cy + t * t * g.ey;
+        capsule.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(t * 270).toFixed(1)})`);
+        opacity(capsule, 1);
+        sandboxRaf = requestAnimationFrame(stepAnim);
+      } else if (dt < flightMs + splashMs) {
+        const p = (dt - flightMs) / splashMs;
+        const sp = smooth(p);
+        opacity(capsule, 0);
+        buoy.setAttribute('transform', `translate(${g.ex} ${g.ey}) scale(${Math.max(0.05, sp).toFixed(3)})`);
+        opacity(buoy, 1);
+        splash.setAttribute('cx', String(g.ex));
+        splash.setAttribute('cy', String(g.ey));
+        splash.setAttribute('r', String((4 + 42 * sp).toFixed(1)));
+        opacity(splash, (1 - sp) * 0.85);
+        if (splashOuter) {
+          const op = smooth((p - 0.16) / 0.84);
+          splashOuter.setAttribute('cx', String(g.ex));
+          splashOuter.setAttribute('cy', String(g.ey));
+          splashOuter.setAttribute('r', String((6 + 68 * op).toFixed(1)));
+          opacity(splashOuter, p > 0.16 ? (1 - op) * 0.62 : 0);
+        }
+        sandboxRaf = requestAnimationFrame(stepAnim);
+      } else {
+        opacity(capsule, 0);
+        opacity(splash, 0);
+        if (splashOuter) opacity(splashOuter, 0);
+        buoy.setAttribute('transform', `translate(${g.ex} ${g.ey}) scale(1)`);
+        opacity(buoy, 1);
+        sandboxRaf = 0;
+      }
+    };
+    sandboxRaf = requestAnimationFrame(stepAnim);
+  }
+
+  function exitSandbox(shouldRender = true) {
+    if (!sandboxActive && (!sandboxPanel || sandboxPanel.hidden)) return;
+    cancelSandboxAnim();
+    sandboxActive = false;
+    if (sandboxPanel) {
+      sandboxPanel.hidden = true;
+      sandboxPanel.classList.remove('is-out-of-range');
+    }
+    if (sandboxToggle) sandboxToggle.setAttribute('aria-expanded', 'false');
+    if (anglePaths[0] && origAngleRaysD) anglePaths[0].setAttribute('d', origAngleRaysD);
+    if (anglePaths[1] && origAngleArcD) anglePaths[1].setAttribute('d', origAngleArcD);
+    if (angleLabel) angleLabel.setAttribute('y', origAngleY);
+    if (trajectory && origTrajectoryD) trajectory.setAttribute('d', origTrajectoryD);
+    distanceLabel.textContent = `d = ${exampleDistance} m · simulated`;
+    angleText.textContent = `θ ≈ ${exampleAngle}° · simulated`;
+    stage = -1;
+    if (shouldRender) render();
+  }
+
+  function enterSandbox() {
+    userPaused = true;
+    setPlaying(false);
+    sandboxActive = true;
+    if (sandboxPanel) sandboxPanel.hidden = false;
+    if (sandboxToggle) sandboxToggle.setAttribute('aria-expanded', 'true');
+    if (calculation) calculation.hidden = true;
+    stageNumber.textContent = 'SIM / LIVE';
+    stageTitle.textContent = 'Interactive Ballistic Sandbox';
+    stageDescription.textContent = 'Adjust target distance and launch speed to inspect how the elevation angle and parabolic arc respond across the 10–30 m range.';
+    if (stageSpec) stageSpec.textContent = 'Simulated physics · illustrative, not measured field telemetry';
+    renderSandbox();
+  }
+
+  if (sandboxRoot && sandboxToggle && sandboxPanel) {
+    sandboxToggle.addEventListener('click', () => {
+      if (sandboxActive) exitSandbox(true);
+      else enterSandbox();
+    });
+    if (sandboxDist) sandboxDist.addEventListener('input', renderSandbox);
+    if (sandboxSpeed) sandboxSpeed.addEventListener('input', renderSandbox);
+    if (sandboxLaunch) sandboxLaunch.addEventListener('click', launchSandboxCapsule);
+    if (sandboxExit) sandboxExit.addEventListener('click', () => exitSandbox(true));
+  }
+
   play.addEventListener('click', () => {
+    if (sandboxActive) exitSandbox(false);
     if (playing) { userPaused = true; setPlaying(false); return; }
     userPaused = false;
     if (elapsed >= duration) { elapsed = 0; render(); }
     setPlaying(true);
   });
-  replay.addEventListener('click', () => { userPaused = false; elapsed = 0; render(); setPlaying(true); });
-  progress.addEventListener('input', () => { userPaused = true; setPlaying(false); elapsed = Number(progress.value) * 100; render(); });
-  steps.forEach((button, index) => button.addEventListener('click', () => { userPaused = true; setPlaying(false); elapsed = stageStarts[index]; render(); }));
+  replay.addEventListener('click', () => { if (sandboxActive) exitSandbox(false); userPaused = false; elapsed = 0; render(); setPlaying(true); });
+  progress.addEventListener('input', () => { if (sandboxActive) exitSandbox(false); userPaused = true; setPlaying(false); elapsed = Number(progress.value) * 100; render(); });
+  steps.forEach((button, index) => button.addEventListener('click', () => { if (sandboxActive) exitSandbox(false); userPaused = true; setPlaying(false); elapsed = stageStarts[index]; render(); }));
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       if (playing || loopTimer) setPlaying(false);
-    } else if (!reducedMotion && inView && !userPaused && !playing) {
+    } else if (!reducedMotion && inView && !userPaused && !playing && !sandboxActive) {
       if (elapsed >= duration) { elapsed = 0; render(); }
       setPlaying(true);
     }
@@ -231,7 +441,7 @@
     new IntersectionObserver((entries) => {
       inView = entries[0].isIntersecting;
       if (inView) {
-        if (!reducedMotion && !userPaused && !playing && !document.hidden) {
+        if (!reducedMotion && !userPaused && !playing && !document.hidden && !sandboxActive) {
           if (elapsed >= duration) { elapsed = 0; render(); }
           setPlaying(true);
         }

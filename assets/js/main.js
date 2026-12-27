@@ -993,26 +993,50 @@
       const target = document.getElementById(id.slice(1));
       if (!target) return;
       e.preventDefault();
-      const offset = 90;
+      const offset = 112;
       const top = target.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top, behavior: reducedMotion ? 'auto' : 'smooth' });
     });
   });
 
-  /* ---------- 17b. Jump-to-Timestamp Film Links (IP Documentation @ 1:11) ---------- */
+  /* ---------- 17b. Jump-to-Timestamp Film Links & Chapter Sync ---------- */
+  const filmChapterBtns = $$('[data-film-chapters] [data-film-seek]');
+  const syncFilmChapters = (curTime) => {
+    if (!filmChapterBtns.length) return;
+    let matched = filmChapterBtns[0];
+    filmChapterBtns.forEach((b) => {
+      const start = parseFloat(b.dataset.filmSeek || '0');
+      const end = parseFloat(b.dataset.chapterEnd || '9999');
+      if (curTime >= start && curTime < end) matched = b;
+    });
+    filmChapterBtns.forEach((b) => {
+      const active = b === matched;
+      b.classList.toggle('is-active', active);
+      if (active) b.setAttribute('aria-current', 'true');
+      else b.removeAttribute('aria-current');
+    });
+  };
+  if (video && filmChapterBtns.length) {
+    video.addEventListener('timeupdate', () => syncFilmChapters(video.currentTime || 0));
+    video.addEventListener('seeked', () => syncFilmChapters(video.currentTime || 0));
+  }
+
   $$('[data-film-seek]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const sec = parseFloat(btn.dataset.filmSeek || '70');
+      const inFilmSection = Boolean(btn.closest('#film'));
       const filmSection = $('#film');
-      if (filmSection) {
-        const top = filmSection.getBoundingClientRect().top + window.scrollY - 90;
+      if (filmSection && !inFilmSection) {
+        const top = filmSection.getBoundingClientRect().top + window.scrollY - 112;
         window.scrollTo({ top, behavior: reducedMotion ? 'auto' : 'smooth' });
       }
+      if (filmChapterBtns.length) syncFilmChapters(sec);
       if (video) {
         const seekAndPlay = () => {
           try {
             video.currentTime = sec;
           } catch (_) { /* ignore range errors before metadata */ }
+          syncFilmChapters(sec);
           video.muted = false;
           const p = video.play();
           if (p && typeof p.catch === 'function') p.catch(() => {});
@@ -1677,4 +1701,246 @@
       startLoop();
     }
   }
+
+  /* ---------- 20. Consistency & Engagement Upgrades (loopsii-11) ---------- */
+
+  // 20a. C3: Reliable poster fallback overlay for product clip videos
+  $$('.stack-media__frame video[poster]').forEach((v) => {
+    const posterSrc = v.getAttribute('poster');
+    const host = v.closest('.stack-media__frame');
+    if (!posterSrc || !host || $('.clip-poster-fallback', host)) return;
+    v.preload = 'metadata';
+    const fallbackImg = document.createElement('img');
+    fallbackImg.className = 'clip-poster-fallback';
+    fallbackImg.src = posterSrc;
+    fallbackImg.alt = '';
+    fallbackImg.setAttribute('aria-hidden', 'true');
+    host.appendChild(fallbackImg);
+    const markLive = () => {
+      if (v.videoWidth > 0 && v.currentTime > 0.08) {
+        host.classList.add('is-frame-live');
+      }
+    };
+    v.addEventListener('timeupdate', markLive);
+    v.addEventListener('playing', () => setTimeout(markLive, 120));
+  });
+
+  // 20b. E2: Hero CAD Hotspot Pins & Quick-Jump Mosaic Tiles
+  const CAD_HOTSPOTS = [
+    {
+      num: '01',
+      title: 'Four-Roller Friction Launcher',
+      spec: '10–30 m twin brushless friction head',
+      href: '#tech-card-1',
+    },
+    {
+      num: '02',
+      title: 'Self-Inflating Lifebuoy Capsule',
+      spec: 'Breech-loaded auto-inflating flotation payload',
+      href: '#how-it-works',
+    },
+    {
+      num: '03',
+      title: '2-DOF Pitch & Yaw Gear Turret',
+      spec: 'STM32 + IMU + PID tracking assembly',
+      href: '#tech-card-4',
+    },
+    {
+      num: '04',
+      title: '9 kg Detachable Yaw Ring Base',
+      spec: 'Two-person portable setup in < 60 s',
+      href: '#partners',
+    },
+  ];
+  const cadPins = $$('[data-cad-pin]');
+  const cadNum = $('[data-cad-num]');
+  const cadTitle = $('[data-cad-title]');
+  const cadSpec = $('[data-cad-spec]');
+  const cadLink = $('[data-cad-link]');
+
+  const activateCadPin = (idx, focusPin = false) => {
+    const safeIdx = (idx + CAD_HOTSPOTS.length) % CAD_HOTSPOTS.length;
+    const item = CAD_HOTSPOTS[safeIdx];
+    cadPins.forEach((pin, i) => {
+      const on = i === safeIdx;
+      pin.classList.toggle('is-active', on);
+      pin.setAttribute('aria-pressed', String(on));
+      if (on && focusPin) pin.focus();
+    });
+    if (cadNum) cadNum.textContent = item.num;
+    if (cadTitle) cadTitle.textContent = item.title;
+    if (cadSpec) cadSpec.textContent = item.spec;
+    if (cadLink) cadLink.setAttribute('href', item.href);
+  };
+
+  if (cadPins.length) {
+    cadPins.forEach((pin, idx) => {
+      pin.addEventListener('click', () => activateCadPin(idx));
+      pin.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          activateCadPin(idx + 1, true);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          activateCadPin(idx - 1, true);
+        }
+      });
+    });
+  }
+
+  $$('[data-tile-jump]').forEach((tile) => {
+    const jump = () => {
+      const dest = tile.dataset.tileJump;
+      if (!dest || dest[0] !== '#') return;
+      const el = document.getElementById(dest.slice(1));
+      if (!el) return;
+      const top = el.getBoundingClientRect().top + window.scrollY - 112;
+      window.scrollTo({ top, behavior: reducedMotion ? 'auto' : 'smooth' });
+    };
+    tile.addEventListener('click', jump);
+    tile.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        jump();
+      }
+    });
+  });
+
+  // 20c. E4: Deployment Scenario Tabs & Pilot Readiness Panel
+  const PILOT_PROFILES = {
+    schools: {
+      badge: '01 · SCHOOLS',
+      title: 'Campus lake & pool edge readiness',
+      s1v: '10–30 m shoreline arc',
+      s1d: 'Four-roller twin brushless friction head sized for campus lakes and swimming zones.',
+      s2v: '9 kg · < 60 s placement',
+      s2d: 'Detachable two-person carry unit deployable along bank walkways or pool decks.',
+      s3v: '2 ms offline RTX 3060',
+      s3d: 'Local YOLOv8n inference (98.7% dataset accuracy, 1.12% packet loss) with no cloud dependency.',
+      ctaLabel: 'Inquire for Schools pilot ↗',
+      subject: 'AquaSentry Pilot Inquiry — Schools',
+    },
+    parks: {
+      badge: '02 · PARKS',
+      title: 'Public waterfront peak-season readiness',
+      s1v: '10–30 m delivery span',
+      s1d: 'Self-inflating lifebuoy launch covers open promenade water beyond immediate reach.',
+      s2v: '9 kg rapid repositioning',
+      s2d: 'Two-person carry allows moving between seasonal crowd zones in under a minute.',
+      s3v: '24/7 local edge monitoring',
+      s3d: 'Offline GPU runs 2 ms/frame YOLOv8n recognition without relying on cellular backhaul.',
+      ctaLabel: 'Inquire for Parks pilot ↗',
+      subject: 'AquaSentry Pilot Inquiry — Parks',
+    },
+    reservoirs: {
+      badge: '03 · RESERVOIRS',
+      title: 'Remote & unattended shoreline readiness',
+      s1v: '10–30 m precision arc',
+      s1d: '2-DOF pitch/yaw gimbal and IMU + PID control target open reservoir water from the bank.',
+      s2v: '9 kg detachable hardware',
+      s2d: 'Portable frame packs cleanly for field vehicles inspecting remote embankments.',
+      s3v: 'Offline · 1.12% packet loss',
+      s3d: 'Self-contained STM32 + RTX 3060 pipeline operates locally with multi-protocol bus stability.',
+      ctaLabel: 'Inquire for Reservoirs pilot ↗',
+      subject: 'AquaSentry Pilot Inquiry — Reservoirs',
+    },
+  };
+  const pilotTabs = $$('[data-pilot-tab]');
+  const pilotBadge = $('[data-pilot-badge]');
+  const pilotTitle = $('[data-pilot-title]');
+  const pilotS1V = $('[data-pilot-s1-v]');
+  const pilotS1D = $('[data-pilot-s1-d]');
+  const pilotS2V = $('[data-pilot-s2-v]');
+  const pilotS2D = $('[data-pilot-s2-d]');
+  const pilotS3V = $('[data-pilot-s3-v]');
+  const pilotS3D = $('[data-pilot-s3-d]');
+  const pilotCta = $('[data-pilot-cta]');
+
+  const selectPilotTab = (key, focusTab = false) => {
+    const profile = PILOT_PROFILES[key];
+    if (!profile) return;
+    pilotTabs.forEach((tab) => {
+      const on = tab.dataset.pilotTab === key;
+      tab.classList.toggle('is-selected', on);
+      tab.setAttribute('aria-selected', String(on));
+      if (on && focusTab) tab.focus();
+    });
+    if (pilotBadge) pilotBadge.textContent = profile.badge;
+    if (pilotTitle) pilotTitle.textContent = profile.title;
+    if (pilotS1V) pilotS1V.textContent = profile.s1v;
+    if (pilotS1D) pilotS1D.textContent = profile.s1d;
+    if (pilotS2V) pilotS2V.textContent = profile.s2v;
+    if (pilotS2D) pilotS2D.textContent = profile.s2d;
+    if (pilotS3V) pilotS3V.textContent = profile.s3v;
+    if (pilotS3D) pilotS3D.textContent = profile.s3d;
+    if (pilotCta) {
+      pilotCta.textContent = profile.ctaLabel;
+      pilotCta.href = `mailto:lilcash_2023@outlook.com?subject=${encodeURIComponent(profile.subject)}`;
+    }
+  };
+
+  if (pilotTabs.length) {
+    pilotTabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => selectPilotTab(tab.dataset.pilotTab));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectPilotTab(tab.dataset.pilotTab);
+        } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          const next = pilotTabs[(idx + 1) % pilotTabs.length];
+          selectPilotTab(next.dataset.pilotTab, true);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          const prev = pilotTabs[(idx - 1 + pilotTabs.length) % pilotTabs.length];
+          selectPilotTab(prev.dataset.pilotTab, true);
+        }
+      });
+    });
+  }
+
+  // 20d. E4: 1-Click Copy buttons for phone & email in #contact
+  const copyStatus = $('[data-copy-status]');
+  const copyTextFallback = (text) => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  };
+  $$('[data-copy-value]').forEach((btn) => {
+    let resetTimer = 0;
+    btn.addEventListener('click', async () => {
+      const val = btn.dataset.copyValue || '';
+      let ok = false;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(val);
+          ok = true;
+        } catch (_) {
+          ok = copyTextFallback(val);
+        }
+      } else {
+        ok = copyTextFallback(val);
+      }
+      if (!ok) {
+        if (copyStatus) copyStatus.textContent = `Copy unavailable — value: ${val}`;
+        return;
+      }
+      if (resetTimer) clearTimeout(resetTimer);
+      btn.textContent = 'Copied ✓';
+      btn.classList.add('is-copied');
+      if (copyStatus) copyStatus.textContent = `Copied ${val} to clipboard`;
+      resetTimer = window.setTimeout(() => {
+        btn.textContent = 'Copy';
+        btn.classList.remove('is-copied');
+      }, 2200);
+    });
+  });
 })();
