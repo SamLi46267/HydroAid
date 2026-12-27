@@ -572,6 +572,77 @@
     });
   };
 
+  const navLinksWrap = $('.nav__links');
+  const navBar = $('.nav__bar');
+  const navSlider = $('[data-nav-slider]');
+  const navProgress = $('[data-nav-progress]');
+  const navSections = navLinks
+    .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
+    .filter(Boolean);
+  let activeNavId = '';
+  let hoveredNavLink = null;
+
+  const positionNavSlider = (link) => {
+    if (!navSlider || !navLinksWrap) return;
+    if (!link || link.offsetWidth === 0) {
+      navSlider.classList.remove('is-visible');
+      return;
+    }
+    const sx = link.offsetLeft;
+    const sw = link.offsetWidth;
+    navSlider.style.setProperty('--sx', `${sx.toFixed(1)}px`);
+    navSlider.style.setProperty('--sw', `${sw.toFixed(1)}px`);
+    navSlider.classList.add('is-visible');
+  };
+
+  const syncNavSlider = () => {
+    const activeLink = activeNavId ? navLinks.find((l) => l.getAttribute('href') === '#' + activeNavId) : null;
+    positionNavSlider(hoveredNavLink || activeLink || null);
+  };
+
+  const syncActiveNav = (vh, targetY) => {
+    if (!navSections.length) return;
+    const probeY = vh * 0.36;
+    let nextId = '';
+    for (let i = 0; i < navSections.length; i++) {
+      const rect = navSections[i].getBoundingClientRect();
+      if (rect.top <= probeY) {
+        nextId = navSections[i].id;
+      }
+    }
+    if (!nextId && targetY > 20 && navSections[0].getBoundingClientRect().top < vh * 0.85) {
+      nextId = navSections[0].id;
+    }
+    if (nextId !== activeNavId) {
+      activeNavId = nextId;
+      navLinks.forEach((l) => {
+        l.classList.toggle('is-active', Boolean(activeNavId) && l.getAttribute('href') === '#' + activeNavId);
+      });
+      syncNavSlider();
+    }
+  };
+
+  if (navSlider && navLinksWrap && navLinks.length) {
+    navLinksWrap.classList.add('has-slider');
+    if (canHover) {
+      navLinks.forEach((link) => {
+        link.addEventListener('pointerenter', () => {
+          hoveredNavLink = link;
+          positionNavSlider(link);
+        });
+      });
+      navLinksWrap.addEventListener('pointerleave', () => {
+        hoveredNavLink = null;
+        syncNavSlider();
+      });
+    }
+    if (navBar) {
+      navBar.addEventListener('transitionend', (e) => {
+        if (e.propertyName === 'max-width' || e.propertyName === 'padding') syncNavSlider();
+      });
+    }
+  }
+
   let smoothY = window.scrollY;
   let rafId = 0;
 
@@ -609,6 +680,13 @@
         nav.classList.toggle('is-hidden-footer', hide);
       }
     }
+
+    // 11a-ii. Scroll Progress Beam & Deterministic Single-Active Scroll-Spy
+    if (navProgress) {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+      navProgress.style.setProperty('--scroll-prog', clamp(targetY / maxScroll, 0, 1).toFixed(4));
+    }
+    syncActiveNav(vh, targetY);
 
     // Never leave blank sections on rapid scroll or hash jumps
     if (!reducedMotion) {
@@ -724,8 +802,13 @@
   window.addEventListener('scroll', requestScrollUpdate, { passive: true });
   window.addEventListener('resize', () => {
     resizeHalftone();
+    syncNavSlider();
     requestScrollUpdate();
   }, { passive: true });
+  window.addEventListener('load', () => {
+    syncNavSlider();
+    requestScrollUpdate();
+  }, { once: true });
 
   /* ---------- 12. Scroll Reveals (Blocks + Masked Headings) ---------- */
   if (!reducedMotion && 'IntersectionObserver' in window) {
@@ -745,25 +828,61 @@
     revealItems.forEach((el) => el.classList.add('is-in'));
   }
 
-  /* ---------- 13. Active Section Highlight ---------- */
-  const sections = navLinks
-    .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
-    .filter(Boolean);
+  /* ---------- 13. Active Section Highlight (Single-Active Viewport Probe in updateScroll) ---------- */
+  syncActiveNav(window.innerHeight || 800, window.scrollY);
+  if (document.fonts && typeof document.fonts.ready === 'object') {
+    document.fonts.ready.then(() => syncNavSlider()).catch(() => {});
+  }
 
-  if ('IntersectionObserver' in window && sections.length) {
-    const spy = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            navLinks.forEach((l) =>
-              l.classList.toggle('is-active', l.getAttribute('href') === '#' + entry.target.id)
-            );
-          }
-        });
-      },
-      { threshold: 0, rootMargin: '-40% 0px -52% 0px' }
-    );
-    sections.forEach((s) => spy.observe(s));
+  /* ---------- 13b. Hero CAD 3D Pointer Tilt & Tactile Card Sheen ---------- */
+  if (canHover && !reducedMotion) {
+    const mosaicCenter = $('.mosaic__center');
+    if (mosaicCenter) {
+      mosaicCenter.addEventListener('pointermove', (e) => {
+        const rect = mosaicCenter.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        mosaicCenter.classList.add('is-tilting');
+        mosaicCenter.style.setProperty('--tilt-rx', `${(-ny * 6.5).toFixed(2)}deg`);
+        mosaicCenter.style.setProperty('--tilt-ry', `${(nx * 7.5).toFixed(2)}deg`);
+        mosaicCenter.style.setProperty('--tilt-ty', '-3px');
+        mosaicCenter.style.setProperty('--tilt-s', '1.03');
+      });
+      mosaicCenter.addEventListener('pointerleave', () => {
+        mosaicCenter.classList.remove('is-tilting');
+        mosaicCenter.style.setProperty('--tilt-rx', '0deg');
+        mosaicCenter.style.setProperty('--tilt-ry', '0deg');
+        mosaicCenter.style.setProperty('--tilt-ty', '0px');
+        mosaicCenter.style.setProperty('--tilt-s', '1');
+      });
+    }
+
+    $$('.pillar-card, .telemetry__cell').forEach((card) => {
+      const isPillar = card.classList.contains('pillar-card');
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const mx = ((e.clientX - rect.left) / rect.width) * 100;
+        const my = ((e.clientY - rect.top) / rect.height) * 100;
+        card.style.setProperty('--mx', `${mx.toFixed(1)}%`);
+        card.style.setProperty('--my', `${my.toFixed(1)}%`);
+        if (isPillar) {
+          const nx = mx / 100 - 0.5;
+          const ny = my / 100 - 0.5;
+          card.classList.add('is-tilting');
+          card.style.setProperty('--card-rx', `${(-ny * 4.2).toFixed(2)}deg`);
+          card.style.setProperty('--card-ry', `${(nx * 4.8).toFixed(2)}deg`);
+        }
+      });
+      card.addEventListener('pointerleave', () => {
+        if (isPillar) {
+          card.classList.remove('is-tilting');
+          card.style.setProperty('--card-rx', '0deg');
+          card.style.setProperty('--card-ry', '0deg');
+        }
+      });
+    });
   }
 
   /* ---------- 14. Animated Telemetry Counters ---------- */

@@ -26,6 +26,10 @@
   const capsule = get('capsule');
   const buoy = get('buoy');
   const splash = get('splash');
+  const splashOuter = get('splash-outer');
+  const targetPulse = get('target-pulse');
+  const meterFill = get('sequence-meter-fill');
+  const stageBody = root.querySelector('.sequence-stage__body');
   const calculation = get('sequence-calculation');
   const distanceMeasure = get('distance-measure');
   const distanceLine = get('distance-line');
@@ -83,12 +87,18 @@
   const opacity = (element, value) => element.setAttribute('opacity', String(clamp(value, 0, 1)));
   function setStage(index) {
     if (index === stage) return;
+    const isInitial = stage === -1;
     stage = index;
     calculation.hidden = index !== 2 && index !== 3;
     stageNumber.textContent = `${String(index + 1).padStart(2, '0')} / 05`;
     stageTitle.textContent = descriptions[index][0];
     stageDescription.textContent = descriptions[index][1];
     if (stageSpec) stageSpec.textContent = descriptions[index][2];
+    if (stageBody && !isInitial && !reducedMotion) {
+      stageBody.classList.remove('is-stage-entering');
+      void stageBody.offsetWidth;
+      stageBody.classList.add('is-stage-entering');
+    }
     steps.forEach((button, i) => {
       if (i === index) button.setAttribute('aria-current', 'step');
       else button.removeAttribute('aria-current');
@@ -109,6 +119,19 @@
     person.setAttribute('transform', `translate(${x} ${y})`);
     target.setAttribute('transform', `translate(${x} ${y})`);
     opacity(target, smooth((seconds - 1) / 1.2));
+    if (targetPulse) {
+      targetPulse.setAttribute('cx', String(x));
+      targetPulse.setAttribute('cy', String(y + 16));
+      const inDetectTrack = smooth((seconds - 1) / 1.1) * (1 - smooth((seconds - 8.2) / 1.8));
+      if (reducedMotion) {
+        targetPulse.setAttribute('r', '44');
+        opacity(targetPulse, inDetectTrack * 0.35);
+      } else {
+        const pulseCycle = (seconds * 0.9) % 1;
+        targetPulse.setAttribute('r', String(36 + pulseCycle * 46));
+        opacity(targetPulse, inDetectTrack * (1 - pulseCycle) * 0.85);
+      }
+    }
     scan.setAttribute('d', `M284 152L${x + 56} 205L${x + 56} 350Z`);
     opacity(scan, seconds < 8 ? .8 : .25);
     const showingDistance = smooth((seconds - 8) / 1) * (1 - smooth((seconds - 17) / 1));
@@ -120,6 +143,10 @@
     opacity(angleMeasure, showingAngle); opacity(angleLabel, showingAngle);
     const alignment = smooth((seconds - 13) / 3);
     aim.setAttribute('d', `M283 156L${x - 125 * (1 - alignment)} ${y - 80 * (1 - alignment)}`);
+    if (!reducedMotion) {
+      aim.setAttribute('stroke-dashoffset', String(-seconds * 28));
+      trajectory.setAttribute('stroke-dashoffset', String(-seconds * 34));
+    }
     opacity(aim, smooth((seconds - 13) / 1.3) * (1 - smooth((seconds - 17) / 1)));
     opacity(trajectory, smooth((seconds - 16.5) / 1) * (1 - smooth((seconds - 21) / 1)));
     const t = smooth((seconds - 17) / 4);
@@ -134,6 +161,16 @@
     splash.setAttribute('cx', '715'); splash.setAttribute('cy', '286');
     splash.setAttribute('r', String(4 + 42 * smooth((seconds - 21) / 1.4)));
     opacity(splash, seconds >= 21 ? (1 - smooth((seconds - 21) / 1.4)) * .8 : 0);
+    if (splashOuter) {
+      splashOuter.setAttribute('cx', '715');
+      splashOuter.setAttribute('cy', '286');
+      const outerP = smooth((seconds - 21.35) / 1.75);
+      splashOuter.setAttribute('r', String(6 + 70 * outerP));
+      opacity(splashOuter, seconds >= 21.35 ? (1 - outerP) * 0.62 : 0);
+    }
+    if (meterFill) {
+      meterFill.style.transform = `scaleX(${clamp(elapsed / duration, 0, 1).toFixed(4)})`;
+    }
     progress.value = String(Math.round(elapsed / 100));
     const whole = Math.floor(elapsed / 1000);
     timeLabel.textContent = `0:${String(whole).padStart(2, '0')} / 0:10`;

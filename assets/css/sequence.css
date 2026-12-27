@@ -288,3 +288,92 @@
   .sequence-steps button:last-child { grid-column: 1 / -1; }
   .sequence-calculation li + li::before { margin-right: 8px; }
 }
+
+/* ============================================================
+   Additive Motion & Environment Upgrades (loopsii-8)
+   ============================================================ */
+
+.seq-caustic {
+  transform-box: fill-box;
+  will-change: transform, opacity;
+  animation: seqCaustic 7.4s ease-in-out infinite;
+}
+.seq-caustic--b {
+  animation-duration: 9.2s;
+  animation-delay: -2.8s;
+  animation-direction: alternate-reverse;
+}
+.seq-caustic--c {
+  animation-duration: 6.6s;
+  animation-delay: -4.1s;
+}
+
+@keyframes seqCaustic {
+  0% {
+    transform: translate3d(-10px, 0, 0);
+    opacity: 0.24;
+  }
+  50% {
+    transform: translate3d(14px, -2px, 0);
+    opacity: 0.56;
+  }
+  100% {
+    transform: translate3d(-10px, 0, 0);
+    opacity: 0.24;
+  }
+}
+
+.seq-scale-label {
+  font: 500 9.5px "JetBrains Mono", ui-monospace, monospace;
+  fill: rgba(6, 35, 47, 0.56);
+  letter-spacing: 0.04em;
+}
+
+.sequence-meter {
+  position: relative;
+  height: 3px;
+  width: 100%;
+  margin: 4px 0 14px;
+  border-radius: 9999px;
+  background: rgba(6, 35, 47, 0.08);
+  overflow: hidden;
+}
+.sequence-meter span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--aqua-deep) 0%, var(--aqua) 58%, var(--coral) 100%);
+  transform-origin: 0% 50%;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+.sequence-stage__body.is-stage-entering {
+  animation: seqStageEnter 0.38s var(--expo-out) both;
+}
+
+@keyframes seqStageEnter {
+  from {
+    opacity: 0.28;
+    transform: translate3d(0, 7px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seq-caustic {
+    animation: none !important;
+    transform: none !important;
+    opacity: 0.34 !important;
+  }
+  .sequence-stage__body.is-stage-entering {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
