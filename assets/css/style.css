@@ -3000,6 +3000,13 @@ section[id],
 .peel-curl {
   z-index: 5;
 }
+.peel-sheet__inner figcaption {
+  margin-top: 14px;
+}
+[data-peel-panel="1"] .stack-media__pill {
+  left: auto;
+  right: 12px;
+}
 
 .stack-media__pill {
   position: absolute;
