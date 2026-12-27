@@ -12,8 +12,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2" />
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=2" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2" />
-<link rel="stylesheet" href="assets/css/style.css?v=loopsii-11" />
-<link rel="stylesheet" href="assets/css/sequence.css?v=loopsii-11" />
+<link rel="stylesheet" href="assets/css/style.css?v=loopsii-12" />
+<link rel="stylesheet" href="assets/css/sequence.css?v=loopsii-12" />
 </head>
 <body>
 <!-- Site-Wide Hydro-Telemetry Fluid Field Animated Background -->
@@ -23,13 +23,19 @@
 <header class="nav" id="nav">
   <div class="nav__shell">
     <div class="nav__bar">
-      <a class="brand" href="#top" aria-label="AquaSentry home">
-        <img class="brand__mark" src="assets/img/aquasentry-logo.png?v=2" width="34" height="34" alt="" />
-        <span class="brand__text">
-          <span class="brand__name">AquaSentry</span>
-          <span class="brand__tag">Hydro AI-D</span>
-        </span>
-      </a>
+      <div class="nav__left">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-switch__btn is-active" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-switch__btn" data-lang-btn="zh" aria-pressed="false">中文</button>
+        </div>
+        <a class="brand" href="#top" aria-label="AquaSentry home">
+          <img class="brand__mark" src="assets/img/aquasentry-logo.png?v=2" width="34" height="34" alt="" />
+          <span class="brand__text">
+            <span class="brand__name">AquaSentry</span>
+            <span class="brand__tag">Hydro AI-D</span>
+          </span>
+        </a>
+      </div>
 
       <nav class="nav__links" aria-label="Main navigation">
         <span class="nav__slider" data-nav-slider aria-hidden="true"></span>
@@ -466,23 +472,24 @@
           <text x="42" y="52" class="sequence-svg-kicker">AQUASENTRY</text>
           <text x="42" y="75" class="sequence-svg-small">Launcher assembly</text>
           <text x="914" y="52" text-anchor="end" class="sequence-svg-kicker">ILLUSTRATIVE SEQUENCE</text>
-          <path data-scan d="M284 152L730 192L730 296Z" fill="#12c2c8" fill-opacity=".1" stroke="#0aa2ab" stroke-opacity=".4" stroke-width="1.5"/>
-          <path data-aim d="M283 156L708 245" fill="none" stroke="#fa8e66" stroke-width="2.2" stroke-dasharray="7 7" opacity="0"/>
-          <path data-trajectory d="M283 156Q490 31.6 715 286" fill="none" stroke="#ee5533" stroke-width="2.5" stroke-dasharray="5 8" opacity="0"/>
-          <image href="assets/img/banner-1-gIGYr_IW.png" x="48" y="76" width="258" height="220" preserveAspectRatio="xMidYMid meet" style="mix-blend-mode:multiply"/>
+          <path data-scan d="M260 248L741 214L741 282Z" fill="#12c2c8" fill-opacity=".1" stroke="#0aa2ab" stroke-opacity=".4" stroke-width="1.5"/>
+          <line data-scan-axis x1="260" y1="248" x2="685" y2="248" stroke="#0aa2ab" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.55"/>
+          <path data-aim d="M260 248L685 248" fill="none" stroke="#fa8e66" stroke-width="2.2" stroke-dasharray="7 7" opacity="0"/>
+          <path data-trajectory d="M254 224Q484 72 715 286" fill="none" stroke="#ee5533" stroke-width="2.5" stroke-dasharray="5 8" opacity="0"/>
+          <image href="assets/img/banner-1-gIGYr_IW.png" x="70" y="156" width="198" height="138" preserveAspectRatio="xMidYMid meet" style="mix-blend-mode:multiply"/>
           <g data-distance-measure opacity="0" fill="none" stroke="#06232f" stroke-width="2">
-            <path data-distance-line d="M315 378H715M315 369v18M715 369v18"/>
-            <path d="M326 372l-11 6 11 6"/><path data-distance-arrow d="M704 372l11 6-11 6"/>
+            <path data-distance-line d="M270 378H715M270 369v18M715 369v18"/>
+            <path d="M281 372l-11 6 11 6"/><path data-distance-arrow d="M704 372l11 6-11 6"/>
           </g>
-          <text data-distance-label x="515" y="400" text-anchor="middle" opacity="0" class="sequence-svg-measure">d = 9 m · simulated</text>
+          <text data-distance-label x="492" y="400" text-anchor="middle" opacity="0" class="sequence-svg-measure">d = 9 m · simulated</text>
           <g data-angle-measure opacity="0" fill="none" stroke="#d35f3c" stroke-width="2">
-            <path d="M310 146h78M310 146l70-42"/>
-            <path d="M350 146a40 40 0 0 0-5.7-20.6"/>
+            <path d="M278 224h78M278 224l67-40"/>
+            <path d="M318 224a40 40 0 0 0-5.7-20.6"/>
           </g>
-          <text data-angle-label x="388" y="104" opacity="0" class="sequence-svg-measure sequence-svg-measure--angle" data-angle-text>θ ≈ 31° · simulated</text>
+          <text data-angle-label x="364" y="212" opacity="0" class="sequence-svg-measure sequence-svg-measure--angle" data-angle-text>θ ≈ 31° · simulated</text>
           <path d="M38 287H329" stroke="#06232f" stroke-width="5"/>
           <text x="42" y="365" class="sequence-svg-small">Robot illustration based on the product CAD</text>
-          <g data-person transform="translate(685 267)">
+          <g data-person transform="translate(685 252)">
             <g fill="none" stroke="url(#sequence-person-ink)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
               <path data-leg-left d="M-5 38L-15 55l-10 12"/>
               <path data-leg-right d="M5 38l15 15 5 14"/>
@@ -1612,7 +1619,8 @@
   </div>
 </div>
 
-<script src="assets/js/main.js?v=loopsii-11"></script>
-<script src="assets/js/sequence.js?v=loopsii-11" defer></script>
+<script src="assets/js/i18n.js?v=loopsii-12" defer></script>
+<script src="assets/js/main.js?v=loopsii-12" defer></script>
+<script src="assets/js/sequence.js?v=loopsii-12" defer></script>
 </body>
 </html>

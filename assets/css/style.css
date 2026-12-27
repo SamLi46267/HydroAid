@@ -4130,3 +4130,131 @@ main .awards-section {
   }
 }
 
+/* ============================================================
+   20. Seamless Connectors & Bilingual Switcher (loopsii-12)
+   ============================================================ */
+
+/* Omit full-bleed horizontal connector lines and abrupt section shade seams */
+.wf-band,
+main .film-section,
+main .awards-section,
+main .team-section {
+  border-top: 0;
+  border-bottom: 0;
+}
+main .film-section,
+main .awards-section,
+main .team-section {
+  background: transparent;
+}
+.film__note,
+.honor-pill:not(.honor-pill--dark):not(.honor-pill--link) {
+  background: rgba(255, 255, 255, 0.88);
+}
+
+/* Top-bar left EN / 中文 selector (adapts smoothly to light & dark nav) */
+.nav__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 30px;
+  padding: 2px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--nav-border);
+  background: var(--nav-pill-hover);
+  flex: none;
+}
+.lang-switch__btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  min-height: 24px;
+  padding: 0 9px;
+  border-radius: var(--r-pill);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--nav-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.lang-switch__btn:hover {
+  color: var(--nav-ink);
+}
+.lang-switch__btn.is-active {
+  background: var(--nav-ink);
+  color: color-mix(in srgb, var(--black) calc(var(--nav-inverse) * 100%), #ffffff);
+}
+.lang-switch__btn:focus-visible {
+  outline: 2px solid var(--aqua-deep);
+  outline-offset: 2px;
+}
+
+/* Give compact desktop nav bar breathing room with language selector */
+.nav.is-compact .nav__bar {
+  max-width: 1080px;
+}
+@media (min-width: 1025px) and (max-width: 1220px) {
+  .nav.is-compact .nav__bar {
+    max-width: 1010px;
+  }
+  .nav__left {
+    gap: 8px;
+  }
+}
+@media (max-width: 480px) {
+  .nav__bar {
+    gap: 8px;
+    padding: 6px 8px 6px 10px;
+  }
+  .nav__left {
+    gap: 7px;
+  }
+  .lang-switch {
+    height: 28px;
+  }
+  .lang-switch__btn {
+    padding: 0 7px;
+    font-size: 10.5px;
+  }
+  .brand__mark {
+    width: 28px;
+    height: 28px;
+  }
+  .brand__name {
+    font-size: 14.5px;
+  }
+  .brand__tag {
+    font-size: 9px;
+  }
+}
+
+/* Simplified Chinese typography polish */
+html[lang="zh-CN"] {
+  --display: "Plus Jakarta Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --body: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --hand: "Caveat", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", cursive;
+}
+html[lang="zh-CN"] .hero__h1,
+html[lang="zh-CN"] .h2,
+html[lang="zh-CN"] .crisis-corner-title,
+html[lang="zh-CN"] .wave-outro {
+  letter-spacing: -0.01em;
+  line-height: 1.18;
+}
+html[lang="zh-CN"] .mono-chip,
+html[lang="zh-CN"] .stage-pill,
+html[lang="zh-CN"] .bento-card__tag,
+html[lang="zh-CN"] .wf-tag {
+  letter-spacing: 0.04em;
+}
+
+

@@ -21,6 +21,7 @@
   const legLeft = get('leg-left');
   const legRight = get('leg-right');
   const scan = get('scan');
+  const scanAxis = get('scan-axis');
   const aim = get('aim');
   const trajectory = get('trajectory');
   const capsule = get('capsule');
@@ -41,37 +42,98 @@
   const equation = get('sequence-equation');
   const exampleDistance = 9, exampleSpeed = 10, gravity = 9.81;
   const exampleAngle = (Math.asin(gravity * exampleDistance / (exampleSpeed ** 2)) * 90 / Math.PI).toFixed(1);
+
+  const I18N_SEQ = {
+    en: {
+      simSuffix: 'simulated',
+      play: 'Play animation',
+      pause: 'Pause animation',
+      playAgain: 'Play again',
+      timeUnit: 'seconds',
+      of: 'of',
+      simTitle: 'Interactive Ballistic Sandbox',
+      simDesc: 'Adjust target distance and launch speed to inspect how the elevation angle and parabolic arc respond across the 10–30 m range.',
+      simSpec: 'Simulated physics · illustrative, not measured field telemetry',
+      simOutRange: 'Out of range (d > v²/g) — increase speed or shorten distance',
+      simOutShort: 'Out of range',
+      simNote: (maxR, v) => `Simulated physics model · max ${maxR.toFixed(1)} m @ ${v.toFixed(1)} m/s · illustrative, not measured field telemetry`,
+      descriptions: [
+        [
+          'Detect',
+          'An ultra-high-speed industrial camera keeps the water surface under continuous surveillance, day and night.',
+          'Always on · ultra-high-speed industrial camera'
+        ],
+        [
+          'Track',
+          'The exclusive YOLOv8n model separates a drowning person from swimmers, reflections and surface clutter as they move.',
+          '98.7% accuracy · exclusive YOLOv8n model'
+        ],
+        [
+          'Calculate',
+          'An example distance and launch speed give an estimated elevation angle on the local offline GPU.',
+          '2 ms inference · real-time ballistic estimation'
+        ],
+        [
+          'Aim',
+          'A PID control loop and a high-precision IMU hold the target centred while the two-axis launcher aligns itself.',
+          'Pitch + yaw · PID loop + high-precision IMU'
+        ],
+        [
+          'Launch',
+          'Two brushless motors spin a four-roller friction mechanism that throws the self-inflating lifebuoy to the target.',
+          '10–30 m range · four-roller twin brushless launcher'
+        ]
+      ]
+    },
+    zh: {
+      simSuffix: '模拟示意',
+      play: '播放动画',
+      pause: '暂停动画',
+      playAgain: '重新播放',
+      timeUnit: '秒',
+      of: '共',
+      simTitle: '交互式抛射弹道沙盒',
+      simDesc: '拖动目标距离与发射初速滑块，实时观察 10–30 m 投送范围内的仰角与抛物线轨迹变化。',
+      simSpec: '物理模拟示意 · 仅供原理说明，非实测遥测数据',
+      simOutRange: '超出射程 (d > v²/g) — 请提高发射初速或缩短距离',
+      simOutShort: '超出射程',
+      simNote: (maxR, v) => `物理模拟模型 · 最大射程 ${maxR.toFixed(1)} m @ ${v.toFixed(1)} m/s · 仅供示意，非实测数据`,
+      descriptions: [
+        [
+          '检测',
+          '超高速工业相机对水平水面进行全天候连续监测，实时捕捉落水异常目标。',
+          '全天候值守 · 超高速工业相机'
+        ],
+        [
+          '追踪',
+          '专属 YOLOv8n 模型在移动、反光与杂波干扰中持续锁定溺水目标。',
+          '98.7% 识别准确率 · 专属 YOLOv8n 模型'
+        ],
+        [
+          '解算',
+          '根据模拟距离与发射初速，在本地离线 GPU 上估算最佳抛射仰角。',
+          '2 ms 推理 · 实时弹道解算'
+        ],
+        [
+          '瞄准',
+          'PID 控制闭环与高精度 IMU 协同驱动双自由度云台水平对准目标方位。',
+          '俯仰 + 偏航 · PID 闭环 + 高精度 IMU'
+        ],
+        [
+          '发射',
+          '双无刷电机驱动四滚轮摩擦发射机构，将自动充气救生圈精准投送至目标水面。',
+          '10–30 m 射程 · 四滚轮双无刷发射头'
+        ]
+      ]
+    }
+  };
+  let curLang = (window.__AQ_LANG === 'zh' || document.documentElement.lang === 'zh-CN') ? 'zh' : 'en';
+  const tSeq = () => I18N_SEQ[curLang];
+
   equation.textContent = `θ = ½ sin⁻¹((${gravity} × ${exampleDistance}) / ${exampleSpeed}²) ≈ ${exampleAngle}°`;
-  angleText.textContent = `θ ≈ ${exampleAngle}° · simulated`;
+  angleText.textContent = `θ ≈ ${exampleAngle}° · ${tSeq().simSuffix}`;
   const duration = 10000;
   const stageStarts = [0, 1600, 3200, 5200, 6800];
-  const descriptions = [
-    [
-      'Detect',
-      'An ultra-high-speed industrial camera keeps the water surface under continuous surveillance, day and night.',
-      'Always on · ultra-high-speed industrial camera'
-    ],
-    [
-      'Track',
-      'The exclusive YOLOv8n model separates a drowning person from swimmers, reflections and surface clutter as they move.',
-      '98.7% accuracy · exclusive YOLOv8n model'
-    ],
-    [
-      'Calculate',
-      'An example distance and launch speed give an estimated elevation angle on the local offline GPU.',
-      '2 ms inference · real-time ballistic estimation'
-    ],
-    [
-      'Aim',
-      'A PID control loop and a high-precision IMU hold the target centred while the two-axis launcher aligns itself.',
-      'Pitch + yaw · PID loop + high-precision IMU'
-    ],
-    [
-      'Launch',
-      'Two brushless motors spin a four-roller friction mechanism that throws the self-inflating lifebuoy to the target.',
-      '10–30 m range · four-roller twin brushless launcher'
-    ]
-  ];
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let elapsed = 0;
   let previousTime = null;
@@ -89,6 +151,7 @@
     if (index === stage) return;
     const isInitial = stage === -1;
     stage = index;
+    const descriptions = tSeq().descriptions;
     calculation.hidden = index !== 2 && index !== 3;
     stageNumber.textContent = `${String(index + 1).padStart(2, '0')} / 05`;
     stageTitle.textContent = descriptions[index][0];
@@ -107,9 +170,10 @@
   function render() {
     const seconds = elapsed / 400;
     const index = seconds < 4 ? 0 : seconds < 8 ? 1 : seconds < 13 ? 2 : seconds < 17 ? 3 : 4;
+    const loc = tSeq();
     setStage(index);
     const x = 685 + 30 * smooth((seconds - 4) / 4);
-    const y = 267 + 1.5 * Math.sin(seconds * 3);
+    const y = 252 + 1.5 * Math.sin(seconds * 3);
     const motion = Math.sin(seconds * 4);
     const otherMotion = Math.sin(seconds * 4 + 1.4);
     armLeft.setAttribute('transform', `rotate(${motion * 20} -6 19)`);
@@ -132,17 +196,28 @@
         opacity(targetPulse, inDetectTrack * (1 - pulseCycle) * 0.85);
       }
     }
-    scan.setAttribute('d', `M284 152L${x + 56} 205L${x + 56} 350Z`);
+    // Strictly horizontal optical scan cone centered on y = 248 (same level as swimmer)
+    scan.setAttribute('d', `M260 248L${x + 56} 214L${x + 56} 282Z`);
     opacity(scan, seconds < 8 ? .8 : .25);
+    if (scanAxis) {
+      scanAxis.setAttribute('x1', '260');
+      scanAxis.setAttribute('y1', '248');
+      scanAxis.setAttribute('x2', String(x));
+      scanAxis.setAttribute('y2', '248');
+      opacity(scanAxis, seconds < 8 ? 0.55 : 0.15);
+    }
     const showingDistance = smooth((seconds - 8) / 1) * (1 - smooth((seconds - 17) / 1));
     const showingAngle = smooth((seconds - 10) / 1) * (1 - smooth((seconds - 17) / 1));
-    distanceLine.setAttribute('d', `M315 378H${x}M315 369v18M${x} 369v18`);
+    distanceLine.setAttribute('d', `M270 378H${x}M270 369v18M${x} 369v18`);
     distanceArrow.setAttribute('d', `M${x - 11} 372l11 6-11 6`);
-    distanceLabel.setAttribute('x', String((315 + x) / 2));
+    distanceLabel.setAttribute('x', String((270 + x) / 2));
+    distanceLabel.textContent = `d = ${exampleDistance} m · ${loc.simSuffix}`;
+    angleText.textContent = `θ ≈ ${exampleAngle}° · ${loc.simSuffix}`;
     opacity(distanceMeasure, showingDistance); opacity(distanceLabel, showingDistance);
     opacity(angleMeasure, showingAngle); opacity(angleLabel, showingAngle);
     const alignment = smooth((seconds - 13) / 3);
-    aim.setAttribute('d', `M283 156L${x - 125 * (1 - alignment)} ${y - 80 * (1 - alignment)}`);
+    // Horizontal same-level aiming sightline extending from robot camera (260, 248) to target
+    aim.setAttribute('d', `M260 248L${260 + (x - 260) * alignment} 248`);
     if (!reducedMotion) {
       aim.setAttribute('stroke-dashoffset', String(-seconds * 28));
       trajectory.setAttribute('stroke-dashoffset', String(-seconds * 34));
@@ -150,9 +225,9 @@
     opacity(aim, smooth((seconds - 13) / 1.3) * (1 - smooth((seconds - 17) / 1)));
     opacity(trajectory, smooth((seconds - 16.5) / 1) * (1 - smooth((seconds - 21) / 1)));
     const t = smooth((seconds - 17) / 4);
-    const startX = 283, startY = 156, endX = 715, endY = 286;
-    const arcX = (1 - t) ** 2 * startX + 2 * (1 - t) * t * 490 + t ** 2 * endX;
-    const arcY = (1 - t) ** 2 * startY + 2 * (1 - t) * t * 31.6 + t ** 2 * endY;
+    const startX = 254, startY = 224, endX = 715, endY = 286;
+    const arcX = (1 - t) ** 2 * startX + 2 * (1 - t) * t * 484 + t ** 2 * endX;
+    const arcY = (1 - t) ** 2 * startY + 2 * (1 - t) * t * 72 + t ** 2 * endY;
     capsule.setAttribute('transform', `translate(${arcX} ${arcY}) rotate(${t * 270})`);
     opacity(capsule, seconds >= 17 && seconds < 21 ? 1 : 0);
     const inflate = smooth((seconds - 21) / 1.7);
@@ -174,7 +249,7 @@
     progress.value = String(Math.round(elapsed / 100));
     const whole = Math.floor(elapsed / 1000);
     timeLabel.textContent = `0:${String(whole).padStart(2, '0')} / 0:10`;
-    progress.setAttribute('aria-valuetext', `${whole} seconds of 10 seconds, ${descriptions[index][0]}`);
+    progress.setAttribute('aria-valuetext', `${whole} ${loc.timeUnit} (${loc.of} 10 ${loc.timeUnit}), ${loc.descriptions[index][0]}`);
   }
   function clearLoopTimer() {
     if (loopTimer) { clearTimeout(loopTimer); loopTimer = 0; }
@@ -184,7 +259,8 @@
     playing = value;
     previousTime = null;
     cancelAnimationFrame(frame);
-    play.textContent = value ? 'Pause animation' : (elapsed >= duration ? 'Play again' : 'Play animation');
+    const loc = tSeq();
+    play.textContent = value ? loc.pause : (elapsed >= duration ? loc.playAgain : loc.play);
     if (value) frame = requestAnimationFrame(tick);
   }
   function tick(now) {
@@ -224,14 +300,14 @@
   const sandboxNote = get('sandbox-note');
 
   const anglePaths = angleMeasure ? Array.from(angleMeasure.querySelectorAll('path')) : [];
-  const origAngleRaysD = anglePaths[0] ? anglePaths[0].getAttribute('d') : '';
-  const origAngleArcD = anglePaths[1] ? anglePaths[1].getAttribute('d') : '';
-  const origAngleY = angleLabel ? angleLabel.getAttribute('y') : '104';
-  const origTrajectoryD = trajectory ? trajectory.getAttribute('d') : '';
+  const origAngleRaysD = anglePaths[0] ? anglePaths[0].getAttribute('d') : 'M278 224h78M278 224l67-40';
+  const origAngleArcD = anglePaths[1] ? anglePaths[1].getAttribute('d') : 'M318 224a40 40 0 0 0-5.7-20.6';
+  const origAngleY = angleLabel ? angleLabel.getAttribute('y') : '212';
+  const origTrajectoryD = trajectory ? trajectory.getAttribute('d') : 'M254 224Q484 72 715 286';
 
   let sandboxActive = false;
   let sandboxRaf = 0;
-  let sandboxGeom = { sx: 283, sy: 156, cx: 490, cy: 31.6, ex: 689, ey: 286, ok: true };
+  let sandboxGeom = { sx: 254, sy: 224, cx: 484, cy: 72, ex: 689, ey: 286, ok: true };
 
   function cancelSandboxAnim() {
     if (sandboxRaf) {
@@ -243,6 +319,7 @@
   function renderSandbox() {
     if (!sandboxActive || !sandboxDist || !sandboxSpeed) return;
     cancelSandboxAnim();
+    const loc = tSeq();
     const d = parseFloat(sandboxDist.value);
     const v = parseFloat(sandboxSpeed.value);
     const targetX = Math.min(895, 365 + d * 18);
@@ -251,27 +328,32 @@
 
     if (sandboxDistVal) sandboxDistVal.textContent = `${d.toFixed(0)} m`;
     if (sandboxSpeedVal) sandboxSpeedVal.textContent = `${v.toFixed(1)} m/s`;
-    if (sandboxNote) {
-      sandboxNote.textContent = `Simulated physics model · max ${maxRange.toFixed(1)} m @ ${v.toFixed(1)} m/s · illustrative, not measured field telemetry`;
-    }
+    if (sandboxNote) sandboxNote.textContent = loc.simNote(maxRange, v);
 
-    // Align swimmer & distance ruler to exact SVG range ticks (0m=365, 10m=545, 20m=725, 30m=905)
-    person.setAttribute('transform', `translate(${targetX} 267)`);
-    target.setAttribute('transform', `translate(${targetX} 267)`);
+    // Align swimmer horizontally with camera (y=248) & exact SVG range ticks (0m=365..30m=905)
+    person.setAttribute('transform', `translate(${targetX} 252)`);
+    target.setAttribute('transform', `translate(${targetX} 252)`);
     opacity(target, 1);
     if (targetPulse) opacity(targetPulse, 0);
-    scan.setAttribute('d', `M284 152L${Math.min(940, targetX + 44)} 205L${Math.min(940, targetX + 44)} 345Z`);
-    opacity(scan, 0.2);
+    scan.setAttribute('d', `M260 248L${Math.min(945, targetX + 44)} 214L${Math.min(945, targetX + 44)} 282Z`);
+    opacity(scan, 0.22);
+    if (scanAxis) {
+      scanAxis.setAttribute('x1', '260');
+      scanAxis.setAttribute('y1', '248');
+      scanAxis.setAttribute('x2', String(targetX));
+      scanAxis.setAttribute('y2', '248');
+      opacity(scanAxis, 0.32);
+    }
     opacity(aim, 0);
     opacity(capsule, 0);
     opacity(buoy, 0);
     opacity(splash, 0);
     if (splashOuter) opacity(splashOuter, 0);
 
-    distanceLine.setAttribute('d', `M315 378H${targetX}M315 369v18M${targetX} 369v18`);
+    distanceLine.setAttribute('d', `M270 378H${targetX}M270 369v18M${targetX} 369v18`);
     distanceArrow.setAttribute('d', `M${targetX - 11} 372l11 6-11 6`);
-    distanceLabel.setAttribute('x', String((315 + targetX) / 2));
-    distanceLabel.textContent = `d = ${d.toFixed(0)} m · simulated`;
+    distanceLabel.setAttribute('x', String((270 + targetX) / 2));
+    distanceLabel.textContent = `d = ${d.toFixed(0)} m · ${loc.simSuffix}`;
     opacity(distanceMeasure, 1);
     opacity(distanceLabel, 1);
 
@@ -279,11 +361,11 @@
       sandboxGeom.ok = false;
       if (sandboxPanel) sandboxPanel.classList.add('is-out-of-range');
       if (sandboxLaunch) sandboxLaunch.disabled = true;
-      if (sandboxEq) sandboxEq.textContent = `Out of range (d > v²/g) — increase speed or shorten distance`;
-      angleText.textContent = `Out of range`;
+      if (sandboxEq) sandboxEq.textContent = loc.simOutRange;
+      angleText.textContent = loc.simOutShort;
       opacity(angleMeasure, 0.35);
       opacity(angleLabel, 1);
-      trajectory.setAttribute('d', `M283 156Q${((283 + targetX) / 2).toFixed(1)} 95 ${targetX} 286`);
+      trajectory.setAttribute('d', `M254 224Q${((254 + targetX) / 2).toFixed(1)} 135 ${targetX} 286`);
       opacity(trajectory, 0.22);
       return;
     }
@@ -292,26 +374,26 @@
     if (sandboxLaunch) sandboxLaunch.disabled = false;
     const thetaRad = 0.5 * Math.asin(ratio);
     const thetaDeg = (thetaRad * 180) / Math.PI;
-    const cx = (283 + targetX) / 2;
-    const cy = clamp(220 - Math.sin(thetaRad) * (targetX - 283) * 0.55, 18, 165);
-    sandboxGeom = { sx: 283, sy: 156, cx, cy, ex: targetX, ey: 286, ok: true };
+    const cx = (254 + targetX) / 2;
+    const cy = clamp(208 - Math.sin(thetaRad) * (targetX - 254) * 0.52, 24, 175);
+    sandboxGeom = { sx: 254, sy: 224, cx, cy, ex: targetX, ey: 286, ok: true };
 
     if (anglePaths[0] && anglePaths[1]) {
       const rayLen = 78;
-      const rx = 310 + rayLen * Math.cos(thetaRad);
-      const ry = 146 - rayLen * Math.sin(thetaRad);
+      const rx = 278 + rayLen * Math.cos(thetaRad);
+      const ry = 224 - rayLen * Math.sin(thetaRad);
       const arcR = 40;
-      const ax = 310 + arcR * Math.cos(thetaRad);
-      const ay = 146 - arcR * Math.sin(thetaRad);
-      anglePaths[0].setAttribute('d', `M310 146h78M310 146L${rx.toFixed(1)} ${ry.toFixed(1)}`);
-      anglePaths[1].setAttribute('d', `M350 146A40 40 0 0 0 ${ax.toFixed(1)} ${ay.toFixed(1)}`);
-      if (angleLabel) angleLabel.setAttribute('y', String(Math.max(82, ry - 6).toFixed(1)));
+      const ax = 278 + arcR * Math.cos(thetaRad);
+      const ay = 224 - arcR * Math.sin(thetaRad);
+      anglePaths[0].setAttribute('d', `M278 224h78M278 224L${rx.toFixed(1)} ${ry.toFixed(1)}`);
+      anglePaths[1].setAttribute('d', `M318 224A40 40 0 0 0 ${ax.toFixed(1)} ${ay.toFixed(1)}`);
+      if (angleLabel) angleLabel.setAttribute('y', String(Math.min(220, Math.max(198, (224 + ry) / 2 + 4)).toFixed(1)));
     }
-    angleText.textContent = `θ ≈ ${thetaDeg.toFixed(1)}° · simulated`;
+    angleText.textContent = `θ ≈ ${thetaDeg.toFixed(1)}° · ${loc.simSuffix}`;
     opacity(angleMeasure, 1);
     opacity(angleLabel, 1);
 
-    trajectory.setAttribute('d', `M283 156Q${cx.toFixed(1)} ${cy.toFixed(1)} ${targetX} 286`);
+    trajectory.setAttribute('d', `M254 224Q${cx.toFixed(1)} ${cy.toFixed(1)} ${targetX} 286`);
     trajectory.setAttribute('stroke-dashoffset', '0');
     opacity(trajectory, 1);
     if (sandboxEq) {
@@ -388,8 +470,9 @@
     if (anglePaths[1] && origAngleArcD) anglePaths[1].setAttribute('d', origAngleArcD);
     if (angleLabel) angleLabel.setAttribute('y', origAngleY);
     if (trajectory && origTrajectoryD) trajectory.setAttribute('d', origTrajectoryD);
-    distanceLabel.textContent = `d = ${exampleDistance} m · simulated`;
-    angleText.textContent = `θ ≈ ${exampleAngle}° · simulated`;
+    const loc = tSeq();
+    distanceLabel.textContent = `d = ${exampleDistance} m · ${loc.simSuffix}`;
+    angleText.textContent = `θ ≈ ${exampleAngle}° · ${loc.simSuffix}`;
     stage = -1;
     if (shouldRender) render();
   }
@@ -398,13 +481,14 @@
     userPaused = true;
     setPlaying(false);
     sandboxActive = true;
+    const loc = tSeq();
     if (sandboxPanel) sandboxPanel.hidden = false;
     if (sandboxToggle) sandboxToggle.setAttribute('aria-expanded', 'true');
     if (calculation) calculation.hidden = true;
     stageNumber.textContent = 'SIM / LIVE';
-    stageTitle.textContent = 'Interactive Ballistic Sandbox';
-    stageDescription.textContent = 'Adjust target distance and launch speed to inspect how the elevation angle and parabolic arc respond across the 10–30 m range.';
-    if (stageSpec) stageSpec.textContent = 'Simulated physics · illustrative, not measured field telemetry';
+    stageTitle.textContent = loc.simTitle;
+    stageDescription.textContent = loc.simDesc;
+    if (stageSpec) stageSpec.textContent = loc.simSpec;
     renderSandbox();
   }
 
@@ -418,6 +502,21 @@
     if (sandboxLaunch) sandboxLaunch.addEventListener('click', launchSandboxCapsule);
     if (sandboxExit) sandboxExit.addEventListener('click', () => exitSandbox(true));
   }
+
+  window.addEventListener('langchange', (e) => {
+    curLang = (e.detail && e.detail.lang === 'zh') ? 'zh' : 'en';
+    const loc = tSeq();
+    play.textContent = playing ? loc.pause : (elapsed >= duration ? loc.playAgain : loc.play);
+    if (sandboxActive) {
+      stageTitle.textContent = loc.simTitle;
+      stageDescription.textContent = loc.simDesc;
+      if (stageSpec) stageSpec.textContent = loc.simSpec;
+      renderSandbox();
+    } else {
+      stage = -1;
+      render();
+    }
+  });
 
   play.addEventListener('click', () => {
     if (sandboxActive) exitSandbox(false);
@@ -453,7 +552,7 @@
     inView = true;
     setPlaying(true);
   }
-  person.setAttribute('transform', 'translate(685 267)');
+  person.setAttribute('transform', 'translate(685 252)');
   controls.hidden = false;
   stepControls.hidden = false;
   render();

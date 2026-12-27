@@ -47,19 +47,22 @@
   }
 
   // Loopsii cursor-proximity WeightHover on nav links
+  const wrapNavChars = (link) => {
+    const text = link.textContent || '';
+    link.textContent = '';
+    link.__navChars = Array.from(text).map((ch) => {
+      const span = document.createElement('span');
+      span.className = 'nav-char';
+      span.textContent = ch === ' ' ? '\u00A0' : ch;
+      link.appendChild(span);
+      return span;
+    });
+  };
   if (canHover && !reducedMotion) {
     navLinks.forEach((link) => {
-      const text = link.textContent || '';
-      link.textContent = '';
-      const chars = Array.from(text).map((ch) => {
-        const span = document.createElement('span');
-        span.className = 'nav-char';
-        span.textContent = ch === ' ' ? '\u00A0' : ch;
-        link.appendChild(span);
-        return span;
-      });
-
+      wrapNavChars(link);
       link.addEventListener('pointermove', (e) => {
+        const chars = link.__navChars || [];
         const rect = link.getBoundingClientRect();
         const radius = Math.max(48, rect.width * 0.9);
         chars.forEach((span) => {
@@ -75,7 +78,7 @@
       });
 
       link.addEventListener('pointerleave', () => {
-        chars.forEach((span) => {
+        (link.__navChars || []).forEach((span) => {
           span.style.fontWeight = '';
           span.style.fontVariationSettings = '';
         });
@@ -132,21 +135,25 @@
   }
 
   /* ---------- 3. Split-Pill CTA 4-Layer Diagonal Wipe + Char Dance + Pulse Gate ---------- */
+  const wrapBtnChars = (label) => {
+    if (!label) return;
+    const txt = label.textContent || '';
+    label.textContent = '';
+    Array.from(txt).forEach((ch, i) => {
+      const span = document.createElement('span');
+      span.className = 'btn-char';
+      span.textContent = ch === ' ' ? '\u00A0' : ch;
+      const deg = (i % 2 === 0 ? 1 : -1) * (3 + (i % 5));
+      span.style.setProperty('--ci', String(i));
+      span.style.setProperty('--deg', `${deg}deg`);
+      label.appendChild(span);
+    });
+    label.dataset.split = '1';
+  };
   const setupWipeCTA = (cta) => {
     const label = $('.split-cta__text', cta);
     if (label && !label.dataset.split) {
-      label.dataset.split = '1';
-      const txt = label.textContent || '';
-      label.textContent = '';
-      Array.from(txt).forEach((ch, i) => {
-        const span = document.createElement('span');
-        span.className = 'btn-char';
-        span.textContent = ch === ' ' ? '\u00A0' : ch;
-        const deg = (i % 2 === 0 ? 1 : -1) * (3 + (i % 5));
-        span.style.setProperty('--ci', String(i));
-        span.style.setProperty('--deg', `${deg}deg`);
-        label.appendChild(span);
-      });
+      wrapBtnChars(label);
     }
 
     if (reducedMotion) return;
@@ -210,7 +217,10 @@
 
   /* ---------- 4. Hero Character-Dance Cycling Word ---------- */
   const cycleRoot = $('[data-cycle-words]');
-  if (cycleRoot) {
+  let cycleTimer = 0;
+  const rebuildCycleWords = () => {
+    if (!cycleRoot) return;
+    if (cycleTimer) { clearInterval(cycleTimer); cycleTimer = 0; }
     const words = (cycleRoot.dataset.cycleWords || '')
       .split(',')
       .map((w) => w.trim())
@@ -238,7 +248,7 @@
       if (!reducedMotion) {
         let activeIdx = 0;
         let swapCount = 0;
-        setInterval(() => {
+        cycleTimer = setInterval(() => {
           if (document.hidden) return;
           const prev = wordNodes[activeIdx];
           activeIdx = (activeIdx + 1) % wordNodes.length;
@@ -258,7 +268,8 @@
         }, 3200);
       }
     }
-  }
+  };
+  rebuildCycleWords();
 
   /* ---------- 5. Hero Mosaic: Radial Entrance, Breathe Cycle & Spotlight ---------- */
   const wfStage = $('[data-wf-stage]');
@@ -1726,32 +1737,22 @@
   });
 
   // 20b. E2: Hero CAD Hotspot Pins & Quick-Jump Mosaic Tiles
-  const CAD_HOTSPOTS = [
-    {
-      num: '01',
-      title: 'Four-Roller Friction Launcher',
-      spec: '10–30 m twin brushless friction head',
-      href: '#tech-card-1',
-    },
-    {
-      num: '02',
-      title: 'Self-Inflating Lifebuoy Capsule',
-      spec: 'Breech-loaded auto-inflating flotation payload',
-      href: '#how-it-works',
-    },
-    {
-      num: '03',
-      title: '2-DOF Pitch & Yaw Gear Turret',
-      spec: 'STM32 + IMU + PID tracking assembly',
-      href: '#tech-card-4',
-    },
-    {
-      num: '04',
-      title: '9 kg Detachable Yaw Ring Base',
-      spec: 'Two-person portable setup in < 60 s',
-      href: '#partners',
-    },
-  ];
+  const CAD_HOTSPOTS_I18N = {
+    en: [
+      { num: '01', title: 'Four-Roller Friction Launcher', spec: '10–30 m twin brushless friction head', href: '#tech-card-1' },
+      { num: '02', title: 'Self-Inflating Lifebuoy Capsule', spec: 'Breech-loaded auto-inflating flotation payload', href: '#how-it-works' },
+      { num: '03', title: '2-DOF Pitch & Yaw Gear Turret', spec: 'STM32 + IMU + PID tracking assembly', href: '#tech-card-4' },
+      { num: '04', title: '9 kg Detachable Yaw Ring Base', spec: 'Two-person portable setup in < 60 s', href: '#partners' },
+    ],
+    zh: [
+      { num: '01', title: '四滚轮摩擦发射机构', spec: '10–30 m 双无刷高速摩擦发射头', href: '#tech-card-1' },
+      { num: '02', title: '自动充气救生圈胶囊', spec: '后膛装载式自动充气漂浮载荷', href: '#how-it-works' },
+      { num: '03', title: '双自由度俯仰偏航云台', spec: 'STM32 + IMU + PID 闭环追踪机构', href: '#tech-card-4' },
+      { num: '04', title: '9 kg 可拆卸偏航环底座', spec: '双人便携搬运，60 s 内完成部署', href: '#partners' },
+    ],
+  };
+  let curLangMain = (window.__AQ_LANG === 'zh' || document.documentElement.lang === 'zh-CN') ? 'zh' : 'en';
+  let activeCadIdx = 0;
   const cadPins = $$('[data-cad-pin]');
   const cadNum = $('[data-cad-num]');
   const cadTitle = $('[data-cad-title]');
@@ -1759,8 +1760,10 @@
   const cadLink = $('[data-cad-link]');
 
   const activateCadPin = (idx, focusPin = false) => {
-    const safeIdx = (idx + CAD_HOTSPOTS.length) % CAD_HOTSPOTS.length;
-    const item = CAD_HOTSPOTS[safeIdx];
+    const list = CAD_HOTSPOTS_I18N[curLangMain];
+    const safeIdx = (idx + list.length) % list.length;
+    activeCadIdx = safeIdx;
+    const item = list[safeIdx];
     cadPins.forEach((pin, i) => {
       const on = i === safeIdx;
       pin.classList.toggle('is-active', on);
@@ -1770,10 +1773,14 @@
     if (cadNum) cadNum.textContent = item.num;
     if (cadTitle) cadTitle.textContent = item.title;
     if (cadSpec) cadSpec.textContent = item.spec;
-    if (cadLink) cadLink.setAttribute('href', item.href);
+    if (cadLink) {
+      cadLink.setAttribute('href', item.href);
+      cadLink.textContent = curLangMain === 'zh' ? '查看子系统 →' : 'Inspect subsystem →';
+    }
   };
 
   if (cadPins.length) {
+    activateCadPin(0);
     cadPins.forEach((pin, idx) => {
       pin.addEventListener('click', () => activateCadPin(idx));
       pin.addEventListener('keydown', (e) => {
@@ -1807,44 +1814,85 @@
   });
 
   // 20c. E4: Deployment Scenario Tabs & Pilot Readiness Panel
-  const PILOT_PROFILES = {
-    schools: {
-      badge: '01 · SCHOOLS',
-      title: 'Campus lake & pool edge readiness',
-      s1v: '10–30 m shoreline arc',
-      s1d: 'Four-roller twin brushless friction head sized for campus lakes and swimming zones.',
-      s2v: '9 kg · < 60 s placement',
-      s2d: 'Detachable two-person carry unit deployable along bank walkways or pool decks.',
-      s3v: '2 ms offline RTX 3060',
-      s3d: 'Local YOLOv8n inference (98.7% dataset accuracy, 1.12% packet loss) with no cloud dependency.',
-      ctaLabel: 'Inquire for Schools pilot ↗',
-      subject: 'AquaSentry Pilot Inquiry — Schools',
+  const PILOT_PROFILES_I18N = {
+    en: {
+      schools: {
+        badge: '01 · SCHOOLS',
+        title: 'Campus lake & pool edge readiness',
+        s1v: '10–30 m shoreline arc',
+        s1d: 'Four-roller twin brushless friction head sized for campus lakes and swimming zones.',
+        s2v: '9 kg · < 60 s placement',
+        s2d: 'Detachable two-person carry unit deployable along bank walkways or pool decks.',
+        s3v: '2 ms offline RTX 3060',
+        s3d: 'Local YOLOv8n inference (98.7% dataset accuracy, 1.12% packet loss) with no cloud dependency.',
+        ctaLabel: 'Inquire for Schools pilot ↗',
+        subject: 'AquaSentry Pilot Inquiry — Schools',
+      },
+      parks: {
+        badge: '02 · PARKS',
+        title: 'Public waterfront peak-season readiness',
+        s1v: '10–30 m delivery span',
+        s1d: 'Self-inflating lifebuoy launch covers open promenade water beyond immediate reach.',
+        s2v: '9 kg rapid repositioning',
+        s2d: 'Two-person carry allows moving between seasonal crowd zones in under a minute.',
+        s3v: '24/7 local edge monitoring',
+        s3d: 'Offline GPU runs 2 ms/frame YOLOv8n recognition without relying on cellular backhaul.',
+        ctaLabel: 'Inquire for Parks pilot ↗',
+        subject: 'AquaSentry Pilot Inquiry — Parks',
+      },
+      reservoirs: {
+        badge: '03 · RESERVOIRS',
+        title: 'Remote & unattended shoreline readiness',
+        s1v: '10–30 m precision arc',
+        s1d: '2-DOF pitch/yaw gimbal and IMU + PID control target open reservoir water from the bank.',
+        s2v: '9 kg detachable hardware',
+        s2d: 'Portable frame packs cleanly for field vehicles inspecting remote embankments.',
+        s3v: 'Offline · 1.12% packet loss',
+        s3d: 'Self-contained STM32 + RTX 3060 pipeline operates locally with multi-protocol bus stability.',
+        ctaLabel: 'Inquire for Reservoirs pilot ↗',
+        subject: 'AquaSentry Pilot Inquiry — Reservoirs',
+      },
     },
-    parks: {
-      badge: '02 · PARKS',
-      title: 'Public waterfront peak-season readiness',
-      s1v: '10–30 m delivery span',
-      s1d: 'Self-inflating lifebuoy launch covers open promenade water beyond immediate reach.',
-      s2v: '9 kg rapid repositioning',
-      s2d: 'Two-person carry allows moving between seasonal crowd zones in under a minute.',
-      s3v: '24/7 local edge monitoring',
-      s3d: 'Offline GPU runs 2 ms/frame YOLOv8n recognition without relying on cellular backhaul.',
-      ctaLabel: 'Inquire for Parks pilot ↗',
-      subject: 'AquaSentry Pilot Inquiry — Parks',
-    },
-    reservoirs: {
-      badge: '03 · RESERVOIRS',
-      title: 'Remote & unattended shoreline readiness',
-      s1v: '10–30 m precision arc',
-      s1d: '2-DOF pitch/yaw gimbal and IMU + PID control target open reservoir water from the bank.',
-      s2v: '9 kg detachable hardware',
-      s2d: 'Portable frame packs cleanly for field vehicles inspecting remote embankments.',
-      s3v: 'Offline · 1.12% packet loss',
-      s3d: 'Self-contained STM32 + RTX 3060 pipeline operates locally with multi-protocol bus stability.',
-      ctaLabel: 'Inquire for Reservoirs pilot ↗',
-      subject: 'AquaSentry Pilot Inquiry — Reservoirs',
+    zh: {
+      schools: {
+        badge: '01 · 学校校园',
+        title: '校园人工湖与泳池岸边试点配置',
+        s1v: '10–30 m 岸边投送弧线',
+        s1d: '四滚轮双无刷高速摩擦发射头，覆盖校园湖泊与游泳教学水域。',
+        s2v: '9 kg · 60 s 内快速架设',
+        s2d: '可拆卸模块化机身，双人即可沿湖岸步道或泳池边迅速展开。',
+        s3v: '2 ms 离线 RTX 3060 推理',
+        s3d: '本地运行 YOLOv8n（数据集准确率 98.7%，丢包率 1.12%），不依赖云端网络。',
+        ctaLabel: '咨询校园试点合作 ↗',
+        subject: 'AquaSentry 试点咨询 — 学校校园',
+      },
+      parks: {
+        badge: '02 · 公园景区',
+        title: '公共滨水区高峰期试点配置',
+        s1v: '10–30 m 救生圈抛射跨度',
+        s1d: '自动充气救生圈覆盖亲水栈道以外的开阔水面盲区。',
+        s2v: '9 kg 机动快速转场',
+        s2d: '双人便携搬运，可在节假日客流高峰区域之间一分钟内切换点位。',
+        s3v: '24/7 本地边缘持续监测',
+        s3d: '离线 GPU 以 2 ms/帧执行 YOLOv8n 识别，不受蜂窝网络信号波动影响。',
+        ctaLabel: '咨询公园试点合作 ↗',
+        subject: 'AquaSentry 试点咨询 — 公园景区',
+      },
+      reservoirs: {
+        badge: '03 · 水库大坝',
+        title: '偏远无人值守水域试点配置',
+        s1v: '10–30 m 精准投送弧线',
+        s1d: '双自由度俯仰偏航云台配合 IMU 与 PID 控制，从岸边对开阔库区定向投送。',
+        s2v: '9 kg 可拆卸便携机身',
+        s2d: '模块化结构便于装车随巡检车辆前往偏远堤坝与防汛现场。',
+        s3v: '离线运行 · 1.12% 丢包率',
+        s3d: 'STM32 + RTX 3060 本地闭环系统，多协议总线稳定协同通信。',
+        ctaLabel: '咨询水库试点合作 ↗',
+        subject: 'AquaSentry 试点咨询 — 水库大坝',
+      },
     },
   };
+  let activePilotKey = 'schools';
   const pilotTabs = $$('[data-pilot-tab]');
   const pilotBadge = $('[data-pilot-badge]');
   const pilotTitle = $('[data-pilot-title]');
@@ -1857,8 +1905,9 @@
   const pilotCta = $('[data-pilot-cta]');
 
   const selectPilotTab = (key, focusTab = false) => {
-    const profile = PILOT_PROFILES[key];
+    const profile = PILOT_PROFILES_I18N[curLangMain][key];
     if (!profile) return;
+    activePilotKey = key;
     pilotTabs.forEach((tab) => {
       const on = tab.dataset.pilotTab === key;
       tab.classList.toggle('is-selected', on);
@@ -1880,6 +1929,7 @@
   };
 
   if (pilotTabs.length) {
+    selectPilotTab('schools');
     pilotTabs.forEach((tab, idx) => {
       tab.addEventListener('click', () => selectPilotTab(tab.dataset.pilotTab));
       tab.addEventListener('keydown', (e) => {
@@ -1914,7 +1964,8 @@
     document.body.removeChild(ta);
     return ok;
   };
-  $$('[data-copy-value]').forEach((btn) => {
+  const copyBtns = $$('[data-copy-value]');
+  copyBtns.forEach((btn) => {
     let resetTimer = 0;
     btn.addEventListener('click', async () => {
       const val = btn.dataset.copyValue || '';
@@ -1930,17 +1981,38 @@
         ok = copyTextFallback(val);
       }
       if (!ok) {
-        if (copyStatus) copyStatus.textContent = `Copy unavailable — value: ${val}`;
+        if (copyStatus) copyStatus.textContent = (curLangMain === 'zh' ? '无法复制 — 内容：' : 'Copy unavailable — value: ') + val;
         return;
       }
       if (resetTimer) clearTimeout(resetTimer);
-      btn.textContent = 'Copied ✓';
+      btn.textContent = curLangMain === 'zh' ? '已复制 ✓' : 'Copied ✓';
       btn.classList.add('is-copied');
-      if (copyStatus) copyStatus.textContent = `Copied ${val} to clipboard`;
+      if (copyStatus) copyStatus.textContent = curLangMain === 'zh' ? `已复制 ${val}` : `Copied ${val} to clipboard`;
       resetTimer = window.setTimeout(() => {
-        btn.textContent = 'Copy';
+        btn.textContent = curLangMain === 'zh' ? '复制' : 'Copy';
         btn.classList.remove('is-copied');
       }, 2200);
+    });
+  });
+
+  // 20e. Sync dynamic animations & localized widgets on EN / 中文 toggle
+  window.addEventListener('langchange', (e) => {
+    curLangMain = (e.detail && e.detail.lang === 'zh') ? 'zh' : 'en';
+    if (canHover && !reducedMotion) {
+      navLinks.forEach((link) => wrapNavChars(link));
+    }
+    $$('[data-wipe-cta] .split-cta__text').forEach((lbl) => wrapBtnChars(lbl));
+    rebuildCycleWords();
+    activateCadPin(activeCadIdx);
+    selectPilotTab(activePilotKey);
+    copyBtns.forEach((btn) => {
+      btn.textContent = btn.classList.contains('is-copied')
+        ? (curLangMain === 'zh' ? '已复制 ✓' : 'Copied ✓')
+        : (curLangMain === 'zh' ? '复制' : 'Copy');
+    });
+    requestAnimationFrame(() => {
+      syncNavSlider();
+      syncActiveNav(window.innerHeight || 800, window.scrollY || 0);
     });
   });
 })();
