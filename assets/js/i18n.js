@@ -6,9 +6,8 @@
   'use strict';
 
   var STORAGE_KEY = 'aquasentry-lang';
-  var stored = '';
-  try { stored = window.localStorage.getItem(STORAGE_KEY) || ''; } catch (_) { stored = ''; }
-  var initialLang = stored === 'zh' ? 'zh' : 'en';
+  try { window.localStorage.removeItem(STORAGE_KEY); } catch (_) { /* ignore */ }
+  var initialLang = 'en';
   window.__AQ_LANG = initialLang;
 
   var origText = new Map();
@@ -402,17 +401,12 @@
     document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var next = btn.getAttribute('data-lang-btn') === 'zh' ? 'zh' : 'en';
-        try { window.localStorage.setItem(STORAGE_KEY, next); } catch (_) { /* ignore */ }
         applyLang(next, true);
       });
     });
   }
 
-  // Apply immediately when parsed (defer scripts execute in order before main.js/sequence.js)
-  if (initialLang === 'zh') {
-    applyLang('zh', false);
-  } else {
-    document.documentElement.lang = 'en';
-  }
+  // Always start in English for all users; users can switch to 中文 manually via the top bar.
+  document.documentElement.lang = 'en';
   bindLangButtons();
 })();
